@@ -4,7 +4,7 @@ export default class Menu extends Phaser.Scene
     // Nombre de la escena para el SceneManager
     constructor() 
     {
-            super({ key: 'menu-principal' });
+        super({ key: 'menu-principal' });
     }
 
     preload()
@@ -123,7 +123,7 @@ export default class Menu extends Phaser.Scene
 
         //esto es para cuando has pulsado, aqui teneis q vincular vuestras escenas @marcos @victor
         botonOpciones.on('pointerdown', () => {
-                console.log('Has pulsado OPCIONES');
+                this.scene.start('escena-opciones');
             });
 
 
@@ -200,7 +200,7 @@ export default class Menu extends Phaser.Scene
 
         //salir
         botonCredits.on('pointerdown', () => {
-                console.log('Has pulsado CREDITOS');
+                this.scene.start('escena-creditos');
             });
 
 
