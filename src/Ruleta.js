@@ -8,6 +8,7 @@ export default class Ruleta extends Phaser.Scene
     preload()
     {
         this.load.image('ruleta', 'assets/apuestas/Ruleta.png');
+        this.load.image('puntero', 'assets/apuestas/Puntero.png');
         this.load.spritesheet('fondorule', 'assets/backgrounds/FondoRule.png', {
         frameWidth: 256,
         frameHeight: 256
@@ -16,7 +17,6 @@ export default class Ruleta extends Phaser.Scene
 
     create()
     {
-
         //Animacion del fondo
         this.anims.create({
         key: 'fondoanimacion',
@@ -32,11 +32,18 @@ export default class Ruleta extends Phaser.Scene
         this.fondo.setDepth(-1);
 
         //Creo la ruleta
-        this.ruleta = this.add.image(this.scale.width/2, this.scale.height/2, 'ruleta')
-        this.ruleta.setDisplaySize(350, 350);
+        this.ruleta = this.add.image(this.scale.width/2, this.scale.height/2 - 30, 'ruleta')
+        this.ruleta.setDisplaySize(400, 400);
+
+        //Creo el puntero
+        const puntero = this.add.image(725, this.scale.height/2 - 30, 'puntero');
+        puntero.setDisplaySize(125, 100);
+
+        //Resultado ruleta
+        this.resul = 0;
 
         //Botón girar
-        const spin = this.add.text(this.scale.width/2, 480, 'SPIN', {
+        const spin = this.add.text(this.scale.width/2, 485, 'SPIN', {
         fontSize: '30px',
         fontFamily: 'Isometra',
         color: '#ffffff',
@@ -56,13 +63,36 @@ export default class Ruleta extends Phaser.Scene
         });
 
         spin.on('pointerdown', () => {
+
+            if (this.txtres) {
+                this.txtres.destroy();
+            }
+
+            spin.disableInteractive();
             const vel = Phaser.Math.Between(500, 1500);
             const vueltas = Phaser.Math.Between(1, 4);
             this.tweens.add({
                 targets: this.ruleta,
-                angle: 360,
+                angle: this.ruleta.angle + 360,
                 duration: vel,
-                repeat: vueltas
+                repeat: vueltas,
+                onComplete: () => {
+                    const fin = Phaser.Math.Between(0, 360);
+                    this.tweens.add({
+                        targets: this.ruleta,
+                        angle: this.ruleta.angle + fin,
+                        duration: vel,
+                        onComplete: () => {
+                            spin.setInteractive({ useHandCursor: true });
+
+                            const sector = 360 / 37;
+                            const angulo = Phaser.Math.Wrap(-this.ruleta.angle, 0, 360);
+                            this.resul = Math.round(angulo / sector) % 37;
+                            this.txtres = this.add.text(800, this.scale.height/2 - 50, `${this.resul}`, { fontSize: '30px', fontFamily: 'Isometra', color: '#ffffff' });
+                        }
+                    });
+                }
+                
             });
         });
 
