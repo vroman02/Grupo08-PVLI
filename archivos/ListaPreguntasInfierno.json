@@ -1,0 +1,3602 @@
+[
+    {
+        "texto": "¿Qué río atraviesa el centro histórico de Praga?",
+        "opciones": [
+            "Rin",
+            "Loira",
+            "Elba",
+            "Oder",
+            "Danubio",
+            "Moldava (Vltava)"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué estrecho comunica el mar Rojo con el golfo de Adén?",
+        "opciones": [
+            "Malaca",
+            "Ormuz",
+            "Bósforo",
+            "Dardanelos",
+            "Bab el-Mandeb",
+            "Gibraltar"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué dos países comparten el lago Titicaca?",
+        "opciones": [
+            "Chile y Argentina",
+            "Bolivia y Paraguay",
+            "Perú y Bolivia",
+            "Colombia y Venezuela",
+            "Ecuador y Perú",
+            "Brasil y Bolivia"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cuál es la montaña más alta de África?",
+        "opciones": [
+            "Toubkal",
+            "Ras Dashen",
+            "Monte Kenia",
+            "Monte Meru",
+            "Kilimanjaro",
+            "Monte Stanley"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿En qué país se encuentra la región histórica de Transilvania?",
+        "opciones": [
+            "Bulgaria",
+            "Rumanía",
+            "Serbia",
+            "Hungría",
+            "Eslovaquia",
+            "Ucrania"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué río forma buena parte de la frontera entre México y Estados Unidos?",
+        "opciones": [
+            "Mississippi",
+            "Yukón",
+            "Colorado",
+            "Columbia",
+            "Río Bravo (Río Grande)",
+            "San Lorenzo"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué pareja reúne los dos países sin litoral de Sudamérica?",
+        "opciones": [
+            "Argentina y Bolivia",
+            "Bolivia y Paraguay",
+            "Perú y Bolivia",
+            "Bolivia y Ecuador",
+            "Paraguay y Uruguay",
+            "Chile y Paraguay"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué isla comparten Haití y República Dominicana?",
+        "opciones": [
+            "Jamaica",
+            "Trinidad",
+            "Martinica",
+            "La Española",
+            "Cuba",
+            "Puerto Rico"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué canal une el mar Mediterráneo con el mar Rojo?",
+        "opciones": [
+            "Canal de Erie",
+            "Canal de la Mancha",
+            "Canal de Corinto",
+            "Canal de Panamá",
+            "Canal de Kiel",
+            "Canal de Suez"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Entre qué dos países se reparte principalmente la región de Patagonia?",
+        "opciones": [
+            "Argentina y Chile",
+            "Chile y Perú",
+            "Argentina y Uruguay",
+            "Brasil y Argentina",
+            "Perú y Ecuador",
+            "Bolivia y Chile"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué ciudad se extiende a ambos lados del estrecho del Bósforo?",
+        "opciones": [
+            "Salónica",
+            "Esmirna",
+            "Atenas",
+            "Estambul",
+            "Sofía",
+            "Bucarest"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿En qué dos países se extiende el desierto del Gobi?",
+        "opciones": [
+            "India y Pakistán",
+            "Irán y Afganistán",
+            "China y Kazajistán",
+            "Mongolia y China",
+            "Rusia y Mongolia",
+            "China y Nepal"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cuál es la mayor isla del mar Mediterráneo?",
+        "opciones": [
+            "Cerdeña",
+            "Creta",
+            "Chipre",
+            "Mallorca",
+            "Córcega",
+            "Sicilia"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué río atraviesa Bagdad?",
+        "opciones": [
+            "Orontes",
+            "Éufrates",
+            "Jordán",
+            "Amu Daria",
+            "Tigris",
+            "Indo"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿En qué país se encuentra el complejo de templos de Angkor Wat?",
+        "opciones": [
+            "Malasia",
+            "Tailandia",
+            "Myanmar",
+            "Camboya",
+            "Laos",
+            "Vietnam"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿En qué país está el Salto Ángel, la cascada de mayor altura?",
+        "opciones": [
+            "Colombia",
+            "Venezuela",
+            "Ecuador",
+            "Brasil",
+            "Perú",
+            "Guyana"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cuál es el lago más grande de África por superficie?",
+        "opciones": [
+            "Lago Malawi",
+            "Lago Victoria",
+            "Lago Alberto",
+            "Lago Chad",
+            "Lago Turkana",
+            "Lago Tanganica"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿En qué país se encuentra la mayor parte del desierto de Atacama?",
+        "opciones": [
+            "Paraguay",
+            "Bolivia",
+            "Chile",
+            "Ecuador",
+            "Argentina",
+            "Perú"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué estrecho separa Alaska de Siberia?",
+        "opciones": [
+            "Estrecho de Malaca",
+            "Estrecho de Bering",
+            "Estrecho de Magallanes",
+            "Estrecho de Cook",
+            "Estrecho de Torres",
+            "Estrecho de Davis"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué país está completamente rodeado por Sudáfrica?",
+        "opciones": [
+            "Zimbabue",
+            "Botsuana",
+            "Lesoto",
+            "Namibia",
+            "Malaui",
+            "Esuatini"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué océano baña la costa oriental de Madagascar?",
+        "opciones": [
+            "Antártico",
+            "Atlántico",
+            "Pacífico",
+            "Océano Austral",
+            "Índico",
+            "Ártico"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿En qué país se encuentra la ciudad arqueológica de Petra?",
+        "opciones": [
+            "Egipto",
+            "Siria",
+            "Arabia Saudí",
+            "Líbano",
+            "Jordania",
+            "Israel"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué Estado conserva la soberanía sobre las islas Feroe?",
+        "opciones": [
+            "Noruega",
+            "Suecia",
+            "Finlandia",
+            "Reino Unido",
+            "Islandia",
+            "Dinamarca"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué Estado soberano es el de menor superficie del mundo?",
+        "opciones": [
+            "Liechtenstein",
+            "Ciudad del Vaticano",
+            "Nauru",
+            "San Marino",
+            "Tuvalu",
+            "Mónaco"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué río pasa por Roma?",
+        "opciones": [
+            "Tesino",
+            "Po",
+            "Arno",
+            "Reno",
+            "Tíber",
+            "Adigio"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿En qué país se encuentra el salar de Uyuni?",
+        "opciones": [
+            "Argentina",
+            "Chile",
+            "Perú",
+            "México",
+            "Bolivia",
+            "Ecuador"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿En qué zona se extienden los montes Drakensberg?",
+        "opciones": [
+            "Zambia y Zimbabue",
+            "Angola y Namibia",
+            "Sudáfrica y Lesoto",
+            "Marruecos y Argelia",
+            "Etiopía y Eritrea",
+            "Kenia y Tanzania"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cuál es la capital de Kazajistán?",
+        "opciones": [
+            "Almatý",
+            "Biskek",
+            "Astaná",
+            "Taskent",
+            "Asjabad",
+            "Dusambé"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué país es especialmente conocido por sus profundos fiordos?",
+        "opciones": [
+            "Países Bajos",
+            "Alemania",
+            "Polonia",
+            "Noruega",
+            "Bélgica",
+            "Dinamarca"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué lago es el más profundo del planeta?",
+        "opciones": [
+            "Baikal",
+            "Victoria",
+            "Tanganica",
+            "Superior",
+            "Hurón",
+            "Míchigan"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cuál es la isla más grande del mundo, excluyendo los continentes?",
+        "opciones": [
+            "Borneo",
+            "Madagascar",
+            "Groenlandia",
+            "Baffin",
+            "Nueva Guinea",
+            "Sumatra"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué río atraviesa Londres?",
+        "opciones": [
+            "Severn",
+            "Trent",
+            "Tyne",
+            "Mersey",
+            "Támesis",
+            "Clyde"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué moneda se utiliza en Hungría?",
+        "opciones": [
+            "Leu",
+            "Złoty",
+            "Forinto (forint)",
+            "Lev",
+            "Kuna",
+            "Corona checa"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué capital escandinava se construyó sobre catorce islas?",
+        "opciones": [
+            "Gotemburgo",
+            "Oslo",
+            "Reikiavik",
+            "Helsinki",
+            "Estocolmo",
+            "Copenhague"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué cordillera suele marcar parte de la frontera convencional entre Europa y Asia?",
+        "opciones": [
+            "Cárpatos",
+            "Montes Urales",
+            "Apeninos",
+            "Cáucaso",
+            "Alpes",
+            "Pirineos"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿En qué península se encuentran Arabia Saudí, Yemen y Omán?",
+        "opciones": [
+            "Península del Sinaí",
+            "Península arábiga",
+            "Península balcánica",
+            "Península malaya",
+            "Península de Anatolia",
+            "Península índica"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿A qué país pertenece la isla de Java?",
+        "opciones": [
+            "Timor Oriental",
+            "Filipinas",
+            "Papúa Nueva Guinea",
+            "Malasia",
+            "Sri Lanka",
+            "Indonesia"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué río desemboca en el Atlántico tras atravesar Sevilla?",
+        "opciones": [
+            "Júcar",
+            "Guadalquivir",
+            "Miño",
+            "Guadiana",
+            "Guadalete",
+            "Segura"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué río atraviesa Budapest?",
+        "opciones": [
+            "Tisza",
+            "Elba",
+            "Sava",
+            "Rin",
+            "Danubio",
+            "Vístula"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué gran masa de agua limita con Kazajistán, Irán y Azerbaiyán?",
+        "opciones": [
+            "Mar Negro",
+            "Mar Caspio",
+            "Mar Rojo",
+            "Mar de Azov",
+            "Golfo Pérsico",
+            "Mar de Aral"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿En qué año tuvo lugar la batalla de Hastings?",
+        "opciones": [
+            "1415",
+            "1337",
+            "1215",
+            "1066",
+            "1517",
+            "955"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Quién fue el primer emperador romano?",
+        "opciones": [
+            "Augusto",
+            "Marco Aurelio",
+            "Julio César",
+            "Nerón",
+            "Constantino",
+            "Trajano"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cómo se llamaba la capital del Imperio mexica?",
+        "opciones": [
+            "Tikal",
+            "Chichén Itzá",
+            "Palenque",
+            "Cuzco",
+            "Tenochtitlan",
+            "Teotihuacán"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué tratados pusieron fin a la guerra de los Treinta Años?",
+        "opciones": [
+            "Paz de Viena",
+            "Tratado de Versalles",
+            "Tratado de Utrecht",
+            "Tratado de Nimega",
+            "Paz de Augsburgo",
+            "Paz de Westfalia"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué reina consorte fue ejecutada durante la Revolución francesa?",
+        "opciones": [
+            "Eugenia de Montijo",
+            "Catalina de Médici",
+            "Isabel de Baviera",
+            "María Antonieta",
+            "María Teresa",
+            "Ana de Austria"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Bajo qué dinastía china se construyó la Ciudad Prohibida?",
+        "opciones": [
+            "Dinastía Han",
+            "Dinastía Yuan",
+            "Dinastía Tang",
+            "Dinastía Ming",
+            "Dinastía Zhou",
+            "Dinastía Song"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué político prusiano desempeñó un papel decisivo en la unificación alemana?",
+        "opciones": [
+            "Otto von Bismarck",
+            "Karl Marx",
+            "Federico el Grande",
+            "Helmuth von Moltke",
+            "Guillermo II",
+            "Klemens von Metternich"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué limitó principalmente la Carta Magna inglesa de 1215?",
+        "opciones": [
+            "La propiedad comunal",
+            "El comercio marítimo",
+            "El servicio militar",
+            "El poder del monarca",
+            "La autoridad del papa",
+            "El poder del Parlamento"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Quién fue el último zar de Rusia?",
+        "opciones": [
+            "Nicolás II",
+            "Alejandro II",
+            "Nicolás I",
+            "Alejandro III",
+            "Pablo I",
+            "Pedro III"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿En qué batalla naval de 1571 venció la Liga Santa al Imperio otomano?",
+        "opciones": [
+            "Trafalgar",
+            "Lepanto",
+            "Jutlandia",
+            "Rande",
+            "Salamina",
+            "Accio"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿A qué imperio pertenecía Solimán el Magnífico?",
+        "opciones": [
+            "Imperio otomano",
+            "Imperio mogol",
+            "Imperio bizantino",
+            "Imperio safávida",
+            "Imperio austrohúngaro",
+            "Imperio ruso"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿En qué país comenzó la Restauración Meiji?",
+        "opciones": [
+            "China",
+            "Vietnam",
+            "Tailandia",
+            "Japón",
+            "Mongolia",
+            "Corea"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cómo se llamó la operación aliada del desembarco de Normandía?",
+        "opciones": [
+            "Operación Dragoon",
+            "Operación Overlord",
+            "Operación Husky",
+            "Operación Barbarroja",
+            "Operación Torch",
+            "Operación Market Garden"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué monarca francés fue conocido como el Rey Sol?",
+        "opciones": [
+            "Luis XIV",
+            "Luis XV",
+            "Enrique IV",
+            "Carlos X",
+            "Luis XIII",
+            "Francisco I"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién fue la primera mujer en ocupar el cargo de primera ministra de India?",
+        "opciones": [
+            "Sarojini Naidu",
+            "Pratibha Patil",
+            "Sonia Gandhi",
+            "Vijaya Raje Scindia",
+            "Droupadi Murmu",
+            "Indira Gandhi"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué pueblo ideó la escritura cuneiforme en Mesopotamia?",
+        "opciones": [
+            "Los persas",
+            "Los fenicios",
+            "Los sumerios",
+            "Los acadios",
+            "Los hititas",
+            "Los asirios"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿En qué año cayó Constantinopla en manos otomanas?",
+        "opciones": [
+            "1453",
+            "1529",
+            "1492",
+            "1204",
+            "1389",
+            "1571"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué conflicto enfrentó a las coronas de Inglaterra y Francia entre 1337 y 1453?",
+        "opciones": [
+            "La guerra de Crimea",
+            "La guerra de los Treinta Años",
+            "La guerra de los Cien Años",
+            "La guerra de Sucesión española",
+            "La guerra de las Rosas Blancas",
+            "La guerra de las Dos Rosas"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué líder encabezó buena parte de la revolución haitiana?",
+        "opciones": [
+            "François-Dominique Toussaint",
+            "Jean-Jacques Dessalines",
+            "Alexandre Pétion",
+            "Simon Bolívar",
+            "Toussaint Louverture",
+            "Henri Christophe"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué enmienda de la Constitución estadounidense abolió la esclavitud?",
+        "opciones": [
+            "La Decimoséptima",
+            "La Decimonovena",
+            "La Decimoquinta",
+            "La Decimocuarta",
+            "La Decimotercera",
+            "La Duodécima"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué soberano fue el primer emperador de una China unificada?",
+        "opciones": [
+            "Kublai Kan",
+            "Taizong",
+            "Sun Yat-sen",
+            "Han Wudi",
+            "Yongle",
+            "Qin Shi Huang"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué dinastía fue la última en gobernar la China imperial?",
+        "opciones": [
+            "Han",
+            "Ming",
+            "Song",
+            "Yuan",
+            "Qing",
+            "Tang"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué día se firmó el armisticio de la Primera Guerra Mundial?",
+        "opciones": [
+            "11 de noviembre de 1918",
+            "28 de junio de 1919",
+            "4 de agosto de 1914",
+            "8 de mayo de 1945",
+            "6 de junio de 1944",
+            "1 de septiembre de 1939"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué tratado de 1898 puso fin a la guerra entre España y Estados Unidos?",
+        "opciones": [
+            "Tratado de San Ildefonso",
+            "Tratado de Tordesillas",
+            "Tratado de Gante",
+            "Tratado de Versalles",
+            "Tratado de París",
+            "Tratado de Utrecht"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué monarca británica dio nombre a la época victoriana?",
+        "opciones": [
+            "Carlota",
+            "Victoria",
+            "María I",
+            "Ana",
+            "Isabel I",
+            "Isabel II"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿En qué ciudad italiana tuvo uno de sus principales focos iniciales el Renacimiento?",
+        "opciones": [
+            "Milán",
+            "Nápoles",
+            "Florencia",
+            "Turín",
+            "Venecia",
+            "Génova"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué líder soviético afrontó la crisis de los misiles de Cuba?",
+        "opciones": [
+            "Nikolái Bujarin",
+            "Iósif Stalin",
+            "Leonid Brézhnev",
+            "Mijaíl Gorbachov",
+            "Yuri Andrópov",
+            "Nikita Jrushchov"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿En qué ciudad ocurrió la defenestración de 1618?",
+        "opciones": [
+            "Budapest",
+            "Varsovia",
+            "Berlín",
+            "Praga",
+            "Viena",
+            "Múnich"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿En qué región histórica surgió la civilización sumeria?",
+        "opciones": [
+            "Mesopotamia",
+            "Creta",
+            "Valle del Nilo",
+            "Anatolia",
+            "Valle del Indo",
+            "Levante mediterráneo"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cómo se conoce la oleada revolucionaria europea de 1848?",
+        "opciones": [
+            "La Primavera de los Pueblos",
+            "La Comuna de París",
+            "La Primavera Árabe",
+            "La Revolución Gloriosa",
+            "El Bienio Progresista",
+            "La Restauración"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién fundó el Imperio mongol y unificó las tribus de la estepa?",
+        "opciones": [
+            "Gengis Kan",
+            "Batu Kan",
+            "Atila",
+            "Tamerlán",
+            "Ogotai Kan",
+            "Kublai Kan"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué aviadora fue la primera mujer en cruzar en solitario el Atlántico en avión?",
+        "opciones": [
+            "Valentina Tereshkova",
+            "Amelia Earhart",
+            "Harriet Quimby",
+            "Amy Johnson",
+            "Bessie Coleman",
+            "Jacqueline Cochran"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué dinastía accedió al trono español con Felipe V?",
+        "opciones": [
+            "Los Habsburgo-Lorena",
+            "Los Trastámara",
+            "Los Borbones",
+            "Los Saboya",
+            "Los Braganza",
+            "Los Austrias"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿En qué antiguo reino gobernó el faraón Akenatón?",
+        "opciones": [
+            "Nubia",
+            "Hatti",
+            "Egipto",
+            "Asiria",
+            "Persia",
+            "Babilonia"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Dónde se celebró el Congreso que reorganizó Europa en 1815?",
+        "opciones": [
+            "Berlín",
+            "Londres",
+            "París",
+            "Ginebra",
+            "Aquisgrán",
+            "Viena"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿En qué reino tuvo lugar la guerra de las Dos Rosas?",
+        "opciones": [
+            "Inglaterra",
+            "Castilla",
+            "Francia",
+            "Portugal",
+            "Navarra",
+            "Escocia"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién fue el último emperador bizantino?",
+        "opciones": [
+            "Teodosio I",
+            "Alejo I Comneno",
+            "Constantino XI Paleólogo",
+            "Miguel VIII",
+            "Basilio II",
+            "Justiniano I"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo se llamó la policía política bolchevique creada en 1917?",
+        "opciones": [
+            "KGB",
+            "Ojrana",
+            "Cheka",
+            "Gestapo",
+            "NKVD",
+            "Stasi"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué antigua potencia fue destruida por Roma al final de las guerras púnicas?",
+        "opciones": [
+            "Corinto",
+            "Siracusa",
+            "Tebas",
+            "Mileto",
+            "Esparta",
+            "Cartago"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿En qué batalla fue derrotado definitivamente Napoleón en 1815?",
+        "opciones": [
+            "Waterloo",
+            "Leipzig",
+            "Austerlitz",
+            "Jena",
+            "Borodinó",
+            "Wagram"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué planeta tiene un día sideral más largo que su propio año?",
+        "opciones": [
+            "Marte",
+            "Mercurio",
+            "Júpiter",
+            "Neptuno",
+            "Venus",
+            "Saturno"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué símbolo químico corresponde al wolframio?",
+        "opciones": [
+            "W",
+            "Tu",
+            "Wa",
+            "Wr",
+            "Wo",
+            "Wh"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué valor tiene el pH de una disolución neutra a 25 °C?",
+        "opciones": [
+            "5",
+            "10",
+            "1",
+            "14",
+            "0",
+            "7"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Aproximadamente a qué velocidad viaja la luz en el vacío?",
+        "opciones": [
+            "1 500 000 km/s",
+            "30 000 000 km/s",
+            "300 000 km/s",
+            "30 000 km/s",
+            "150 000 km/s",
+            "3 000 km/s"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué zona del interior terrestre es líquida y rodea al núcleo interno?",
+        "opciones": [
+            "Núcleo interno",
+            "Astenosfera",
+            "Núcleo externo",
+            "Corteza oceánica",
+            "Litosfera",
+            "Manto inferior"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cuál es la estrella más cercana al Sol?",
+        "opciones": [
+            "Altair",
+            "Barnard",
+            "Sirio",
+            "Vega",
+            "Próxima Centauri",
+            "Betelgeuse"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cuál de estos gases nobles constituye cerca del 1 % de la atmósfera terrestre?",
+        "opciones": [
+            "Radón",
+            "Helio",
+            "Xenón",
+            "Argón",
+            "Kriptón",
+            "Neón"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué tipo de enlace mantiene unidos los iones en el cloruro de sodio?",
+        "opciones": [
+            "Enlace covalente",
+            "Enlace iónico",
+            "Enlace glucosídico",
+            "Enlace metálico",
+            "Enlace de hidrógeno",
+            "Enlace peptídico"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué enzima de la saliva inicia la digestión del almidón?",
+        "opciones": [
+            "Lipasa",
+            "Lactasa",
+            "Amilasa",
+            "Tripsina",
+            "Maltasa",
+            "Pepsina"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué orgánulo celular produce la mayor parte del ATP en células eucariotas?",
+        "opciones": [
+            "Peroxisoma",
+            "Ribosoma",
+            "Retículo endoplasmático",
+            "Lisosoma",
+            "Aparato de Golgi",
+            "Mitocondria"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué mineral ocupa el nivel 10 de la escala de dureza de Mohs?",
+        "opciones": [
+            "Cuarzo",
+            "Topacio",
+            "Corindón",
+            "Feldespato",
+            "Yeso",
+            "Diamante"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se llaman las rocas formadas al enfriarse y solidificarse el magma o la lava?",
+        "opciones": [
+            "Evaporíticas",
+            "Ígneas",
+            "Metamórficas",
+            "Detríticas",
+            "Orgánicas",
+            "Sedimentarias"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué grupo sanguíneo se considera donante universal de glóbulos rojos?",
+        "opciones": [
+            "A negativo",
+            "O positivo",
+            "AB negativo",
+            "O negativo",
+            "AB positivo",
+            "B positivo"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué vitamina puede sintetizar la piel humana gracias a la radiación ultravioleta?",
+        "opciones": [
+            "Vitamina E",
+            "Vitamina B12",
+            "Vitamina D",
+            "Vitamina A",
+            "Vitamina K",
+            "Vitamina C"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué parte del tronco regula la respiración automática?",
+        "opciones": [
+            "Bulbo raquídeo",
+            "Tálamo",
+            "Corteza visual",
+            "Cuerpo calloso",
+            "Hipocampo",
+            "Cerebelo"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué unidad del Sistema Internacional mide el trabajo y la energía?",
+        "opciones": [
+            "Julio",
+            "Amperio",
+            "Culombio",
+            "Newton",
+            "Pascal",
+            "Vatio"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿En qué se diferencian dos isótopos de un mismo elemento?",
+        "opciones": [
+            "En el número de neutrones",
+            "En el nombre químico",
+            "En el número atómico",
+            "En la carga del núcleo",
+            "En el número de protones",
+            "En el número de electrones de valencia siempre"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cómo se denomina a los animales más activos al amanecer y al atardecer?",
+        "opciones": [
+            "Vespertinos",
+            "Crepusculares",
+            "Diurnos",
+            "Matutinos",
+            "Catेमerales",
+            "Nocturnos"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué nombre reciben las bacterias con forma de bastoncillo?",
+        "opciones": [
+            "Estafilococos",
+            "Diplococos",
+            "Espirilos",
+            "Vibrios",
+            "Bacilos",
+            "Cocos"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué ácido es el principal responsable de la acidez del vinagre?",
+        "opciones": [
+            "Ácido fórmico",
+            "Ácido cítrico",
+            "Ácido tartárico",
+            "Ácido málico",
+            "Ácido acético",
+            "Ácido láctico"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué elemento químico forma tanto el grafito como el diamante?",
+        "opciones": [
+            "Carbono",
+            "Fósforo",
+            "Boro",
+            "Azufre",
+            "Germanio",
+            "Silicio"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué ley relaciona presión y volumen a temperatura constante?",
+        "opciones": [
+            "Ley de Gay-Lussac",
+            "Ley de Charles",
+            "Ley de Faraday",
+            "Ley de Ohm",
+            "Ley de Avogadro",
+            "Ley de Boyle-Mariotte"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se llama la pérdida de vapor de agua a través de las hojas de una planta?",
+        "opciones": [
+            "Respiración anaerobia",
+            "Transpiración",
+            "Fototropismo",
+            "Fecundación",
+            "Germinación",
+            "Polinización"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cuál es la unidad estructural y funcional básica de los seres vivos?",
+        "opciones": [
+            "El cromosoma",
+            "La molécula",
+            "El tejido",
+            "El órgano",
+            "El átomo",
+            "La célula"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se llama el desplazamiento al rojo de la luz galáctica?",
+        "opciones": [
+            "Corrimiento al rojo",
+            "Paralaje",
+            "Efecto Doppler transversal",
+            "Aberración",
+            "Efecto fotoeléctrico",
+            "Lente gravitatoria"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿A qué tipo espectral pertenece el Sol?",
+        "opciones": [
+            "F8Ib",
+            "B2V",
+            "K1III",
+            "A0V",
+            "G2V",
+            "M5V"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién observó las cuatro grandes lunas de Júpiter con telescopio?",
+        "opciones": [
+            "Johannes Kepler",
+            "Edmond Halley",
+            "Tycho Brahe",
+            "Galileo Galilei",
+            "Christiaan Huygens",
+            "Nicolás Copérnico"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué satélite natural de Saturno posee una atmósfera densa rica en nitrógeno?",
+        "opciones": [
+            "Mimas",
+            "Titán",
+            "Encélado",
+            "Jápeto",
+            "Rea",
+            "Dione"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cuál es el elemento químico más abundante del universo?",
+        "opciones": [
+            "Nitrógeno",
+            "Carbono",
+            "Helio",
+            "Hierro",
+            "Hidrógeno",
+            "Oxígeno"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué materia invisible se infiere por sus efectos gravitatorios?",
+        "opciones": [
+            "Viento solar",
+            "Antimateria ordinaria",
+            "Materia oscura",
+            "Presión de radiación",
+            "Radiación infrarroja",
+            "Energía química"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué estructura del ojo cambia de forma para enfocar objetos a distintas distancias?",
+        "opciones": [
+            "Retina",
+            "Cristalino",
+            "Esclerótica",
+            "Iris",
+            "Córnea",
+            "Humor vítreo"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué vasos sanguíneos llevan la sangre desde el corazón hacia los tejidos?",
+        "opciones": [
+            "Vénulas",
+            "Sinusoides venosos",
+            "Capilares linfáticos",
+            "Arterias",
+            "Conductos torácicos",
+            "Venas"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué proteínas del sistema inmune se unen a los antígenos?",
+        "opciones": [
+            "Anticuerpos",
+            "Fosfolípidos",
+            "Hemoglobinas",
+            "Colágenos",
+            "Hormonas esteroideas",
+            "Enzimas digestivas"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué proceso copia la información del ADN en una molécula de ARN?",
+        "opciones": [
+            "Replicación",
+            "Fosforilación",
+            "Transcripción",
+            "Mutación",
+            "Recombinación",
+            "Traducción"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué proceso traduce el ARN mensajero en una proteína?",
+        "opciones": [
+            "Transcripción",
+            "Traducción",
+            "Replicación",
+            "Fermentación",
+            "Meiosis",
+            "Glucólisis"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué tipo de biomolécula está formado por cadenas de aminoácidos?",
+        "opciones": [
+            "Esteroide",
+            "Proteína",
+            "Ácido nucleico",
+            "Fosfolípido",
+            "Triglicérido",
+            "Polisacárido"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué mide principalmente la escala de pH?",
+        "opciones": [
+            "La conductividad térmica",
+            "La densidad",
+            "La presión osmótica",
+            "La salinidad total",
+            "La viscosidad",
+            "La acidez o basicidad"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué elemento químico tiene el símbolo K?",
+        "opciones": [
+            "Potasio",
+            "Calcio",
+            "Níquel",
+            "Cobalto",
+            "Fósforo",
+            "Kriptón"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué elemento no metálico es líquido a temperatura ambiente?",
+        "opciones": [
+            "Azufre",
+            "Fósforo",
+            "Flúor",
+            "Cloro",
+            "Yodo",
+            "Bromo"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué fuerza mantiene a los planetas en órbita alrededor del Sol?",
+        "opciones": [
+            "Presión atmosférica",
+            "Fuerza nuclear fuerte",
+            "Fuerza de rozamiento",
+            "Fuerza magnética terrestre",
+            "Fuerza nuclear débil",
+            "Gravedad"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cuántos cromosomas tiene normalmente una célula somática humana?",
+        "opciones": [
+            "46",
+            "48",
+            "92",
+            "44",
+            "23",
+            "22"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿En qué tipo de roca se transforma normalmente la caliza al sufrir metamorfismo?",
+        "opciones": [
+            "Basalto",
+            "Mármol",
+            "Conglomerado",
+            "Pizarra",
+            "Arenisca",
+            "Granito"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué naturalista formuló la selección natural junto con Wallace?",
+        "opciones": [
+            "Louis Pasteur",
+            "Carl Linnaeus",
+            "James Hutton",
+            "Gregor Mendel",
+            "Jean-Baptiste Lamarck",
+            "Charles Darwin"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se llama la rama de la biología que estudia los hongos?",
+        "opciones": [
+            "Briología",
+            "Herpetología",
+            "Micología",
+            "Ictiología",
+            "Ornitología",
+            "Entomología"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué disciplina estudia específicamente los insectos?",
+        "opciones": [
+            "Etología",
+            "Carcinología",
+            "Mastozoología",
+            "Entomología",
+            "Aracnología",
+            "Malacología"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué gas liberan las plantas como producto de la fotosíntesis oxigénica?",
+        "opciones": [
+            "Hidrógeno",
+            "Metano",
+            "Oxígeno",
+            "Nitrógeno",
+            "Dióxido de carbono",
+            "Ozono"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué color visible tiene, en general, la longitud de onda más corta?",
+        "opciones": [
+            "Verde",
+            "Azul",
+            "Naranja",
+            "Violeta",
+            "Rojo",
+            "Amarillo"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿En qué orgánulo de las células vegetales tiene lugar la fotosíntesis?",
+        "opciones": [
+            "Centrosoma",
+            "Núcleo",
+            "Lisosoma",
+            "Ribosoma",
+            "Cloroplasto",
+            "Mitocondria"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cómo se denomina la fase del desarrollo de un insecto entre larva y adulto?",
+        "opciones": [
+            "Pupa",
+            "Ninfa",
+            "Huevo",
+            "Muda",
+            "Larva",
+            "Imago"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué metal forma parte del grupo hemo de la hemoglobina?",
+        "opciones": [
+            "Cobre",
+            "Calcio",
+            "Magnesio",
+            "Manganeso",
+            "Zinc",
+            "Hierro"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué partícula subatómica no tiene carga eléctrica?",
+        "opciones": [
+            "Protón",
+            "Neutrón",
+            "Alfa",
+            "Muón",
+            "Positrón",
+            "Electrón"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué símbolo químico representa la plata?",
+        "opciones": [
+            "Au",
+            "Pb",
+            "Hg",
+            "Pt",
+            "Ag",
+            "Sn"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué símbolo químico corresponde al plomo?",
+        "opciones": [
+            "Pm",
+            "Pt",
+            "Pr",
+            "Pd",
+            "Pb",
+            "Po"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cómo se llama el cambio de dirección de la luz al pasar de un medio a otro?",
+        "opciones": [
+            "Refracción",
+            "Reflexión",
+            "Interferencia",
+            "Dispersión Raman",
+            "Difracción",
+            "Polarización"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Por qué el sonido no puede propagarse por el vacío?",
+        "opciones": [
+            "Porque siempre se convierte en calor",
+            "Porque no tiene frecuencia",
+            "Porque carece de longitud de onda",
+            "Porque viaja más rápido que la luz",
+            "Porque solo se propaga en líquidos",
+            "Porque necesita un medio material"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué unidad del Sistema Internacional mide la carga eléctrica?",
+        "opciones": [
+            "Amperio",
+            "Tesla",
+            "Culombio",
+            "Ohmio",
+            "Voltio",
+            "Faradio"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué unidad de temperatura comienza en el cero absoluto?",
+        "opciones": [
+            "Delisle",
+            "Kelvin",
+            "Celsius",
+            "Fahrenheit",
+            "Réaumur",
+            "Rømer"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué cuerpo celeste ejerce la mayor influencia gravitatoria en las mareas terrestres?",
+        "opciones": [
+            "Sirio",
+            "Venus",
+            "Júpiter",
+            "Mercurio",
+            "Marte",
+            "La Luna"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se denomina la discontinuidad que separa la corteza terrestre del manto?",
+        "opciones": [
+            "Discontinuidad de Lehmann",
+            "Discontinuidad de Gutenberg",
+            "Límite de Chandrasekhar",
+            "Discontinuidad de Mohorovičić",
+            "Límite de Roche",
+            "Frontera de Hayashi"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué fenómeno explica principalmente el color azul del cielo?",
+        "opciones": [
+            "Dispersión de Rayleigh",
+            "Refracción atmosférica",
+            "Difracción de Fraunhofer",
+            "Efecto fotoeléctrico",
+            "Dispersión Raman",
+            "Efecto Compton"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién escribió la novela El nombre de la rosa?",
+        "opciones": [
+            "Cesare Pavese",
+            "Umberto Eco",
+            "Primo Levi",
+            "Italo Calvino",
+            "Dino Buzzati",
+            "Alessandro Manzoni"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué autor escribió la novela El proceso?",
+        "opciones": [
+            "Franz Kafka",
+            "Rainer Maria Rilke",
+            "Thomas Mann",
+            "Robert Musil",
+            "Stefan Zweig",
+            "Hermann Hesse"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué escritor argentino publicó el libro de relatos El Aleph?",
+        "opciones": [
+            "Leopoldo Marechal",
+            "Adolfo Bioy Casares",
+            "Ernesto Sabato",
+            "Roberto Arlt",
+            "Julio Cortázar",
+            "Jorge Luis Borges"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Quién escribió la novela La colmena?",
+        "opciones": [
+            "Juan Goytisolo",
+            "Camilo José Cela",
+            "Gonzalo Torrente Ballester",
+            "Ramón J. Sender",
+            "Miguel Delibes",
+            "Carmen Martín Gaite"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué poeta español publicó el poemario Campos de Castilla?",
+        "opciones": [
+            "Antonio Machado",
+            "Juan Ramón Jiménez",
+            "Luis Cernuda",
+            "Jorge Guillén",
+            "Vicente Aleixandre",
+            "Pedro Salinas"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién es el autor de El árbol de la ciencia?",
+        "opciones": [
+            "Ramón del Valle-Inclán",
+            "Vicente Blasco Ibáñez",
+            "Miguel de Unamuno",
+            "Pío Baroja",
+            "Benito Pérez Galdós",
+            "Azorín"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué escritora catalana publicó La plaça del Diamant?",
+        "opciones": [
+            "Mercè Rodoreda",
+            "Carme Riera",
+            "Montserrat Roig",
+            "Narcís Oller",
+            "Maria Aurèlia Capmany",
+            "Caterina Albert"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién escribió la obra teatral Esperando a Godot?",
+        "opciones": [
+            "Eugène Ionesco",
+            "Jean Genet",
+            "Arthur Miller",
+            "Samuel Beckett",
+            "Harold Pinter",
+            "Tennessee Williams"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué escritor francés es autor de El extranjero?",
+        "opciones": [
+            "Gustave Flaubert",
+            "Albert Camus",
+            "Jean-Paul Sartre",
+            "Émile Zola",
+            "Marcel Proust",
+            "André Gide"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Quién escribió El retrato de Dorian Gray?",
+        "opciones": [
+            "Charles Dickens",
+            "Arthur Conan Doyle",
+            "Bram Stoker",
+            "Robert Louis Stevenson",
+            "H. G. Wells",
+            "Oscar Wilde"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué novelista escribió Moby-Dick?",
+        "opciones": [
+            "Walt Whitman",
+            "Edgar Allan Poe",
+            "Mark Twain",
+            "Herman Melville",
+            "Nathaniel Hawthorne",
+            "Jack London"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Quién escribió la novela Middlemarch?",
+        "opciones": [
+            "Elizabeth Gaskell",
+            "Charlotte Brontë",
+            "George Eliot",
+            "Virginia Woolf",
+            "Jane Austen",
+            "Mary Shelley"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Quién es el autor de la Divina comedia?",
+        "opciones": [
+            "Francesco Petrarca",
+            "Nicolás Maquiavelo",
+            "Ludovico Ariosto",
+            "Torquato Tasso",
+            "Dante Alighieri",
+            "Giovanni Boccaccio"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué poeta medieval inglés escribió Los cuentos de Canterbury?",
+        "opciones": [
+            "Geoffrey Chaucer",
+            "John Milton",
+            "William Langland",
+            "Thomas Malory",
+            "John Gower",
+            "Edmund Spenser"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué compositor italiano estrenó la ópera La traviata?",
+        "opciones": [
+            "Giacomo Puccini",
+            "Claudio Monteverdi",
+            "Giuseppe Verdi",
+            "Gioachino Rossini",
+            "Vincenzo Bellini",
+            "Gaetano Donizetti"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Quién compuso el célebre Bolero?",
+        "opciones": [
+            "Erik Satie",
+            "Camille Saint-Saëns",
+            "Hector Berlioz",
+            "Maurice Ravel",
+            "Claude Debussy",
+            "Gabriel Fauré"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué compositor alemán creó la cantata escénica Carmina Burana?",
+        "opciones": [
+            "Carl Orff",
+            "Richard Strauss",
+            "Paul Hindemith",
+            "Max Reger",
+            "Kurt Weill",
+            "Hans Pfitzner"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién compuso la música de la suite Peer Gynt?",
+        "opciones": [
+            "Jean Sibelius",
+            "Edvard Grieg",
+            "Frederick Delius",
+            "Wilhelm Stenhammar",
+            "Johan Svendsen",
+            "Carl Nielsen"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué streamer español organiza el evento de boxeo La Velada del Año?",
+        "opciones": [
+            "Ibai Llanos",
+            "Auronplay",
+            "Llados",
+            "IlloJuan",
+            "ElXokas",
+            "Rubius"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿A qué movimiento artístico pertenece La persistencia de la memoria?",
+        "opciones": [
+            "Cubismo",
+            "Futurismo",
+            "Puntillismo",
+            "Neoclasicismo",
+            "Expresionismo",
+            "Surrealismo"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Quién pintó el cuadro Las meninas?",
+        "opciones": [
+            "José de Ribera",
+            "Francisco de Goya",
+            "Bartolomé Esteban Murillo",
+            "Diego Velázquez",
+            "El Greco",
+            "Francisco de Zurbarán"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué arquitecto diseñó la casa conocida como Fallingwater?",
+        "opciones": [
+            "Philip Johnson",
+            "Walter Gropius",
+            "Louis Sullivan",
+            "Le Corbusier",
+            "Frank Lloyd Wright",
+            "Ludwig Mies van der Rohe"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué pintor renacentista creó El nacimiento de Venus?",
+        "opciones": [
+            "Rafael Sanzio",
+            "Andrea Mantegna",
+            "Tiziano",
+            "Piero della Francesca",
+            "Sandro Botticelli",
+            "Masaccio"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién pintó El beso, obra emblemática del modernismo vienés?",
+        "opciones": [
+            "Richard Gerstl",
+            "Koloman Moser",
+            "Oskar Kokoschka",
+            "Alfred Kubin",
+            "Egon Schiele",
+            "Gustav Klimt"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué arquitecto catalán diseñó la Sagrada Familia?",
+        "opciones": [
+            "Ricardo Bofill",
+            "Antoni Gaudí",
+            "Lluís Domènech i Montaner",
+            "Enric Miralles",
+            "Rafael Moneo",
+            "Josep Puig i Cadafalch"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿En qué ciudad italiana se encuentra la Galería Uffizi?",
+        "opciones": [
+            "Florencia",
+            "Venecia",
+            "Siena",
+            "Roma",
+            "Bolonia",
+            "Milán"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Con qué etapa artística de Picasso se asocia la obra La vida?",
+        "opciones": [
+            "Período surrealista",
+            "Período neoclásico",
+            "Período rosa",
+            "Cubismo analítico",
+            "Período azul",
+            "Cubismo sintético"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién compuso el ballet La consagración de la primavera?",
+        "opciones": [
+            "Serguéi Prokófiev",
+            "Piotr Chaikovski",
+            "Dmitri Shostakóvich",
+            "Ígor Stravinski",
+            "Serguéi Rajmáninov",
+            "Modest Músorgski"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué compositor escribió la ópera La flauta mágica?",
+        "opciones": [
+            "Carl Maria von Weber",
+            "Wolfgang Amadeus Mozart",
+            "Joseph Haydn",
+            "Antonio Salieri",
+            "Christoph Willibald Gluck",
+            "Ludwig van Beethoven"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué pintor neerlandés realizó La ronda de noche?",
+        "opciones": [
+            "Jan Steen",
+            "Frans Hals",
+            "Jacob van Ruisdael",
+            "Pieter de Hooch",
+            "Johannes Vermeer",
+            "Rembrandt"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Quién escribió la novela El maestro y Margarita?",
+        "opciones": [
+            "Borís Pasternak",
+            "Fiódor Dostoievski",
+            "Iván Turguénev",
+            "Nikolái Gógol",
+            "Mijaíl Bulgákov",
+            "Máximo Gorki"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué escritor mexicano publicó la novela Pedro Páramo?",
+        "opciones": [
+            "Juan Rulfo",
+            "Octavio Paz",
+            "Carlos Fuentes",
+            "José Revueltas",
+            "Fernando del Paso",
+            "Juan José Arreola"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién escribió Los detectives salvajes?",
+        "opciones": [
+            "Sergio Pitol",
+            "Roberto Bolaño",
+            "Manuel Puig",
+            "Jorge Edwards",
+            "Ricardo Piglia",
+            "José Donoso"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué novelista peruano escribió La ciudad y los perros?",
+        "opciones": [
+            "Alfredo Bryce Echenique",
+            "Julio Ramón Ribeyro",
+            "José María Arguedas",
+            "César Vallejo",
+            "Mario Vargas Llosa",
+            "Manuel Scorza"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién es el autor de la novela El túnel?",
+        "opciones": [
+            "Adolfo Bioy Casares",
+            "Ernesto Sabato",
+            "Jorge Luis Borges",
+            "Manuel Mujica Lainez",
+            "Leopoldo Marechal",
+            "Roberto Arlt"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué poeta italiano escribió el Cancionero dedicado a Laura?",
+        "opciones": [
+            "Torquato Tasso",
+            "Francesco Petrarca",
+            "Giambattista Marino",
+            "Giovanni Boccaccio",
+            "Ludovico Ariosto",
+            "Dante Alighieri"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Quién compuso la ópera El barbero de Sevilla?",
+        "opciones": [
+            "Vincenzo Bellini",
+            "Gaetano Donizetti",
+            "Giuseppe Verdi",
+            "Giacomo Puccini",
+            "Gioachino Rossini",
+            "Georges Bizet"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué pintor estadounidense realizó el cuadro American Gothic?",
+        "opciones": [
+            "Grant Wood",
+            "Thomas Hart Benton",
+            "Andrew Wyeth",
+            "Winslow Homer",
+            "John Singer Sargent",
+            "Edward Hopper"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Quién creó la estampa La gran ola de Kanagawa?",
+        "opciones": [
+            "Katsushika Hokusai",
+            "Kitagawa Utamaro",
+            "Tawaraya Sōtatsu",
+            "Tōshūsai Sharaku",
+            "Utagawa Hiroshige",
+            "Ogata Kōrin"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué compositor escribió las Variaciones Goldberg?",
+        "opciones": [
+            "Georg Friedrich Händel",
+            "Johann Sebastian Bach",
+            "Antonio Vivaldi",
+            "Jean-Philippe Rameau",
+            "Georg Philipp Telemann",
+            "Domenico Scarlatti"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Quién diseñó el edificio del Museo Guggenheim de Nueva York?",
+        "opciones": [
+            "I. M. Pei",
+            "Frank Lloyd Wright",
+            "Renzo Piano",
+            "Norman Foster",
+            "Richard Rogers",
+            "Frank Gehry"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿A qué movimiento artístico se asocia el pintor neerlandés Piet Mondrian?",
+        "opciones": [
+            "De Stijl",
+            "Dadaísmo",
+            "Fauvismo",
+            "Bauhaus",
+            "Constructivismo",
+            "Expresionismo"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué escritor medieval catalán es autor de Tirant lo Blanc?",
+        "opciones": [
+            "Jordi de Sant Jordi",
+            "Bernat Metge",
+            "Ramon Llull",
+            "Ausiàs March",
+            "Joanot Martorell",
+            "Jaume Roig"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién compuso Cuadros de una exposición?",
+        "opciones": [
+            "Nikolái Rimski-Kórsakov",
+            "Piotr Chaikovski",
+            "Aleksandr Borodín",
+            "César Cui",
+            "Mijaíl Glinka",
+            "Modest Músorgski"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué estructura de datos sigue el principio LIFO?",
+        "opciones": [
+            "Tabla hash",
+            "Pila (stack)",
+            "Árbol binario",
+            "Cola (queue)",
+            "Lista circular",
+            "Grafo dirigido"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué estructura de datos sigue el principio FIFO?",
+        "opciones": [
+            "Montículo",
+            "Grafo ponderado",
+            "Pila (stack)",
+            "Tabla hash",
+            "Cola (queue)",
+            "Árbol AVL"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué algoritmo busca por mitades en una lista ordenada?",
+        "opciones": [
+            "Búsqueda lineal",
+            "Búsqueda en profundidad",
+            "Ordenación por inserción",
+            "Algoritmo de Dijkstra",
+            "Búsqueda binaria",
+            "Ordenación burbuja"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Quién creó originalmente el núcleo del sistema operativo Linux?",
+        "opciones": [
+            "Andrew Tanenbaum",
+            "Dennis Ritchie",
+            "Ken Thompson",
+            "Bjarne Stroustrup",
+            "Richard Stallman",
+            "Linus Torvalds"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué significan las siglas SQL?",
+        "opciones": [
+            "Server Query Layout",
+            "Structured Quality List",
+            "Standard Queue Link",
+            "System Query Logic",
+            "Sequential Question Language",
+            "Structured Query Language"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué significan las siglas API en desarrollo de software?",
+        "opciones": [
+            "Interfaz de protección de archivos",
+            "Interfaz de programación de aplicaciones",
+            "Índice de procesos automatizados",
+            "Protocolo de acceso a Internet",
+            "Aplicación de procesamiento interno",
+            "Arquitectura de programas integrados"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué utiliza la criptografía asimétrica para cifrar y descifrar información?",
+        "opciones": [
+            "Una única contraseña compartida",
+            "Una tabla de sustitución fija",
+            "Dos claves idénticas guardadas localmente",
+            "Un par de claves pública y privada",
+            "Un certificado sin claves",
+            "Una dirección IP y un puerto"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué combina la autenticación de dos factores?",
+        "opciones": [
+            "Dos códigos enviados al mismo dispositivo siempre",
+            "Dos nombres de usuario",
+            "Dos preguntas secretas",
+            "Una contraseña escrita dos veces",
+            "Dos factores de categorías distintas",
+            "Dos contraseñas iguales"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué es el phishing?",
+        "opciones": [
+            "Un sistema de copias de seguridad",
+            "Un método de compresión de imágenes",
+            "Un engaño para obtener datos haciéndose pasar por una entidad fiable",
+            "Un tipo de memoria RAM",
+            "Una técnica para refrigerar procesadores",
+            "Un protocolo para cifrar discos"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué produce una función hash criptográfica?",
+        "opciones": [
+            "Una dirección física de memoria",
+            "Un resumen de longitud fija",
+            "Una clave privada recuperable",
+            "Una compresión sin pérdida",
+            "Una firma manuscrita digitalizada",
+            "Una copia reversible del archivo"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué extensión identifica habitualmente un archivo de código Python?",
+        "opciones": [
+            ".ph",
+            ".pyt",
+            ".py",
+            ".pn",
+            ".pyoj",
+            ".pt"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué lenguaje fue diseñado específicamente para la máquina virtual JVM?",
+        "opciones": [
+            "Assembly x86",
+            "C",
+            "Fortran",
+            "Objective-C",
+            "Java",
+            "Pascal"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Para qué se utiliza principalmente Git?",
+        "opciones": [
+            "Renderizado 3D",
+            "Diseño de bases de datos relacionales",
+            "Control de versiones",
+            "Edición de vídeo",
+            "Administración de redes Wi-Fi",
+            "Compresión de audio"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué caracteriza al software de código abierto?",
+        "opciones": [
+            "No puede utilizarse comercialmente",
+            "Siempre es gratuito y sin condiciones",
+            "Permite consultar y, según su licencia, modificar el código fuente",
+            "No necesita mantenimiento",
+            "Funciona únicamente en Linux",
+            "Solo puede ejecutarse sin conexión"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿En qué tarea destaca especialmente una GPU moderna?",
+        "opciones": [
+            "Almacenamiento permanente de archivos",
+            "Enrutamiento de paquetes entre redes",
+            "Regulación de la tensión de la fuente",
+            "Procesamiento paralelo de grandes cantidades de datos",
+            "Gestión exclusiva del teclado",
+            "Lectura de discos ópticos"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué tecnología inalámbrica conecta dispositivos a corta distancia?",
+        "opciones": [
+            "LoRaWAN",
+            "GPS",
+            "Bluetooth",
+            "LTE",
+            "NFC por satélite",
+            "Ethernet"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Para qué sirve principalmente la memoria caché?",
+        "opciones": [
+            "Guardar datos de acceso frecuente para recuperarlos más rápido",
+            "Crear copias externas automáticas",
+            "Cifrar todo el disco duro",
+            "Aumentar físicamente la memoria RAM",
+            "Sustituir al procesador",
+            "Conservar archivos al apagar el equipo"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué tipo de unidad de almacenamiento carece de piezas mecánicas móviles?",
+        "opciones": [
+            "Disco magnetoóptico",
+            "SSD",
+            "Cinta magnética",
+            "Unidad óptica",
+            "Disquetera",
+            "HDD"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué permite la virtualización en un ordenador?",
+        "opciones": [
+            "Reparar automáticamente sectores físicos",
+            "Convertir cualquier archivo en imagen vectorial",
+            "Eliminar la necesidad de un sistema operativo",
+            "Aumentar la velocidad de la conexión a Internet",
+            "Ejecutar entornos informáticos virtuales sobre un sistema físico",
+            "Sustituir la memoria por almacenamiento en la nube"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué puerto TCP se asocia normalmente con HTTPS?",
+        "opciones": [
+            "25",
+            "21",
+            "443",
+            "80",
+            "110",
+            "8080"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué es una distribución de Linux?",
+        "opciones": [
+            "Un formato de compresión",
+            "Un lenguaje de programación creado por Linus Torvalds",
+            "Un protocolo de red inalámbrica",
+            "Un tipo de procesador ARM",
+            "Un sistema que combina el núcleo Linux con herramientas y paquetes de software",
+            "Una base de datos documental"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué componente constituye el núcleo central de un sistema operativo?",
+        "opciones": [
+            "Gestor de ventanas",
+            "Navegador",
+            "Kernel",
+            "Compilador",
+            "Firmware de la tarjeta de sonido",
+            "Bootloader gráfico"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Para qué se utiliza un CAPTCHA?",
+        "opciones": [
+            "Para cifrar conversaciones",
+            "Para medir la velocidad de descarga",
+            "Para localizar un móvil",
+            "Para traducir páginas web",
+            "Para distinguir usuarios humanos de programas automatizados",
+            "Para recuperar archivos borrados"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué estándar codifica caracteres de muchos idiomas?",
+        "opciones": [
+            "EBCDIC únicamente",
+            "Base64",
+            "Unicode",
+            "BCD",
+            "ASCII extendido exclusivamente",
+            "Morse"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo representa una imagen un formato vectorial?",
+        "opciones": [
+            "Mediante fotogramas de vídeo",
+            "Mediante una tabla de colores sin geometría",
+            "Mediante formas definidas matemáticamente",
+            "Mediante caracteres ASCII",
+            "Mediante una cuadrícula fija de píxeles",
+            "Mediante ondas de audio"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué tipo de código es un QR?",
+        "opciones": [
+            "Protocolo de cifrado",
+            "Formato de vídeo",
+            "Lenguaje de marcado",
+            "Código bidimensional",
+            "Código exclusivo de barras magnéticas",
+            "Código lineal de una sola dimensión"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué característica define a la memoria RAM convencional?",
+        "opciones": [
+            "Es un tipo de almacenamiento óptico",
+            "Conserva datos sin corriente durante años",
+            "Solo permite lectura",
+            "No puede modificarse durante el uso",
+            "Es volátil y pierde su contenido al cortar la alimentación",
+            "Se utiliza únicamente en tarjetas gráficas"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cuántos bits tiene una dirección IPv6?",
+        "opciones": [
+            "48",
+            "64",
+            "32",
+            "128",
+            "96",
+            "256"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué indica normalmente el código HTTP 404?",
+        "opciones": [
+            "Autenticación requerida",
+            "Redirección permanente",
+            "Solicitud correcta",
+            "Error interno del servidor",
+            "Recurso no encontrado",
+            "Acceso prohibido"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué es una cookie en el contexto de la navegación web?",
+        "opciones": [
+            "Un programa que bloquea todos los anuncios",
+            "Un protocolo de correo",
+            "Un certificado de la tarjeta gráfica",
+            "Un tipo de virus informático",
+            "Un pequeño dato que un sitio guarda en el navegador",
+            "Una imagen vectorial incrustada"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cómo se denomina el empate a 40-40 en un juego de tenis?",
+        "opciones": [
+            "Set point",
+            "Ventaja",
+            "Iguales (deuce)",
+            "Tie-break",
+            "Break point",
+            "Let"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿En qué torneo de Grand Slam se juega sobre tierra batida?",
+        "opciones": [
+            "Abierto de Estados Unidos",
+            "Laver Cup",
+            "Abierto de Australia",
+            "Roland Garros",
+            "Copa Davis",
+            "Wimbledon"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿En qué país se fundó la Badminton Association en 1893?",
+        "opciones": [
+            "Canadá",
+            "Argentina",
+            "Brasil",
+            "Egipto",
+            "Japón",
+            "Inglaterra"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cuántos puntos suma una transformación en rugby union?",
+        "opciones": [
+            "6",
+            "1",
+            "5",
+            "2",
+            "3",
+            "4"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué indica la bandera azul en una carrera de Fórmula 1?",
+        "opciones": [
+            "Que la pista está resbaladiza",
+            "Que se ha batido el récord de vuelta",
+            "Que quedan dos vueltas",
+            "Que un piloto debe facilitar el adelantamiento a otro más rápido",
+            "Que un coche debe entrar en boxes",
+            "Que la carrera queda suspendida"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué resultado representa un birdie en golf?",
+        "opciones": [
+            "Un golpe por encima del par",
+            "Igualar el par",
+            "Un golpe por debajo del par",
+            "Embocar desde el tee",
+            "Dos golpes por debajo del par",
+            "Dos golpes por encima del par"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué resultado representa un eagle en golf?",
+        "opciones": [
+            "Tres golpes por debajo del par",
+            "Igualar el par",
+            "Tres golpes por encima del par",
+            "Dos golpes por debajo del par",
+            "Un golpe por debajo del par",
+            "Un golpe por encima del par"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué término japonés designa una victoria decisiva en judo?",
+        "opciones": [
+            "Yuko",
+            "Shido",
+            "Koka",
+            "Hajime",
+            "Ippon",
+            "Waza-ari"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué arma de esgrima permite tocar válidamente en todo el cuerpo?",
+        "opciones": [
+            "Alabarda",
+            "Florete",
+            "Espada",
+            "Daga",
+            "Estoque",
+            "Sable"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué significa lograr un hat-trick en fútbol?",
+        "opciones": [
+            "Dar tres asistencias",
+            "Ganar tres partidos consecutivos",
+            "Marcar tres goles en un mismo partido",
+            "Detener tres penaltis",
+            "Marcar en tres competiciones",
+            "Marcar dos goles seguidos"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo se denomina la eliminación de un bateador tras tres strikes?",
+        "opciones": [
+            "Cambia de equipo",
+            "Queda eliminado por strikeout",
+            "Anota una carrera",
+            "Consigue un home run",
+            "Obtiene una base por bolas",
+            "Se repite el lanzamiento"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cuántos puntos suma un touchdown en fútbol americano?",
+        "opciones": [
+            "1",
+            "5",
+            "7",
+            "2",
+            "3",
+            "6"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué movimiento del ajedrez desplaza simultáneamente al rey y a una torre?",
+        "opciones": [
+            "Ahogado",
+            "Jaque doble",
+            "Gambito",
+            "Promoción",
+            "Enroque",
+            "Captura al paso"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cómo se llama la captura especial de un peón al paso en ajedrez?",
+        "opciones": [
+            "Captura al paso (en passant)",
+            "Promoción",
+            "Clavada",
+            "Enroque corto",
+            "Jaque descubierto",
+            "Zugzwang"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cuál es la distancia oficial de una maratón?",
+        "opciones": [
+            "42 km",
+            "42,195 km",
+            "43,5 km",
+            "41 km",
+            "45 km",
+            "40 km"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué tres disciplinas componen un triatlón olímpico?",
+        "opciones": [
+            "Natación, escalada y ciclismo",
+            "Remo, ciclismo y carrera a pie",
+            "Natación, vela y carrera a pie",
+            "Natación, ciclismo y carrera a pie",
+            "Ciclismo, esgrima y carrera a pie",
+            "Piragüismo, natación y remo"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Desde qué distancia se lanza el penalti de siete metros en balonmano?",
+        "opciones": [
+            "9 metros",
+            "6 metros",
+            "7 metros",
+            "11 metros",
+            "8 metros",
+            "10 metros"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué selección de rugby es conocida como los All Blacks?",
+        "opciones": [
+            "Australia",
+            "Fiyi",
+            "Sudáfrica",
+            "Nueva Zelanda",
+            "Inglaterra",
+            "Francia"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cómo se llama el desempate de un set de tenis?",
+        "opciones": [
+            "Deuce",
+            "Break point",
+            "Golden point",
+            "Tie-break",
+            "Let",
+            "Match point"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cuántos jugadores de cada equipo están normalmente en pista en voleibol?",
+        "opciones": [
+            "5",
+            "11",
+            "8",
+            "9",
+            "6",
+            "7"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cuánto dura el reloj de posesión en baloncesto FIBA?",
+        "opciones": [
+            "30 segundos",
+            "20 segundos",
+            "35 segundos",
+            "40 segundos",
+            "24 segundos",
+            "14 segundos"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué nombre recibe el grupo principal de ciclistas que rueda compacto en una carrera?",
+        "opciones": [
+            "Pelotón",
+            "Abanico",
+            "Corte",
+            "Lanzador",
+            "Grupeta",
+            "Escapada"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Cuántas pruebas componen el heptatlón?",
+        "opciones": [
+            "6",
+            "8",
+            "5",
+            "7",
+            "9",
+            "10"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué indica la expresión pole position en automovilismo?",
+        "opciones": [
+            "La entrada al pit lane",
+            "La vuelta más rápida de carrera",
+            "El primer puesto de salida",
+            "La última posición de la parrilla",
+            "El final de una carrera",
+            "Una sanción de tiempo"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué ocurre si un saque toca la red y cae en el cuadro correcto?",
+        "opciones": [
+            "Se cambia de lado",
+            "El saque cuenta como falta doble",
+            "El punto es para el restador",
+            "Se repite el saque por let",
+            "Se concede un punto al sacador",
+            "El sacador pierde el juego"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué queso se utiliza tradicionalmente en la carbonara romana?",
+        "opciones": [
+            "Gorgonzola",
+            "Pecorino Romano",
+            "Mascarpone",
+            "Taleggio",
+            "Provolone dulce",
+            "Fontina"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué arroz absorbe bien el caldo en algunas paellas?",
+        "opciones": [
+            "Arroz salvaje",
+            "Arroz arborio",
+            "Arroz jazmín",
+            "Arroz bomba",
+            "Arroz basmati",
+            "Arroz glutinoso"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿De qué ingrediente se elabora el tahini?",
+        "opciones": [
+            "Garbanzos",
+            "Semillas de amapola",
+            "Semillas de sésamo",
+            "Pipas de girasol",
+            "Almendras",
+            "Avellanas"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué sabor describe el término japonés umami?",
+        "opciones": [
+            "Dulce",
+            "Ácido",
+            "Amargo",
+            "Sabroso o cárnico",
+            "Picante",
+            "Astringente"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué hacen las levaduras durante la fermentación alcohólica?",
+        "opciones": [
+            "Transforman proteínas en almidón",
+            "Producen oxígeno a partir de luz",
+            "Transforman azúcares en alcohol y dióxido de carbono",
+            "Eliminan toda el agua del alimento",
+            "Convierten sal en ácido cítrico",
+            "Convierten grasas en proteínas"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿De qué animal procede la leche de la mozzarella di bufala?",
+        "opciones": [
+            "Camella",
+            "Cabra alpina",
+            "Vaca frisona",
+            "Búfala de agua",
+            "Oveja merina",
+            "Yegua"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿De qué cereal se obtiene tradicionalmente la sémola del cuscús?",
+        "opciones": [
+            "Trigo duro",
+            "Cebada",
+            "Centeno",
+            "Maíz",
+            "Arroz",
+            "Avena"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué es el ghee utilizado en la cocina del sur de Asia?",
+        "opciones": [
+            "Leche fermentada",
+            "Yogur concentrado",
+            "Aceite de mostaza",
+            "Jarabe de caña",
+            "Mantequilla clarificada",
+            "Queso curado"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué técnica culinaria caracteriza a la tempura japonesa?",
+        "opciones": [
+            "Fermentarlos con arroz",
+            "Rebozar ingredientes en una masa ligera y freírlos",
+            "Cocerlos lentamente en vino",
+            "Secarlos al sol",
+            "Cocinarlos al vapor en hojas",
+            "Asarlos bajo sal"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué tipo de preparación es la ratatouille francesa?",
+        "opciones": [
+            "Un pan dulce",
+            "Un arroz caldoso",
+            "Un pastel de carne",
+            "Una sopa de pescado",
+            "Una crema de queso",
+            "Un guiso de verduras"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué ingrediente suele ser la base del gazpacho andaluz moderno?",
+        "opciones": [
+            "Calabaza",
+            "Tomate",
+            "Pepino exclusivamente",
+            "Remolacha",
+            "Patata",
+            "Pimiento verde exclusivamente"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Con qué harina se prepara principalmente la polenta italiana?",
+        "opciones": [
+            "Harina de avena",
+            "Harina de centeno",
+            "Harina de maíz",
+            "Harina de garbanzo",
+            "Harina de trigo sarraceno",
+            "Harina de arroz"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué es una masa madre en panadería?",
+        "opciones": [
+            "Una mezcla de harina y mantequilla",
+            "Un agente químico de blanqueo",
+            "Un tipo de harina integral",
+            "Un molde de fermentación",
+            "Un cultivo de levaduras y bacterias usado para fermentar la masa",
+            "Una técnica para congelar pan"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿De qué país mediterráneo es originario el queso halloumi?",
+        "opciones": [
+            "Turquía",
+            "Grecia",
+            "Líbano",
+            "Chipre",
+            "Malta",
+            "Italia"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué recipiente de barro da nombre a un guiso tradicional del Magreb?",
+        "opciones": [
+            "Cazuela de barro gallega",
+            "Tandoor",
+            "Wok",
+            "Tagra",
+            "Cocotte",
+            "Tajín"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué hierba suele ser la base verde del chimichurri argentino?",
+        "opciones": [
+            "Albahaca",
+            "Eneldo",
+            "Cilantro",
+            "Menta",
+            "Estragón",
+            "Perejil"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿De qué se elabora principalmente el miso japonés?",
+        "opciones": [
+            "Arroz tostado sin fermentar",
+            "Soja fermentada",
+            "Pescado seco",
+            "Sésamo molido",
+            "Algas trituradas",
+            "Trigo germinado"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué bebida se obtiene fermentando té azucarado con una comunidad de microorganismos?",
+        "opciones": [
+            "Kéfir de leche",
+            "Kombucha",
+            "Kvas de remolacha",
+            "Horchata",
+            "Chicha morada",
+            "Mate cocido"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué ingredientes forman la base de una salsa bechamel clásica?",
+        "opciones": [
+            "Vinagre y mostaza",
+            "Leche y roux",
+            "Nata y queso azul",
+            "Yema y limón",
+            "Caldo y vino",
+            "Tomate y aceite"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué queso griego suele aparecer en la ensalada horiatiki?",
+        "opciones": [
+            "Kasseri",
+            "Manouri",
+            "Feta",
+            "Graviera",
+            "Kefalotyri",
+            "Mizithra"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué especia aporta el color amarillo intenso característico de muchos curris?",
+        "opciones": [
+            "Comino",
+            "Clavo",
+            "Cúrcuma",
+            "Cardamomo",
+            "Pimienta negra",
+            "Canela"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿De qué fruta se obtienen las ciruelas pasas?",
+        "opciones": [
+            "Ciruela",
+            "Dátil",
+            "Higo",
+            "Uva",
+            "Melocotón",
+            "Albaricoque"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué hongo comestible se conoce también como porcini en Italia?",
+        "opciones": [
+            "Boletus edulis",
+            "Morchella esculenta",
+            "Macrolepiota procera",
+            "Cantharellus tubaeformis",
+            "Lactarius deliciosus",
+            "Amanita muscaria"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué es el bulgur utilizado en muchas cocinas de Oriente Próximo?",
+        "opciones": [
+            "Arroz fermentado",
+            "Garbanzo molido",
+            "Cebada malteada",
+            "Sémola de maíz tostada",
+            "Mijo inflado",
+            "Trigo cocido, secado y partido"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué plato magrebí lleva huevos en salsa de tomate y pimiento?",
+        "opciones": [
+            "Cuscús tfaya",
+            "Briouat",
+            "Pastela",
+            "Shakshuka",
+            "Méchoui",
+            "Harira"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué creador español está detrás del podcast The Wild Project?",
+        "opciones": [
+            "Rubius",
+            "ElXokas",
+            "Llados",
+            "Ibai Llanos",
+            "IlloJuan",
+            "Jordi Wild"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué medida estadística ocupa la posición central al ordenar los datos?",
+        "opciones": [
+            "Media",
+            "Desviación típica",
+            "Moda",
+            "Rango",
+            "Mediana",
+            "Varianza"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué signo tiene el producto de dos números negativos?",
+        "opciones": [
+            "Cero",
+            "Positivo",
+            "Negativo",
+            "Depende del orden",
+            "No está definido",
+            "Imaginario"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué relación expresa el teorema de Pitágoras en un triángulo rectángulo?",
+        "opciones": [
+            "La hipotenusa es igual a la suma de los catetos",
+            "La suma de los ángulos siempre es 180 grados",
+            "El cuadrado de la hipotenusa es la suma de los cuadrados de los catetos",
+            "El área es base por altura",
+            "Los tres lados tienen la misma longitud",
+            "Los catetos siempre son paralelos"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cuánto suman los ángulos interiores de cualquier cuadrilátero plano?",
+        "opciones": [
+            "360 grados",
+            "270 grados",
+            "450 grados",
+            "180 grados",
+            "540 grados",
+            "720 grados"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿A cuántos grados equivale aproximadamente un radián?",
+        "opciones": [
+            "57,3 grados",
+            "60 grados",
+            "72 grados",
+            "30 grados",
+            "90 grados",
+            "45 grados"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué condición debe cumplir un número natural mayor que 1 para ser primo?",
+        "opciones": [
+            "Ser la suma de dos cuadrados",
+            "Ser impar",
+            "Tener más de dos divisores",
+            "Tener exactamente dos divisores positivos",
+            "Ser divisible entre 3",
+            "Terminar en 1, 3, 7 o 9"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué probabilidad hay de obtener un seis al lanzar un dado equilibrado de seis caras?",
+        "opciones": [
+            "1/3",
+            "1/5",
+            "5/6",
+            "1/4",
+            "1/6",
+            "1/2"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué operación permite hallar el exponente de una potencia?",
+        "opciones": [
+            "Potenciación",
+            "Factorial",
+            "Derivación",
+            "Logaritmo",
+            "Radicación",
+            "Integración"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué representa la derivada de una función en un punto?",
+        "opciones": [
+            "El área total bajo su gráfica",
+            "Su período de repetición",
+            "Su tasa de variación instantánea",
+            "El número de raíces",
+            "La suma de sus coeficientes",
+            "Su valor medio en todo el dominio"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo se llama el lado opuesto al ángulo recto en un triángulo rectángulo?",
+        "opciones": [
+            "Mediana",
+            "Cateto contiguo",
+            "Bisectriz",
+            "Apotema",
+            "Cateto opuesto",
+            "Hipotenusa"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cuántos lados tiene un decágono?",
+        "opciones": [
+            "10",
+            "20",
+            "12",
+            "9",
+            "11",
+            "8"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué tipo de media se calcula multiplicando los valores y extrayendo una raíz?",
+        "opciones": [
+            "Media cuadrática",
+            "Media geométrica",
+            "Media armónica",
+            "Moda",
+            "Mediana",
+            "Media aritmética"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cómo se llama una palabra formada al reordenar las letras de otra?",
+        "opciones": [
+            "Parónimo",
+            "Anagrama",
+            "Acrónimo",
+            "Hipérbaton",
+            "Palíndromo",
+            "Homónimo"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cómo se llaman palabras que suenan igual pero se escriben distinto?",
+        "opciones": [
+            "Homógrafas",
+            "Sinónimas",
+            "Homófonas",
+            "Antónimas",
+            "Parónimas",
+            "Polisémicas"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo se denomina la unión de dos vocales que se pronuncian en una misma sílaba?",
+        "opciones": [
+            "Sinéresis",
+            "Hiato",
+            "Sinalefa",
+            "Diéresis",
+            "Diptongo",
+            "Triptongo"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué fenómeno se produce cuando dos vocales contiguas pertenecen a sílabas distintas?",
+        "opciones": [
+            "Triptongo",
+            "Aféresis",
+            "Apócope",
+            "Sinalefa",
+            "Hiato",
+            "Diptongo"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué figura retórica une dos términos de significado aparentemente contradictorio?",
+        "opciones": [
+            "Asíndeton",
+            "Hipérbole",
+            "Anáfora",
+            "Oxímoron",
+            "Metonimia",
+            "Pleonasmo"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cómo se llama una palabra creada combinando fragmentos de otras dos?",
+        "opciones": [
+            "Anagrama",
+            "Onomatopeya",
+            "Palabra maleta",
+            "Calambur",
+            "Palíndromo",
+            "Apócope"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué figura lingüística imita mediante palabras un sonido real?",
+        "opciones": [
+            "Prosopopeya",
+            "Ironía",
+            "Elipsis",
+            "Antítesis",
+            "Metáfora",
+            "Onomatopeya"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Cómo se llama la pérdida de uno o varios sonidos al final de una palabra?",
+        "opciones": [
+            "Apócope",
+            "Paragoge",
+            "Síncopa",
+            "Aféresis",
+            "Epéntesis",
+            "Prótesis"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué número representa XC en la numeración romana?",
+        "opciones": [
+            "400",
+            "40",
+            "60",
+            "900",
+            "90",
+            "100"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué número decimal representa el binario 1010?",
+        "opciones": [
+            "12",
+            "10",
+            "9",
+            "8",
+            "11",
+            "14"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Qué base utiliza el sistema hexadecimal?",
+        "opciones": [
+            "60",
+            "8",
+            "12",
+            "2",
+            "16",
+            "10"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Cuánto vale el factorial de cero?",
+        "opciones": [
+            "No está definido",
+            "−1",
+            "0,5",
+            "0",
+            "1",
+            "2"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué porcentaje de aumento supone pasar de 100 a 120?",
+        "opciones": [
+            "10 %",
+            "20 %",
+            "25 %",
+            "30 %",
+            "50 %",
+            "15 %"
+        ],
+        "correcta": 1
+    },
+    {
+        "texto": "¿Cuál es la fórmula del área de un círculo de radio r?",
+        "opciones": [
+            "πr²",
+            "2πr",
+            "2πr²",
+            "πd",
+            "πr³",
+            "r²/2"
+        ],
+        "correcta": 0
+    },
+    {
+        "texto": "¿Qué es un referéndum?",
+        "opciones": [
+            "Un acuerdo entre partidos",
+            "Una sentencia de un tribunal",
+            "Una votación directa del electorado sobre una cuestión",
+            "Una consulta exclusiva a jueces",
+            "Una sesión ordinaria del Parlamento",
+            "Una elección de cargos municipales"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Cómo se llama una porción de tierra rodeada de agua salvo por un lado?",
+        "opciones": [
+            "Istmo",
+            "Isla",
+            "Ensenada",
+            "Península",
+            "Delta",
+            "Archipiélago"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué término designa una palabra derivada del nombre de una persona?",
+        "opciones": [
+            "Gentilicio",
+            "Antropónimo",
+            "Topónimo",
+            "Hidrónimo",
+            "Epónimo",
+            "Fitónimo"
+        ],
+        "correcta": 4
+    },
+    {
+        "texto": "¿Qué disciplina estudia los nombres propios de lugares?",
+        "opciones": [
+            "Dialéctica",
+            "Onomástica personal",
+            "Etimología",
+            "Toponimia",
+            "Fonología",
+            "Lexicografía"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cómo se denomina una palabra incorporada de otra lengua?",
+        "opciones": [
+            "Neologismo semántico",
+            "Cultismo patrimonial",
+            "Préstamo lingüístico",
+            "Calco fonético",
+            "Palíndromo",
+            "Arcaísmo"
+        ],
+        "correcta": 2
+    },
+    {
+        "texto": "¿Qué expresión describe una narración que comienza en mitad de la acción?",
+        "opciones": [
+            "In extremis",
+            "Epílogo",
+            "Ab ovo",
+            "In medias res",
+            "Flashback",
+            "Deus ex machina"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Cuántos versos tiene un soneto clásico en su forma más habitual?",
+        "opciones": [
+            "12",
+            "16",
+            "10",
+            "14",
+            "18",
+            "20"
+        ],
+        "correcta": 3
+    },
+    {
+        "texto": "¿Qué figura repite palabras al inicio de frases o versos?",
+        "opciones": [
+            "Hipérbaton",
+            "Elipsis",
+            "Epífora",
+            "Gradación",
+            "Quiasmo",
+            "Anáfora"
+        ],
+        "correcta": 5
+    },
+    {
+        "texto": "¿Qué es un falso amigo entre dos idiomas?",
+        "opciones": [
+            "Una palabra tomada recientemente de otra lengua",
+            "Un término sin equivalente posible",
+            "Una traducción exacta compartida",
+            "Una palabra parecida a otra que tiene distinto significado",
+            "Una palabra que se pronuncia igual en dos idiomas",
+            "Una abreviatura internacional"
+        ],
+        "correcta": 3
+    }
+]

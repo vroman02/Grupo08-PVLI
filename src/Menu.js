@@ -124,12 +124,14 @@ export default class Menu extends Phaser.Scene
         //esto es para cuando has pulsado, aqui teneis q vincular vuestras escenas @marcos @victor
         botonOpciones.on('pointerdown', () => {
                 this.scene.start('escena-opciones');
-            });
+        });
 
-
+        let textoInfierno = 'MODO INFIERNO: NO';
+        if (VariablesGlobales.ModoInfierno) textoInfierno = 'MODO INFIERNO: SI';
         
         //BOTON DE ACTIVAR MODO INFIERNO////////////
-        let botonModoInfierno = this.add.text(0, 400, 'MODO INFIERNO: NO', {
+        let botonModoInfierno = this.add.text(0, 400, textoInfierno, 
+        {
         fontSize: '20px',
         fontFamily: 'Isometra',
         color: '#000000',

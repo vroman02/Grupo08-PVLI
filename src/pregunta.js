@@ -44,7 +44,7 @@ export default class pregunta extends Phaser.GameObjects.Container
     crearRespuestas(scene)
     {
         //Guardar todas las respuestas en un array para luego saber cuál colorear de qué color
-        let listaRespuestas = [];
+        this.listaRespuestas = [];
 
         //Crea las 4 respuestas
         for(let i = 0; i < this.respuestas.length; i++)
@@ -52,27 +52,31 @@ export default class pregunta extends Phaser.GameObjects.Container
             let yPos;
             let xPos;
 
-            if(i == 0 || i == 2)
+            if(i == 0 || i == 2 || i == 4)
             {
-                xPos = -250;
+                xPos = -230;
             }
             else
             {
-                xPos = 250;
+                xPos = 230;
             }
 
             if(i < 2)
             {
-                yPos = 280;
+                yPos = 300;
+            }
+            else if(i < 4)
+            {
+                yPos = 375;
             }
             else
             {
-                yPos = 380;
+                yPos = 450;
             }
 
             let textoRespuesta = scene.add.text(xPos, yPos, this.respuestas[i], {
                 fontFamily: 'Isometra',
-                fontSize: '30px', 
+                fontSize: '20px', 
                 color: '#000000',
                 backgroundColor: '#ffffff',
                 padding: { x: 20, y: 10 },
@@ -81,7 +85,7 @@ export default class pregunta extends Phaser.GameObjects.Container
             });
             textoRespuesta.setOrigin(0.5);
 
-            listaRespuestas[i] = textoRespuesta;
+            this.listaRespuestas[i] = textoRespuesta;
 
             textoRespuesta.setInteractive({ useHandCursor: true });
 
@@ -130,7 +134,7 @@ export default class pregunta extends Phaser.GameObjects.Container
                 textoRespuesta.setScale(1);
                 
                 //Bloquear los botones para evitar cambiar la respuesta
-                listaRespuestas.forEach(boton => {
+                this.listaRespuestas.forEach(boton => {
                     boton.disableInteractive();
                     boton.off('pointerover');
                     boton.off('pointerout');
@@ -164,7 +168,7 @@ export default class pregunta extends Phaser.GameObjects.Container
 
                     this.animacionLatido(textoRespuesta, 1.2, 1.2, 200);
 
-                    let botonCorrecto = listaRespuestas[this.indiceCorrecto];
+                    let botonCorrecto = this.listaRespuestas[this.indiceCorrecto];
                     botonCorrecto.setStyle({
                         color: '#ffffff',
                         backgroundColor: '#28c900' // Verde
@@ -179,6 +183,41 @@ export default class pregunta extends Phaser.GameObjects.Container
 
             this.add(textoRespuesta);
         }
+    }
+
+    intercambiaRespuestas()
+    {
+        const total = this.listaRespuestas.length;
+
+        let i1 = Phaser.Math.Between(0, total - 1);
+        let i2 = Phaser.Math.Between(0, total - 1);
+
+        //Comprobar que no sean iguales
+        while(i2 === i1) i2 = Phaser.Math.Between(0, total - 1);
+
+        const r1 = this.listaRespuestas[i1];
+        const r2 = this.listaRespuestas[i2];
+
+        //Guardar posiciones actuales
+        const pos1 = { x: r1.x, y: r1.y };
+        const pos2 = { x: r2.x, y: r2.y };
+
+        // Tween de posición puro y duro
+        this.scene.tweens.add({
+            targets: r1,
+            x: pos2.x,
+            y: pos2.y,
+            duration: 400,
+            ease: 'Cubic.easeInOut'
+        });
+
+        this.scene.tweens.add({
+            targets: r2,
+            x: pos1.x,
+            y: pos1.y,
+            duration: 400,
+            ease: 'Cubic.easeInOut'
+        });
     }
 
     animacionLatido(objeto, escalaX, escalaY, duracion)

@@ -1,4 +1,5 @@
 import pregunta from './pregunta.js';
+import VariablesGlobales from "./VariablesGlobales.js";
 
 export default class Profesor_minijuego extends Phaser.Scene 
 {
@@ -33,10 +34,16 @@ export default class Profesor_minijuego extends Phaser.Scene
     {
         //Resetear variables
         this.fallosActuales = 0;
+
+        this.fallosMaximos = 5;
+        if(VariablesGlobales.ModoInfierno) this.fallosMaximos = 3;
+
         //TEMPORAL
         this.añosDeVida = 100;
         this.tiempoRestante = this.tiempoMaximo;
         this.contadorDePreguntas = 0;
+
+        this.intercambios = [];
     }
 
 
@@ -47,12 +54,14 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.load.image('corazonUI', 'assets/CorazonTemp.png');
         this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
         this.load.json('ListaDePreguntas', 'archivos/ListaDePreguntas.json');
+        this.load.json('ListaPreguntasInfierno', 'archivos/ListaPreguntasInfierno.json');
     }
 
     create()
     {
         //Lista de preguntas
-        this.listaPreguntas = this.cache.json.get('ListaDePreguntas');
+        if(VariablesGlobales.ModoInfierno) this.listaPreguntas = this.cache.json.get('ListaPreguntasInfierno');
+        else this.listaPreguntas = this.cache.json.get('ListaDePreguntas');
 
         //Controla por qué pregunta vamos
         this.indicePreguntaActual = Phaser.Math.Between(0, this.listaPreguntas.length - 1); 
@@ -171,6 +180,14 @@ export default class Profesor_minijuego extends Phaser.Scene
             duration: 600,
             ease: 'Sine.easeInOut'
         });
+
+        if(progreso == 1)
+        {
+            this.time.delayedCall(1000, () => {
+                this.scene.start('tablero-principal');
+            });
+            return;
+        }
     }
 
     iniciarTemporizador()
@@ -197,7 +214,8 @@ export default class Profesor_minijuego extends Phaser.Scene
     tickTiempo()
     {
         this.tiempoRestante--;
-        
+
+        if(VariablesGlobales.ModoInfierno && this.intercambios.includes(this.tiempoRestante)) this.miPregunta.intercambiaRespuestas();        
         if (this.tiempoRestante > 0) 
         {
             this.textoTiempo.setText(String(this.tiempoRestante));
@@ -220,7 +238,7 @@ export default class Profesor_minijuego extends Phaser.Scene
             if (this.preguntaActiva) 
             {
                 this.preguntaActiva = false;
-                console.log("¡Se acabó el tiempo!");
+                this.miPregunta.listaRespuestas.forEach(b => b.disableInteractive());
                 this.procesarFallo();
             }
         }
@@ -273,6 +291,23 @@ export default class Profesor_minijuego extends Phaser.Scene
         );
 
         this.miPregunta.setDepth(100); 
+
+        //Asignar preguntas a intercambiar si está activo el modo infierno
+        this.intercambios = [];
+        if (VariablesGlobales.ModoInfierno)
+        {
+            let numIntercambios = Phaser.Math.Between(2, 4);
+
+            //Sacar los segundos en el que intercambiar las preguntas. Para cuando el array contenga el número de intercambios objetivo
+            while (this.intercambios.length < numIntercambios)
+            {
+                let segundo = Phaser.Math.Between(1, this.tiempoMaximo - 1);
+                if (!this.intercambios.includes(segundo))
+                {
+                    this.intercambios.push(segundo);
+                }
+            }
+        }
 
         this.iniciarTemporizador();
 
