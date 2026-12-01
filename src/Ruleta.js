@@ -13,6 +13,7 @@ export default class Ruleta extends Phaser.Scene
         frameWidth: 256,
         frameHeight: 256
         });
+        this.load.json('colores', 'archivos/ColoresRule.json');
     }
 
     create()
@@ -41,6 +42,9 @@ export default class Ruleta extends Phaser.Scene
 
         //Resultado ruleta
         this.resul = 0;
+
+        //Creo array de colores ruleta
+        this.colores = this.cache.json.get('colores');
 
         //Botón girar
         const spin = this.add.text(this.scale.width/2, 485, 'SPIN', {
@@ -84,10 +88,11 @@ export default class Ruleta extends Phaser.Scene
                         duration: vel,
                         onComplete: () => {
                             spin.setInteractive({ useHandCursor: true });
-
                             const sector = 360 / 37;
                             const angulo = Phaser.Math.Wrap(-this.ruleta.angle, 0, 360);
                             this.resul = Math.round(angulo / sector) % 37;
+                            this.color = this.colores[this.resul];
+                            this.add.rectangle(800, this.scale.height/2 - 50)
                             this.txtres = this.add.text(800, this.scale.height/2 - 50, `${this.resul}`, { fontSize: '30px', fontFamily: 'Isometra', color: '#ffffff' });
                         }
                     });
