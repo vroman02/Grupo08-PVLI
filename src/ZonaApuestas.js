@@ -49,7 +49,7 @@ export default class ZonaApuestas extends Phaser.Scene
         ruleta.setInteractive({ useHandCursor: true });
 
         ruleta.on('pointerdown', () => {
-            //Cargar escena ruleta
+            this.scene.start('ruleta');
         });
 
          ruleta.on('pointerover', () => {

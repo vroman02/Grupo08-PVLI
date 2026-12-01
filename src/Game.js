@@ -13,6 +13,7 @@ import Tienda from "./Tienda.js";
 import ZonaApuestas from "./ZonaApuestas.js";
 import Creditos from "./Creditos.js";
 import Opciones from "./Opciones.js";
+import Ruleta from "./Ruleta.js";
 
 
 /**
@@ -31,7 +32,7 @@ let config = {
 		autoCenter: Phaser.Scale.CENTER_BOTH,
 		fullscreenTarget: 'game'
 	},
-	scene: [   Menu, TableroPrincipal, Tienda, ZonaApuestas, EscenaManolo, EscenaPrueba, Selector , Kendama_minijuego, Bomba_minijuego, Pesca_minijuego,  Limpieza_minijuego, Profesor_minijuego, Shooter_minijuego, Creditos, Opciones],	// Decimos a Phaser cual es nuestra escena, en nuestro caso el menú principal
+	scene: [   Menu, TableroPrincipal, Tienda, ZonaApuestas, Ruleta, EscenaManolo, EscenaPrueba, Selector , Kendama_minijuego, Bomba_minijuego, Pesca_minijuego,  Limpieza_minijuego, Profesor_minijuego, Shooter_minijuego, Creditos, Opciones],	// Decimos a Phaser cual es nuestra escena, en nuestro caso el menú principal
 	physics: { 
 		default: 'arcade', 
 		arcade: { 

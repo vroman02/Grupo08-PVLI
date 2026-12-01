@@ -66,9 +66,12 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.pos = 0;
         for (let i = 0; i < this.maxfallos; i++)
         {
-            this.vidas.push(this.add.image(670 + this.pos, 60, 'vida').setDisplaySize(75, 75).setDepth(1));
-            this.pos+= 100;
+            this.vidas.push(this.add.image(900 + this.pos, 60, 'vida').setDisplaySize(75, 75).setDepth(1));
+            this.pos-= 90;
         }
+
+        this.add.rectangle(925, 60, 175 * this.vidas.length, 90, 0xf5e7d3);
+
 
         
         //Crear pez

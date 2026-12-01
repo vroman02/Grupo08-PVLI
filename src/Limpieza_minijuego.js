@@ -6,8 +6,8 @@ export default class Limpieza_minijuego extends Phaser.Scene
 // Nombre de la escena para el SceneManager
     constructor() {
             super({ key: 'limpieza-minigame' });
+            this.numeroGrafiti = 0;
         }
-
 
     preload()
     {
@@ -15,7 +15,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.load.image('pared', 'assets/minigames/Limpieza/Pared.jpg');
        
         //Graffiti random
-         this.NUM_GRAFFITIS = 15;
+        this.NUM_GRAFFITIS = 15;
         this.graffitiActual = Phaser.Math.Between(1, this.NUM_GRAFFITIS);
         if (this.textures.exists('graffiti'))
         {
@@ -87,11 +87,14 @@ export default class Limpieza_minijuego extends Phaser.Scene
 
             // 97% y no 100%: nadie llega a cada píxel de los bordes
             if (limpio >= 0.999) {
+               
                 this.terminado = true;
                 this.mascara.clear().render();   // se borra lo que quede
                 this.textoProgreso.setText('100%');
-                boton.setVisible(true);
+                //this.boton.setVisible(true);
                 //this.events.emit('limpieza-completa');  // o this.scene.start(...)
+                
+               
             }
         });
 
@@ -115,14 +118,14 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.boton.setInteractive({ useHandCursor: true });
 
         this.boton.on('pointerover', () => {
-            boton.setStyle({
+            this.boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
         this.boton.on('pointerout', () => {
-            boton.setStyle({
+            this.boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
@@ -155,17 +158,30 @@ export default class Limpieza_minijuego extends Phaser.Scene
 
 
         this.iniciarTemporizador();
+
+        //Bool para que el update se haga una sola vez
+        this.once = false;
     }
 
     update()
     {
         this.espon.update();
-        if (this.terminado)
+        if (this.terminado && !this.once)
         {
-            this.temporizador.remove();
-            this.imgContador.setVisible(false);
-            this.textoTiempo.setVisible(false);
-            this.boton.setVisible(true);
+            this.once = true;
+            this.numeroGrafiti++;
+            if (this.numeroGrafiti < 3)
+            {
+                this.scene.restart();
+            }
+            else
+            {
+                this.numeroGrafiti = 0;
+                this.temporizador.remove();
+                this.imgContador.setVisible(false);
+                this.textoTiempo.setVisible(false);
+                this.boton.setVisible(true);
+            }
         }
     }
 
