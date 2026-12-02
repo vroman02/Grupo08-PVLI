@@ -22,6 +22,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('medidor3', 'assets/minigames/Pesca/Medidor3.png');
         this.load.image('fallo', 'assets/minigames/Pesca/Miss.png');
         this.load.image('vida', 'assets/CorazonTemp.png');
+        this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
 
     }
 
@@ -60,6 +61,10 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.medidorfase3 = this.add.image(50, 150, 'medidor3');
         this.medidorfase3.setDisplaySize(100, 300);
         this.medidorfase3.setVisible(false);
+
+        //Crear Mira
+        this.mira = this.add.image(550, 310, 'Mira');
+        this.mira.setDisplaySize(100, 100).setOrigin(0.5).setDepth(2);
 
         //Crear Vidas
         this.vidas = [];
@@ -214,6 +219,7 @@ export default class Pesca_minijuego extends Phaser.Scene
             this.pez.setVisible(false);
             this.pescao.setVisible(true);
             this.boton.setVisible(true);
+            this.mira.setVisible(false);
         }
         if (this.fallos == this.maxfallos && !this.peznt)
         {
@@ -223,6 +229,7 @@ export default class Pesca_minijuego extends Phaser.Scene
             salpicadura.setDepth(1);
             this.peznt = true;
             this.boton.setVisible(true);
+            this.mira.setVisible(false);
         }
         
     }

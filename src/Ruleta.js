@@ -9,6 +9,7 @@ export default class Ruleta extends Phaser.Scene
     {
         this.load.image('ruleta', 'assets/apuestas/Ruleta.png');
         this.load.image('puntero', 'assets/apuestas/Puntero.png');
+        this.load.image('marco', 'assets/apuestas/Marco.png');
         this.load.spritesheet('fondorule', 'assets/backgrounds/FondoRule.png', {
         frameWidth: 256,
         frameHeight: 256
@@ -40,11 +41,22 @@ export default class Ruleta extends Phaser.Scene
         const puntero = this.add.image(725, this.scale.height/2 - 30, 'puntero');
         puntero.setDisplaySize(125, 100);
 
+         //Creo el marco
+        const marco = this.add.image(830, this.scale.height/2 - 30, 'marco');
+        marco.setDisplaySize(150, 200).setDepth(1);
+
         //Resultado ruleta
         this.resul = 0;
 
         //Creo array de colores ruleta
         this.colores = this.cache.json.get('colores');
+
+        //Array de colores
+        const coloresHex = {
+            rojo: 0xff0000,
+            negro: 0x000000,
+            verde: 0x00ff00
+        };
 
         //Botón girar
         const spin = this.add.text(this.scale.width/2, 485, 'SPIN', {
@@ -72,6 +84,10 @@ export default class Ruleta extends Phaser.Scene
                 this.txtres.destroy();
             }
 
+            if (this.recuadro) {
+                this.recuadro.destroy();
+            }
+
             spin.disableInteractive();
             const vel = Phaser.Math.Between(500, 1500);
             const vueltas = Phaser.Math.Between(1, 4);
@@ -92,8 +108,8 @@ export default class Ruleta extends Phaser.Scene
                             const angulo = Phaser.Math.Wrap(-this.ruleta.angle, 0, 360);
                             this.resul = Math.round(angulo / sector) % 37;
                             this.color = this.colores[this.resul];
-                            this.add.rectangle(800, this.scale.height/2 - 50)
-                            this.txtres = this.add.text(800, this.scale.height/2 - 50, `${this.resul}`, { fontSize: '30px', fontFamily: 'Isometra', color: '#ffffff' });
+                            this.recuadro = this.add.rectangle(830, this.scale.height/2 - 33, 100, 90, coloresHex[this.color]);
+                            this.txtres = this.add.text(830, this.scale.height/2 - 33, `${this.resul}`, { fontSize: '40px', fontFamily: 'Isometra', color: '#ffffff'}).setOrigin(0.5);;
                         }
                     });
                 }
