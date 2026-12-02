@@ -361,7 +361,8 @@ export default class Shooter_minijuego extends Phaser.Scene
                         if(this.vidaJugador <= 0)
                         {
                             console.log("Has muerto");
-                            this.scene.start('tablero-principal');
+                            this.scene.wake('tablero-principal');
+                            this.scene.stop();
                         }
                         console.log("Daño recibido");
                     });
@@ -393,7 +394,8 @@ export default class Shooter_minijuego extends Phaser.Scene
                 if(this.vidaJugador <= 0)
                 {
                     console.log("Has muerto");
-                    this.scene.start('tablero-principal');
+                    this.scene.wake('tablero-principal');
+                    this.scene.stop();
                 }
                 console.log("Daño recibido");
             })
@@ -462,7 +464,8 @@ export default class Shooter_minijuego extends Phaser.Scene
         if (this.enemigosMuertos >= this.numEnemigos)
         {
             this.time.delayedCall(500, () => {
-                this.scene.start('tablero-principal');
+                this.scene.wake('tablero-principal');
+                this.scene.stop();
             });
         }
     }
