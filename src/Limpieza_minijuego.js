@@ -70,7 +70,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.totalManchas = this.manchas.length;
         this.terminado = false;
 
-        this.textoProgreso = this.add.text(20, 20, '0%', { fontSize: '30px', fontFamily: 'Isometra', color: '#ffffff' });
+        this.textoProgreso = this.add.text(30, 75, '0%', { fontSize: '30px', fontFamily: 'Isometra', color: '#ffffff' });
 
         //Se borra el grafitti
         this.input.on('pointermove', pointer => {
@@ -161,6 +161,8 @@ export default class Limpieza_minijuego extends Phaser.Scene
 
         //Bool para que el update se haga una sola vez
         this.once = false;
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     update()

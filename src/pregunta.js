@@ -27,12 +27,12 @@ export default class pregunta extends Phaser.GameObjects.Container
         //Texto de la pregunta
         let textoPregunta = scene.add.text(0, 0, pregunta, {
         fontFamily: 'Isometra',
-        fontSize: '30px',
+        fontSize: '20px',
         color: '#000000',
         backgroundColor: '#ffffff',
         padding: { x: 15, y: 15 },
         align: 'center',
-        wordWrap: { width: 700 }
+        wordWrap: { width: 300 }
         });
         textoPregunta.setOrigin(0.5);
         this.add(textoPregunta);

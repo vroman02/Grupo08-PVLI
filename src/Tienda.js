@@ -1,4 +1,4 @@
-
+import VariablesGlobales from "./VariablesGlobales.js";
 import OBJETOS_TIENDA from "./ObjetosTienda.js";
 
 export default class Tienda extends Phaser.Scene
@@ -65,18 +65,17 @@ export default class Tienda extends Phaser.Scene
 
         //reanudo el tablero que se quedó pausado al entrar y cierro la tienda
         volver.once('pointerdown', () => {
-            if (this.tablero)
-            {
-                this.scene.resume(this.tablero.sys.settings.key);
-            }
-
+            
             this.scene.stop();
+            this.scene.resume('tablero-principal');
+            
         });
 
         if (!this.tablero)
         {
             return;
         }
+            
 
         //centro el personaje abajo y lo escalo para que quepa entero
         const personaje = this.add.image(width / 2, height - 12, 'tienda-personaje')
@@ -134,6 +133,7 @@ export default class Tienda extends Phaser.Scene
             });
         }
 
+        //VariablesGlobales.crearIndicadorVida(this, '#ffffff');
 
     }
 
@@ -174,6 +174,7 @@ export default class Tienda extends Phaser.Scene
             tablero.ALTO_BARRA,
             0xff0000
         ).setOrigin(0);
+    
     }
 
     crearObjeto(x, y, datos)
@@ -257,6 +258,7 @@ export default class Tienda extends Phaser.Scene
         this.compraHecha = true;
         tablero.esperanzaVida = tablero.esperanzaVida - objeto.precio;
 
+        
         //compruebo qué objeto he comprado
         let descartado;
 
@@ -366,26 +368,26 @@ export default class Tienda extends Phaser.Scene
         //devuelvo las posiciones 0 y 1 del array (las 2 primeras)
         return disponibles.slice(0, 2);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

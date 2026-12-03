@@ -1,3 +1,4 @@
+import VariablesGlobales from "./VariablesGlobales.js";
 export default class Kendama_minijuego extends Phaser.Scene 
 {
 // Nombre de la escena para el SceneManager
@@ -145,9 +146,10 @@ export default class Kendama_minijuego extends Phaser.Scene
                this.bola.body.setAllowGravity(false);
 
                //pongo el delayedCall para que espere 0.8s antes de llamar al panel de victoria y asi se vea como la bola ha sido clavada en el kendama
-               this.time.delayedCall(800,()=>{
-                    this.mostrarPanelVictoria();
-               });
+               //this.time.delayedCall(800,()=>{
+                    //this.mostrarPanelVictoria();
+                    boton.setVisible(true);
+               //});
 
                 console.log("¡ENCeste!");
             }
@@ -166,6 +168,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         boton.setOrigin(0.5);
         boton.setInteractive({ useHandCursor: true });
+        boton.setVisible(false);
 
         boton.on('pointerover', () => {
             boton.setStyle({
@@ -182,8 +185,11 @@ export default class Kendama_minijuego extends Phaser.Scene
         });
 
         boton.on('pointerdown', () => {
+            this.victoria = false;
             this.scene.start('selector-minigames');
         });
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
 

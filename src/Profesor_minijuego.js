@@ -73,7 +73,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.profeContento.setAlpha(1);
         this.profeEnfadado.setAlpha(0);
 
-        //Años de vida restantes
+        /*Años de vida restantes
         this.añosRestantes = this.add.text(0, 0, this.añosDeVida, {
         fontFamily: 'Isometra',
         fontSize: '40px',
@@ -85,6 +85,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         });
         this.añosRestantes.setDepth(10);
 
+
         this.corazon = this.add.image(10, 25, 'corazonUI');
         this.corazon.setDisplaySize(30, 30);
         this.corazon.setOrigin(0, 0);
@@ -92,6 +93,7 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         this.escalaOriginalCorX = this.corazon.scaleX;
         this.escalaOriginalCorY = this.corazon.scaleY;
+        */
 
         //Tiempo restante para responder
         this.textoTiempo = this.add.text(820, 0, this.tiempoMaximo, {
@@ -115,7 +117,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.escalaOriginalImgY = this.imgContador.scaleY;
 
         //Boton volver
-        const boton = this.add.text(855, 515, 'VOLVER', {
+        this.boton = this.add.text(855, 515, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -123,28 +125,31 @@ export default class Profesor_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         });
 
-        boton.setOrigin(0.5);
-        boton.setInteractive({ useHandCursor: true });
+        this.boton.setOrigin(0.5);
+        this.boton.setInteractive({ useHandCursor: true });
+        this.boton.setVisible(false);
 
-        boton.on('pointerover', () => {
-            boton.setStyle({
+        this.boton.on('pointerover', () => {
+            this.boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        boton.on('pointerout', () => {
-            boton.setStyle({
+        this.boton.on('pointerout', () => {
+            this.boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        boton.on('pointerdown', () => {
+        this.boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
 
         this.mostrarPregunta();
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     spawnProfeContento()
@@ -183,9 +188,11 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         if(progreso == 1)
         {
-            this.time.delayedCall(1000, () => {
+            /*this.time.delayedCall(1000, () => {
                 this.scene.start('tablero-principal');
             });
+            */
+           this.boton.setVisible(true);
             return;
         }
     }
@@ -253,9 +260,9 @@ export default class Profesor_minijuego extends Phaser.Scene
     procesarFallo()
     {
         this.añosDeVida -= this.añosARestar;
-        this.añosRestantes.setText(String(this.añosDeVida));
+        //this.añosRestantes.setText(String(this.añosDeVida));
         //Animación del texto
-        this.animacionLatido(this.añosRestantes, 1.2, 1.2, 200);
+        //this.animacionLatido(this.añosRestantes, 1.2, 1.2, 200);
 
         //Animacion del corazon
         this.animacionLatido(this.corazon, this.escalaOriginalCorX * 1.2, this.escalaOriginalCorY * 1.2, 200);
@@ -269,7 +276,8 @@ export default class Profesor_minijuego extends Phaser.Scene
         if (this.contadorDePreguntas >= this.preguntasParaResponder) 
         {
             console.log("¡Has terminado todas las preguntas!");
-            this.scene.start('tablero-principal'); 
+            //this.scene.start('tablero-principal');
+            this.boton.setVisible(true); 
             return;
         }
 
@@ -284,7 +292,7 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         this.miPregunta = new pregunta(
             this, 
-            480, 50, 
+            520, 60, 
             datos.texto, 
             datos.opciones, 
             datos.correcta

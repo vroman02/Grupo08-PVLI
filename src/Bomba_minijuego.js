@@ -1,3 +1,4 @@
+import VariablesGlobales from "./VariablesGlobales.js";
 //PISTAS: Map <pista, cable>. La pista indica el cable que NO se debe cortar: si se corta, explota y sale el comic
 //Se escoge una al azar al empezar. Hay 3 pistas por cable. Ambientacion: eres un agente de inteligencia
 //japones dentro de un edificio de Shibuya (Tokio)
@@ -54,7 +55,6 @@ export default class Bomba_minijuego extends Phaser.Scene
     }
 
     create(){
-
         //Tamaño real del canvas (800x600 en horizontal) -> todo se calcula relative a esto
         const W = this.scale.width;
         const H = this.scale.height;
@@ -252,7 +252,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         });
 
         //Boton volver
-        const boton = this.add.text(W - 95, H - 45, 'VOLVER', {
+        this.boton = this.add.text(W - 95, H - 45, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -260,27 +260,30 @@ export default class Bomba_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         });
 
-        boton.setOrigin(0.5);
-        boton.setDepth(3);
-        boton.setInteractive({ useHandCursor: true });
+        this.boton.setOrigin(0.5);
+        this.boton.setDepth(3);
+        this.boton.setInteractive({ useHandCursor: true });
+        this.boton.setVisible(false);
 
-        boton.on('pointerover', () => {
-            boton.setStyle({
+        this.boton.on('pointerover', () => {
+            this.boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        boton.on('pointerout', () => {
-            boton.setStyle({
+        this.boton.on('pointerout', () => {
+            this.boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        boton.on('pointerdown', () => {
+        this.boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     update(time, delta)
@@ -324,6 +327,8 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.time.delayedCall(800, () => {
             this.scene.start('selector-minigames');
         });
+
+        this.boton.setVisible(true);
     }
 
     //DERROTA: se ven las dos paginas de manga una detras de otra

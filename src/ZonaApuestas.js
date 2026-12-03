@@ -1,15 +1,10 @@
+import VariablesGlobales from "./VariablesGlobales.js";
+
 export default class ZonaApuestas extends Phaser.Scene
 {
     constructor()
     {
         super({ key: 'apuestas' });
-    }
-
-    init(datos = {})
-    {
-        //guardo el tablero para usar los años de vida de la partida
-        this.tablero = datos.tablero;
-
     }
 
     preload()
@@ -89,39 +84,10 @@ export default class ZonaApuestas extends Phaser.Scene
 
         //reanudo el tablero que se quedó pausado al entrar
         volver.once('pointerdown', () => {
-            if (this.tablero)
-            {
-                this.scene.resume(this.tablero.sys.settings.key);
-            }
-
             this.scene.stop();
+            this.scene.resume('tablero-principal');
         });
 
-        this.crearIndicadorVida()
-    }
-
-    crearIndicadorVida()
-    {
-        const tablero = this.tablero;
-
-        this.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
-            fontSize: '20px',
-            fontFamily: 'Isometra',
-            color: '#ffffff'
-        });
-
-        //muestro los años que tiene el jugador al abrir la tienda
-        this.textoVida = this.add.text(235, 50, String(tablero.esperanzaVida), {
-            fontSize: '25px',
-            fontFamily: 'Isometra',
-            color: '#fc3636'
-        });
-
-        //barra de fondo negra
-        this.add.rectangle(30, 60, tablero.ANCHO_BARRA, tablero.ALTO_BARRA, 0x000000).setOrigin(0);
-
-        //la barra roja ocupa la parte de vida que le queda al jugador
-        const ancho = tablero.ANCHO_BARRA * tablero.esperanzaVida / tablero.MAX_VIDA_PJ;
-        this.barraVida = this.add.rectangle(30, 60, ancho, tablero.ALTO_BARRA, 0xff0000).setOrigin(0);
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 }

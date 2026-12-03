@@ -17,7 +17,7 @@ export default class Shooter_minijuego extends Phaser.Scene
 
     init()
     {
-        this.vidaJugador = 100;
+        //this.vidaJugador = 100;
         this.contador = 0;
         this.listaEnemigos = [];
         this.contadorEnemigos = 0;
@@ -73,11 +73,13 @@ export default class Shooter_minijuego extends Phaser.Scene
         fondo.setDisplaySize(960, 740);
 
         //Crear la viñeta del efecto de daño
+        /*
         this.efectoDaño = this.add.image(0, 0, 'viñetaDaño');
         this.efectoDaño.setOrigin(0, 0);
         this.efectoDaño.setDisplaySize(this.scale.width, this.scale.height);
         this.efectoDaño.setAlpha(0);
         this.efectoDaño.setDepth(150);
+        */
 
         this.mira = new mira(this, 0, 0);
         this.mira.setDisplaySize(50, 50);
@@ -133,7 +135,7 @@ export default class Shooter_minijuego extends Phaser.Scene
         });
 
         //Texto vida
-        this.textoVida = this.add.text(0, 0, `VIDA: ${this.vidaJugador}`, {
+        /*this.textoVida = this.add.text(0, 0, `VIDA: ${this.vidaJugador}`, {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -141,6 +143,7 @@ export default class Shooter_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         })
         this.textoVida.setDepth(200); 
+        */
 
         //Texto enemigos restantes
         this.textoEnemigosRestantes = this.add.text(650, 0, `ENEMIGOS: ${this.numEnemigos}`, {
@@ -153,7 +156,7 @@ export default class Shooter_minijuego extends Phaser.Scene
         this.textoEnemigosRestantes.setDepth(200); 
 
         //Boton volver
-        const boton = this.add.text(825, 480, 'VOLVER', {
+        this.boton = this.add.text(825, 480, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -161,29 +164,32 @@ export default class Shooter_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         });
 
-        boton.setOrigin(0.5);
-        boton.setInteractive({ useHandCursor: true });
-        boton.setDepth(100); 
+        this.boton.setOrigin(0.5);
+        this.boton.setInteractive({ useHandCursor: true });
+        this.boton.setDepth(100); 
+        this.boton.setVisible(false);
 
-        boton.on('pointerover', () => {
-            boton.setStyle({
+        this.boton.on('pointerover', () => {
+            this.boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
             this.mira.setVisible(false);
         });
 
-        boton.on('pointerout', () => {
-            boton.setStyle({
+        this.boton.on('pointerout', () => {
+            this.boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
             this.mira.setVisible(true);
         });
 
-        boton.on('pointerdown', () => {
+        this.boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     update(t, dt) 
@@ -339,12 +345,13 @@ export default class Shooter_minijuego extends Phaser.Scene
                         this.comprobarVictoria();
 
                         //Todo el bloque de recibir daño
-                        this.vidaJugador -= nuevoEnemigo.daño;
-                        this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
-                        this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
+                        //this.vidaJugador -= nuevoEnemigo.daño;
+                        VariablesGlobales.modificarVida(-nuevoEnemigo.daño);
+                        //this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
+                        //this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
 
                         //Eliminar cualquier animación anterior por si acaso
-                        this.tweens.killTweensOf(this.efectoDaño);
+                        /*this.tweens.killTweensOf(this.efectoDaño);
 
                         this.tweens.add({
                             targets: this.efectoDaño,
@@ -353,6 +360,7 @@ export default class Shooter_minijuego extends Phaser.Scene
                             yoyo: true,
                             ease: 'Sine.easeInOut'
                         });
+                        
 
                         if(this.vidaJugador <= 30)
                         {
@@ -365,6 +373,7 @@ export default class Shooter_minijuego extends Phaser.Scene
                             this.scene.stop();
                         }
                         console.log("Daño recibido");
+                        */
                     });
                 });
             }
@@ -372,6 +381,9 @@ export default class Shooter_minijuego extends Phaser.Scene
             //Cuando recibes daño se muestra, si la vida es 30 o menos se muestra en rojo
             nuevoEnemigo.on('recibe-daño', () => 
             {
+                VariablesGlobales.modificarVida(-nuevoEnemigo.daño);
+
+                /*
                 this.vidaJugador -= nuevoEnemigo.daño;
                 this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
                 this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
@@ -398,6 +410,7 @@ export default class Shooter_minijuego extends Phaser.Scene
                     this.scene.stop();
                 }
                 console.log("Daño recibido");
+                */
             })
 
             this.listaEnemigos.push(nuevoEnemigo);
@@ -463,10 +476,12 @@ export default class Shooter_minijuego extends Phaser.Scene
     {
         if (this.enemigosMuertos >= this.numEnemigos)
         {
-            this.time.delayedCall(500, () => {
+            /*this.time.delayedCall(500, () => {
                 this.scene.wake('tablero-principal');
                 this.scene.stop();
             });
+            */
+            this.boton.setVisible(true);
         }
     }
 

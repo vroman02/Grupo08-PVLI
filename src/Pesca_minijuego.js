@@ -23,6 +23,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('fallo', 'assets/minigames/Pesca/Miss.png');
         this.load.image('vida', 'assets/CorazonTemp.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
+        this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
 
     }
 
@@ -47,18 +48,18 @@ export default class Pesca_minijuego extends Phaser.Scene
         fondo.setDisplaySize(960, 540);
 
         //Crear medidores
-        this.medidorfasevacio = this.add.image(50, 150, 'medidorvacio');
+        this.medidorfasevacio = this.add.image(63, 250, 'medidorvacio');
         this.medidorfasevacio.setDisplaySize(100, 300);
 
-        this.medidorfase1 = this.add.image(50, 150, 'medidor1');
+        this.medidorfase1 = this.add.image(60, 250, 'medidor1');
         this.medidorfase1.setDisplaySize(110, 300);
         this.medidorfase1.setVisible(false);
 
-        this.medidorfase2 = this.add.image(50, 150, 'medidor2');
+        this.medidorfase2 = this.add.image(60, 250, 'medidor2');
         this.medidorfase2.setDisplaySize(100, 300);
         this.medidorfase2.setVisible(false);
 
-        this.medidorfase3 = this.add.image(50, 150, 'medidor3');
+        this.medidorfase3 = this.add.image(60, 250, 'medidor3');
         this.medidorfase3.setDisplaySize(100, 300);
         this.medidorfase3.setVisible(false);
 
@@ -181,11 +182,14 @@ export default class Pesca_minijuego extends Phaser.Scene
                     }
                     this.fallos++;
                     this.vidas.pop().destroy();
+                    VariablesGlobales.modificarVida(10);
                     
                 }
             }
             
         });
+
+        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     update(t, dt)

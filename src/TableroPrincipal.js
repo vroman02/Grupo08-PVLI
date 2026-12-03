@@ -1,4 +1,4 @@
-
+import VariablesGlobales from "./VariablesGlobales.js";
 import Inventario from "./Inventario.js";
 
 export default class TableroPrincipal extends Phaser.Scene
@@ -430,6 +430,7 @@ export default class TableroPrincipal extends Phaser.Scene
     //ASIGNAR QUÉ DIBUJA CADA CÁMARA
         this.cameras.main.ignore(this.objetosHUD);
         this.hudCam.ignore(this.objetosMundo);
+
     }
 
     comprobarCasillaJugador(tipo)

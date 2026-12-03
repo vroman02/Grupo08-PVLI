@@ -1,4 +1,107 @@
 export default class VariablesGlobales
 {
     static ModoInfierno = false;
+    static EsperanzaVida = 100;
+    static indicadoresVida = [];
+
+    static crearIndicadorVida(scene, color)
+    {
+        scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
+            fontSize: '20px',
+            fontFamily: 'Isometra',
+            color: color
+        });
+
+        //muestro los años que tiene el jugador al abrir la tienda
+        scene.textoVida = scene.add.text(235, 50, String(VariablesGlobales.EsperanzaVida), {
+            fontSize: '25px',
+            fontFamily: 'Isometra',
+            color: '#fc3636'
+        });
+
+        //la barra roja ocupa la parte de vida que le queda al jugador
+        const ancho = 200 * VariablesGlobales.EsperanzaVida / 100;
+        scene.barraVida = scene.add.rectangle(30, 60, ancho, 15, 0xff0000).setOrigin(0);
+
+        const indicador = {
+            texto: scene.textoVida,
+            barra: scene.barraVida
+        };
+
+        this.indicadoresVida.push(indicador);
+
+        // Limpiar el indicador al salir del minijuego
+        scene.events.once('shutdown', () => {
+            this.indicadoresVida = this.indicadoresVida.filter(i => i !== indicador);
+        });
+
+        if (scene.textures.exists('viñetaDaño'))
+        {
+            scene.efectoDaño = scene.add.image(0, 0, 'viñetaDaño');
+            scene.efectoDaño.setOrigin(0, 0);
+            scene.efectoDaño.setDisplaySize(scene.scale.width, scene.scale.height);
+            scene.efectoDaño.setAlpha(0);
+            scene.efectoDaño.setDepth(150);
+        }
+    }
+
+    static modificarVida(cant)
+    {
+        console.log("Modificando vida:", cant);
+
+        if (this.EsperanzaVida + cant <= 100 && this.EsperanzaVida + cant >= 0)
+        {
+            this.EsperanzaVida += cant;
+
+            const ancho = 200 * this.EsperanzaVida / 100;
+
+            this.indicadoresVida.forEach(indicador => {
+                indicador.texto.setText(String(this.EsperanzaVida));
+                indicador.barra.width = ancho;
+                this.animacionLatido(indicador);
+                this.animacionDaño(indicador, cant);
+            });
+
+        }
+    }
+
+    static animacionLatido(indicador)
+    {
+        indicador.texto.scene.tweens.add({
+            targets: indicador.texto,
+            scaleX: 1.2,
+            scaleY: 1.2,
+            duration: 200,
+            yoyo: true,
+            ease: 'Sine.easeInOut'
+        });
+    }
+
+    static animacionDaño(indicador, cant)
+    {
+        const scene = indicador.texto.scene;
+
+        if (scene.efectoDaño)
+        {
+            scene.tweens.killTweensOf(scene.efectoDaño);
+
+            if (cant < 0)
+            {
+                scene.efectoDaño.clearTint(); 
+            }
+            else
+            {
+                //se debería volver verde pero hace algo raro jaja
+                scene.efectoDaño.setTint(0x00ff00);
+            }
+
+            scene.tweens.add({
+                targets: scene.efectoDaño,
+                alpha: 1,
+                duration: 100,
+                yoyo: true,
+                ease: 'Sine.easeInOut'
+            });
+        }
+    }
 }
