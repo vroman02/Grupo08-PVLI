@@ -5,6 +5,7 @@ export default class VariablesGlobales
     static EsperanzaVida = 100;
     static indicadoresVida = [];
     static MinijuegosDebug = false;
+    static InventarioLleno = false;
 
     static crearIndicadorVida(scene, color)
     {
