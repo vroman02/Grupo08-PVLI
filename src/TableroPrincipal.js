@@ -67,6 +67,11 @@ export default class TableroPrincipal extends Phaser.Scene
         {
             this.tirandoDado = false;
             this.esperandoEleccion = false;
+            this.arrastrando = false;
+            ratonInicioX = 0;
+            ratonInicioY = 0;
+            camaraInicioX = this.cameras.main.scrollX;
+            camaraInicioY = this.cameras.main.scrollY;
         });
 
     //INICIALIZAR TABLERO
@@ -314,7 +319,8 @@ export default class TableroPrincipal extends Phaser.Scene
         //Si está tirando un dado impedir que se vuelva al menú
         boton.on('pointerdown', () => {
             if (this.tirandoDado) return;
-            this.scene.start('menu-principal');
+            this.scene.launch('menu-principal', { tablero: this });
+            this.scene.sleep();
         });
         this.objetosHUD.push(boton);
 
@@ -590,7 +596,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
         //Esperar 2 segundos antes de cambiar de escena
         this.time.delayedCall(2000, () => {
-            this.scene.start('escena-manolo');
+            this.scene.launch('escena-manolo', { tablero: this });
+            this.scene.pause();
         });
 
         return true;

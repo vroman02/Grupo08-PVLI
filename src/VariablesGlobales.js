@@ -1,16 +1,20 @@
 export default class VariablesGlobales
 {
     static ModoInfierno = false;
+    static MinijuegosDebug = false;
     static EsperanzaVida = 100;
     static indicadoresVida = [];
+    static MinijuegosDebug = false;
 
     static crearIndicadorVida(scene, color)
     {
-        scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
+        const textoVidaHUD = scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
             fontSize: '20px',
             fontFamily: 'Isometra',
             color: color
         });
+
+        textoVidaHUD.setDepth(100);
 
         //muestro los años que tiene el jugador al abrir la tienda
         scene.textoVida = scene.add.text(235, 50, String(VariablesGlobales.EsperanzaVida), {
@@ -18,16 +22,17 @@ export default class VariablesGlobales
             fontFamily: 'Isometra',
             color: '#fc3636'
         });
+        scene.textoVida.setDepth(100);
 
         //la barra roja ocupa la parte de vida que le queda al jugador
         const ancho = 200 * VariablesGlobales.EsperanzaVida / 100;
         scene.barraVida = scene.add.rectangle(30, 60, ancho, 15, 0xff0000).setOrigin(0);
+        scene.barraVida.setDepth(100);
 
         const indicador = {
             texto: scene.textoVida,
             barra: scene.barraVida
         };
-
         this.indicadoresVida.push(indicador);
 
         // Limpiar el indicador al salir del minijuego
@@ -103,5 +108,23 @@ export default class VariablesGlobales
                 ease: 'Sine.easeInOut'
             });
         }
+    }
+
+    static volverAlTablero(scene)
+    {
+        const tablero = scene.scene.get('tablero-principal');
+        const estado = tablero.sys.settings.status;
+
+        if (estado === Phaser.Scenes.SLEEPING) 
+        {
+            scene.scene.wake('tablero-principal');
+            scene.scene.stop();
+        } 
+        else if (estado === Phaser.Scenes.PAUSED) {
+            // Compatibilidad con cualquier escena que aún use pause()
+            scene.scene.resume('tablero-principal');
+            scene.scene.stop();
+        }
+        else scene.scene.start('selector-minigames');
     }
 }

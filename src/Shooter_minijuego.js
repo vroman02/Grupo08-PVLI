@@ -366,14 +366,9 @@ export default class Shooter_minijuego extends Phaser.Scene
                         {
                             this.textoVida.setColor('#CC0000');
                         }
-                        if(this.vidaJugador <= 0)
-                        {
-                            console.log("Has muerto");
-                            this.scene.wake('tablero-principal');
-                            this.scene.stop();
-                        }
-                        console.log("Daño recibido");
                         */
+                       //Si la vida llega a 0 pierdes, ya no
+                        console.log("Daño recibido");
                     });
                 });
             }
@@ -403,14 +398,19 @@ export default class Shooter_minijuego extends Phaser.Scene
                 {
                     this.textoVida.setColor('#CC0000');
                 }
+                */
+               //Si la vida llega a 0 pierdes
                 if(this.vidaJugador <= 0)
                 {
-                    console.log("Has muerto");
-                    this.scene.wake('tablero-principal');
-                    this.scene.stop();
+                    if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                    else
+                    {
+                        this.time.delayedCall(500, () => {
+                            VariablesGlobales.volverAlTablero(this);
+                        });
+                    }
                 }
                 console.log("Daño recibido");
-                */
             })
 
             this.listaEnemigos.push(nuevoEnemigo);
@@ -476,12 +476,13 @@ export default class Shooter_minijuego extends Phaser.Scene
     {
         if (this.enemigosMuertos >= this.numEnemigos)
         {
-            /*this.time.delayedCall(500, () => {
-                this.scene.wake('tablero-principal');
-                this.scene.stop();
-            });
-            */
-            this.boton.setVisible(true);
+            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                this.time.delayedCall(500, () => {
+                    VariablesGlobales.volverAlTablero(this);
+                });
+            }
         }
     }
 

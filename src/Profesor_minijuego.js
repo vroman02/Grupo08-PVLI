@@ -188,11 +188,13 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         if(progreso == 1)
         {
-            /*this.time.delayedCall(1000, () => {
-                this.scene.start('tablero-principal');
-            });
-            */
-           this.boton.setVisible(true);
+            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                this.time.delayedCall(500, () => {
+                    VariablesGlobales.volverAlTablero(this);
+                });
+            }
             return;
         }
     }
@@ -275,9 +277,13 @@ export default class Profesor_minijuego extends Phaser.Scene
         //Si se ha respondido a todo acaba
         if (this.contadorDePreguntas >= this.preguntasParaResponder) 
         {
-            console.log("¡Has terminado todas las preguntas!");
-            //this.scene.start('tablero-principal');
-            this.boton.setVisible(true); 
+            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                this.time.delayedCall(500, () => {
+                    VariablesGlobales.volverAlTablero(this);
+                });
+            }
             return;
         }
 

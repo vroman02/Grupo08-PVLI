@@ -42,11 +42,11 @@ export default class Selector extends Phaser.Scene
             this.scene.start('bomba-minigame');
         });
 
-        this.crearBoton(200, 300, 'Kendama', () => {
+        this.crearBoton(200, 300, 'KENDAMA', () => {
             this.scene.start('kendama-minigame');
         });
 
-        this.crearBoton(200, 400, 'Limpieza', () => {
+        this.crearBoton(200, 400, 'LIMPIEZA', () => {
             this.scene.start('limpieza-minigame');
         });
 
