@@ -1,31 +1,12 @@
-import VariablesGlobales from "./VariablesGlobales.js";
-//PISTAS: Map <pista, cable>. La pista indica el cable que NO se debe cortar: si se corta, explota y sale el comic
-//Se escoge una al azar al empezar. Hay 3 pistas por cable. Ambientacion: eres un agente de inteligencia
-//japones dentro de un edificio de Shibuya (Tokio)
-const PISTAS = new Map([
-    //Rojo
-    ['El circulo en el centro de la bandera de tu pais', 'rojo'],
-    ['El color del extintor que cuelga en el pasillo del edificio', 'rojo'],
-    ['El color de la tinta del sello hanko con el que firmas los documentos', 'rojo'],
+//PISTAS: ahora estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> tipo ('si'/'no') -> cable -> lista
 
-    //Amarillo
-    ['El color de la cinta con la que la policia acordona una zona peligrosa', 'amarillo'],
-    ['El color de las notas adhesivas pegadas en tu monitor', 'amarillo'],
-    ['El color de la luz del semaforo que avisa de que va a cambiar', 'amarillo'],
-
-    //Verde
-    ['El color del hombrecillo que corre en el cartel de salida de emergencia', 'verde'],
-    ['El color del te matcha que te sirven en las reuniones', 'verde'],
-    ['El color del wasabi que lleva el sushi', 'verde'],
-
-    //Azul
-    ['El color del uniforme de la policia japonesa', 'azul'],
-    ['El color de los planos del edificio que estudiaste', 'azul'],
-    ['El color del mar que rodea el pais que proteges', 'azul']
-]);
-
-//TIEMPO para desactivar la bomba, en SEGUNDOS (empieza a contar cuando baja la pista). En modo Infierno deberia ser menor
+//TIEMPO para desactivar la bomba, en SEGUNDOS (empieza a contar cuando baja la pista)
 const TIEMPO_TOTAL = 30;
+const TIEMPO_INFIERNO = 15;           //en modo infierno el tiempo se reduce
+
+//TIEMPO que se ve la pista, en SEGUNDOS, antes de que el papel baje solo (con ENTER baja antes)
+const TIEMPO_PISTA = 8;
+const TIEMPO_PISTA_INFIERNO = 6;
 
 export default class Bomba_minijuego extends Phaser.Scene 
 {
@@ -34,6 +15,16 @@ export default class Bomba_minijuego extends Phaser.Scene
             super({ key: 'bomba-minigame' });
         }
 
+
+    //INICIO DE LA ESCENA: para el modo infierno se lanza con this.scene.start('bomba-minigame', { infierno: true })
+    init(data)
+    {
+        this.infierno = false;
+
+        if (data && data.infierno === true) {
+            this.infierno = true;
+        }
+    }
 
      preload()
     {
@@ -52,9 +43,17 @@ export default class Bomba_minijuego extends Phaser.Scene
         //Paginas de manga de la derrota
         this.load.image('manga1', 'assets/minigames/Bomba/Pagina1Comienzo.jpg');
         this.load.image('manga2', 'assets/minigames/Bomba/Pagina2Explosion.jpg');
+
+        //Pistas en un JSON externo
+        this.load.json('pistasBomba', 'assets/minigames/Bomba/pistas.json');
+
+        //Iconos de la pista: tijeras con tick (SI cortar) y tijeras con X (NO cortar)
+        this.load.image('pistaSi', 'assets/minigames/Bomba/PistaSi.png');
+        this.load.image('pistaNo', 'assets/minigames/Bomba/PistaNo.png');
     }
 
     create(){
+
         //Tamaño real del canvas (800x600 en horizontal) -> todo se calcula relative a esto
         const W = this.scale.width;
         const H = this.scale.height;
@@ -88,9 +87,9 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         const texCables = this.textures.get('cables');
 
-        //Para ganar hay que cortar TODOS los cables menos el de la pista
-        let cortesSeguros = 0;
-        const totalSeguros = cablesData.length - 1;
+        //Cables que ya se han cortado y brillos (halos) de cada cable
+        this.cortados = [];
+        this.halos = {};
  
         for (let i = 0; i < cablesData.length; i++) {
             const c = cablesData[i];
@@ -108,26 +107,56 @@ export default class Bomba_minijuego extends Phaser.Scene
  
             //pixelPerfect: solo reacciona al click sobre el cable y no sobre el hueco transparente
             cable.setInteractive({ pixelPerfect: true, alphaTolerance: 1 });
- 
+
+            //BRILLO: 4 copias del cable en blanco, algo desplazadas y detras del cable (se ven como un halo).
+            //Estan ocultas hasta que los alicates pasan por encima
+            const halos = [];
+            const desplazamientos = [[-3, 0], [3, 0], [0, -3], [0, 3]];
+
+            for (let j = 0; j < desplazamientos.length; j++) {
+                const halo = this.add.image(cable.x + desplazamientos[j][0], cable.y + desplazamientos[j][1], 'cables', c.color + '_1');
+                halo.setOrigin(0, 1);
+                halo.setScale(ESCALA);
+                halo.setTintFill(0xffffff);
+                halo.setAlpha(0.7);
+                halo.setBlendMode(Phaser.BlendModes.ADD);
+                halo.setDepth(1.5);
+                halo.setVisible(false);
+                halos.push(halo);
+            }
+
+            this.halos[c.color] = halos;
+
+            //Al pasar los alicates por encima se ilumina el cable que se esta seleccionando (solo jugando y si no esta cortado)
+            cable.on('pointerover', () => {
+                if (this.juegoActivo && cable.getData('cortado') === false) {
+                    this.ponerBrillo(c.color, true);
+                }
+            });
+
+            cable.on('pointerout', () => {
+                this.ponerBrillo(c.color, false);
+            });
+
             //Si click izquierdo cambia de estado a cortado
             cable.on('pointerdown', (pointer) => {
                 if (!pointer.leftButtonDown()) return;
                 if (!this.juegoActivo) return;      //mientras se ve la pista no se puede cortar
                 if (cable.getData('cortado')) return;
- 
+
                 cable.setFrame(c.color + '_2');
                 cable.setData('cortado', true);
                 cable.disableInteractive();
+                this.ponerBrillo(c.color, false);
 
-                //Si se corta el cable asociado a la pista en el Map, la bomba explota y sale el comic
-                //Cualquier otro cable es seguro: se gana al cortar todos los seguros
-                if (c.color === this.cableCorrecto) {
+                this.cortados.push(c.color);
+
+                if (this.cablesACortar.includes(c.color) === false) {
+                    //se ha cortado un cable que no tocaba: la bomba explota y sale el comic
                     this.perder();
-                } else {
-                    cortesSeguros++;
-                    if (cortesSeguros === totalSeguros) {
-                        this.ganar();
-                    }
+                } else if (this.cablesACortar.every(nombre => this.cortados.includes(nombre))) {
+                    //ya estan cortados todos los que habia que cortar
+                    this.ganar();
                 }
             });
         }
@@ -138,9 +167,13 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         //TIMER en la pantalla verde de la bomba (PANTALLA = medida sobre la imagen de 800x600: x 329-419, y 240-290)
         this.tiempoRestante = TIEMPO_TOTAL;
+        if (this.infierno) {
+            this.tiempoRestante = TIEMPO_INFIERNO;
+        }
         const PANTALLA = { x: 329, y: 240, w: 91, h: 51 };
         const timerX = bombaX0 + (PANTALLA.x + PANTALLA.w / 2) * ESCALA;
         const timerY = bombaY0 + (PANTALLA.y + PANTALLA.h / 2) * ESCALA;
+        this.timerY = timerY;
 
         this.textoTimer = this.add.text(timerX, timerY, this.formatoTiempo(this.tiempoRestante), {
             fontFamily: 'Isometra',
@@ -157,9 +190,21 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.textoTimer.setFontSize(tamTimer);
         }
 
-        //Se escoge una pista al azar: GetRandom devuelve una pareja [pista, cable]
-        const [textoPista, cableCorrecto] = Phaser.Utils.Array.GetRandom([...PISTAS]);
-        this.cableCorrecto = cableCorrecto;
+        //Se escoge al azar un cable, el tipo de pista y una de sus pistas del JSON
+        const colores = cablesData.map(cd => cd.color);
+        this.cablePista = Phaser.Utils.Array.GetRandom(colores);
+
+        if (Phaser.Math.Between(0, 1) === 0) {
+            //pista de "SI cortar": hay que cortar solo ese cable
+            this.tipoPista = 'si';
+            this.cablesACortar = [this.cablePista];
+        } else {
+            //pista de "NO cortar": hay que cortar todos menos ese
+            this.tipoPista = 'no';
+            this.cablesACortar = colores.filter(nombre => nombre !== this.cablePista);
+        }
+
+        const textoPista = this.sacarPista(this.cablePista, this.tipoPista);
 
         //Pista: al empezar se ve en el centro. Con ENTER baja en linea recta (sin aceleracion)
         //Va pegada al borde INFERIOR de la pantalla (los brazos salen por abajo) como en el boceto
@@ -173,7 +218,24 @@ export default class Bomba_minijuego extends Phaser.Scene
         //HUECO = rectangulo libre medido en pixeles de la imagen PistasBomba.png (593x280): x/y = esquina sup-izq
         const HUECO = { x: 204, y: 26, w: 198, h: 200 };
         const hx = papel.x - papel.displayWidth / 2 + (HUECO.x + HUECO.w / 2) * ESCALA_PAPEL;
-        const hy = papel.y - papel.displayHeight + (HUECO.y + HUECO.h / 2) * ESCALA_PAPEL;
+        const arribaPapel = papel.y - papel.displayHeight;
+
+        //ICONO arriba del hueco: tijeras con tick (SI cortar) o con X (NO cortar). Filtro suave para que no salga pixelado
+        const ALTO_ICONO = 40;
+        this.textures.get('pistaSi').setFilter(Phaser.Textures.FilterMode.LINEAR);
+        this.textures.get('pistaNo').setFilter(Phaser.Textures.FilterMode.LINEAR);
+
+        let claveIcono = 'pistaSi';
+        if (this.tipoPista === 'no') {
+            claveIcono = 'pistaNo';
+        }
+
+        const icono = this.add.image(hx, arribaPapel + (HUECO.y + ALTO_ICONO / 2) * ESCALA_PAPEL, claveIcono);
+        icono.setScale((ALTO_ICONO * ESCALA_PAPEL) / icono.height);
+
+        //El texto va debajo del icono, dentro del resto del hueco
+        const ZONA_TEXTO = { y: HUECO.y + ALTO_ICONO + 6, h: HUECO.h - ALTO_ICONO - 6 };
+        const hy = arribaPapel + (ZONA_TEXTO.y + ZONA_TEXTO.h / 2) * ESCALA_PAPEL;
 
         const texto = this.add.text(hx, hy, textoPista, {
             fontFamily: 'Isometra',
@@ -186,13 +248,13 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         //Si la pista es larga y no cabe en el hueco se reduce la letra hasta que quepa
         let tamTexto = 24;
-        while (texto.height > HUECO.h * ESCALA_PAPEL && tamTexto > 12) {
+        while (texto.height > ZONA_TEXTO.h * ESCALA_PAPEL && tamTexto > 12) {
             tamTexto--;
             texto.setFontSize(tamTexto);
         }
 
-        //Papel y texto van juntos en un contenedor para que bajen a la vez
-        const grupoPista = this.add.container(0, 0, [papel, texto]);
+        //Papel, icono y texto van juntos en un contenedor para que bajen a la vez
+        const grupoPista = this.add.container(0, 0, [papel, icono, texto]);
         grupoPista.setDepth(5);
 
         //Tijeras: frame 1 (abiertas) y frame 2 (cerradas), recortes del sprite sheet
@@ -221,23 +283,38 @@ export default class Bomba_minijuego extends Phaser.Scene
         };
         ponerFrameTijeras('tijeras_1');
 
-        // Si se pulsa el enter la pista baja y desaparece; despues se activa el juego y las tijeras. Hecho con IA, claude para que quede bonito
-        this.input.keyboard.once('keydown-ENTER', () => {
-            this.tweens.add({
-                targets: grupoPista,
+        //Baja el papel de la pista y desaparece; despues se activa el juego y las tijeras
+        let pistaBajada = false;
+        const bajarPista = () => {
+            //solo se baja una vez (con ENTER o cuando pasa el tiempo)
+            if (pistaBajada === false) {
+                pistaBajada = true;
 
-                //Bajada
-                y: papel.displayHeight,
-                duration: 500,
-                ease: 'Linear',
-                onComplete: () => {
-                    grupoPista.destroy();
-                    this.juegoActivo = true;
-                    this.input.setDefaultCursor('none');     //se oculta la flechita
-                    tijeras.setVisible(true);
-                }
-            });
-        });
+                this.tweens.add({
+                    targets: grupoPista,
+
+                    //Bajada
+                    y: papel.displayHeight,
+                    duration: 500,
+                    ease: 'Linear',
+                    onComplete: () => {
+                        grupoPista.destroy();
+                        this.juegoActivo = true;
+                        this.input.setDefaultCursor('none');     //se oculta la flechita
+                        tijeras.setVisible(true);
+                    }
+                });
+            }
+        };
+
+        //Con ENTER baja antes; si no se pulsa, baja sola pasado el tiempo de la pista (hay que recordarla)
+        this.input.keyboard.once('keydown-ENTER', bajarPista);
+
+        let tiempoPista = TIEMPO_PISTA;
+        if (this.infierno) {
+            tiempoPista = TIEMPO_PISTA_INFIERNO;
+        }
+        this.time.delayedCall(tiempoPista * 1000, bajarPista);
 
         //Click izquierdo frame 2 durante un momento y vuelve al frame 1
         this.input.on('pointerdown', (pointer) => {
@@ -251,8 +328,18 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.input.setDefaultCursor('default');
         });
 
+        //Cartel del modo infierno
+        if (this.infierno) {
+            const cartel = this.add.text(20, 20, 'MODO INFIERNO', {
+                fontSize: '26px',
+                fontFamily: 'Isometra',
+                color: '#ff4020'
+            });
+            cartel.setDepth(3);
+        }
+
         //Boton volver
-        this.boton = this.add.text(W - 95, H - 45, 'VOLVER', {
+        const boton = this.add.text(W - 95, H - 45, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -260,30 +347,27 @@ export default class Bomba_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         });
 
-        this.boton.setOrigin(0.5);
-        this.boton.setDepth(3);
-        this.boton.setInteractive({ useHandCursor: true });
-        this.boton.setVisible(false);
+        boton.setOrigin(0.5);
+        boton.setDepth(3);
+        boton.setInteractive({ useHandCursor: true });
 
-        this.boton.on('pointerover', () => {
-            this.boton.setStyle({
+        boton.on('pointerover', () => {
+            boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        this.boton.on('pointerout', () => {
-            this.boton.setStyle({
+        boton.on('pointerout', () => {
+            boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        this.boton.on('pointerdown', () => {
+        boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
-
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
     update(time, delta)
@@ -299,7 +383,10 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.tiempoRestante -= delta / 1000;
 
             const t = this.formatoTiempo(this.tiempoRestante);
-            if (this.textoTimer.text !== t) this.textoTimer.setText(t);
+            if (this.textoTimer.text !== t) {
+                this.textoTimer.setText(t);
+                this.animarTimer();
+            }
 
             //Se acaba el tiempo -> explota
             if (this.tiempoRestante <= 0) {
@@ -317,6 +404,47 @@ export default class Bomba_minijuego extends Phaser.Scene
         return String(min).padStart(2, '0') + ':' + String(seg).padStart(2, '0');
     }
 
+    //TWEEN DEL CONTADOR: cada segundo el numero cae desde arriba hasta su sitio, para que se note que baja
+    animarTimer()
+    {
+        this.tweens.killTweensOf(this.textoTimer);
+
+        this.textoTimer.y = this.timerY - 6;
+        this.textoTimer.setAlpha(0.3);
+
+        this.tweens.add({
+            targets: this.textoTimer,
+            y: this.timerY,
+            alpha: 1,
+            duration: 250,
+            ease: 'Quad.easeIn'
+        });
+    }
+
+    //ENCIENDE O APAGA EL BRILLO DE UN CABLE
+    ponerBrillo(color, visible)
+    {
+        this.halos[color].forEach(halo => halo.setVisible(visible));
+    }
+
+    //DEVUELVE UNA PISTA AL AZAR DEL JSON SEGUN EL MODO, EL TIPO ('si' / 'no') Y EL CABLE
+    sacarPista(color, tipo)
+    {
+        const todas = this.cache.json.get('pistasBomba');
+
+        //Si el JSON no se ha cargado se avisa en el papel en vez de petar
+        if (todas === undefined) {
+            return 'No se ha cargado pistas.json';
+        }
+
+        let modo = 'normal';
+        if (this.infierno) {
+            modo = 'infierno';
+        }
+
+        return Phaser.Utils.Array.GetRandom(todas[modo][tipo][color]);
+    }
+
     //VICTORIA: de momento solo se para el juego y se vuelve al selector (PLACEHOLDER, cambiar por lo que corresponda)
     ganar()
     {
@@ -327,8 +455,6 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.time.delayedCall(800, () => {
             this.scene.start('selector-minigames');
         });
-
-        this.boton.setVisible(true);
     }
 
     //DERROTA: se ven las dos paginas de manga una detras de otra
@@ -341,6 +467,14 @@ export default class Bomba_minijuego extends Phaser.Scene
         //Se devuelve la flechita y se esconden las tijeras
         this.input.setDefaultCursor('default');
         this.tijeras.setVisible(false);
+
+        //FLASHBANG al explotar: pantalla en blanco que tarda en desaparecer (mas larga en modo infierno) y temblor
+        let duracionFlash = 700;
+        if (this.infierno) {
+            duracionFlash = 2200;
+        }
+        this.cameras.main.flash(duracionFlash, 255, 255, 255);
+        this.cameras.main.shake(400, 0.02);
 
         const W = this.scale.width;
         const H = this.scale.height;
@@ -443,4 +577,7 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         mostrarPagina(0);
     }
+
+
+
 }

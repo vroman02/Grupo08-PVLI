@@ -1,0 +1,74 @@
+{
+  "normal": {
+    "si": {
+      "rojo": [
+        "Corta el cable del color de la sangre.",
+        "Corta el cable del color de una fresa.",
+        "Corta el cable rojo."
+      ],
+      "azul": [
+        "Corta el cable del color del mar.",
+        "Corta el cable del color del cielo.",
+        "Corta el cable azul."
+      ],
+      "amarillo": [
+        "Corta el cable del color del sol.",
+        "Corta el cable del color de un platano.",
+        "Corta el cable amarillo."
+      ]
+    },
+    "no": {
+      "rojo": [
+        "No cortes el cable del color de la sangre.",
+        "No cortes el cable del color de una fresa.",
+        "No cortes el cable rojo."
+      ],
+      "azul": [
+        "No cortes el cable del color del mar.",
+        "No cortes el cable del color del cielo.",
+        "No cortes el cable azul."
+      ],
+      "amarillo": [
+        "No cortes el cable del color del sol.",
+        "No cortes el cable del color de un platano.",
+        "No cortes el cable amarillo."
+      ]
+    }
+  },
+  "infierno": {
+    "si": {
+      "rojo": [
+        "Corta el que no sea del color del mar ni del sol.",
+        "Corta el primero empezando por la izquierda.",
+        "Haz 7 - 6 y corta ese cable contando desde la izquierda."
+      ],
+      "azul": [
+        "Corta el que no sea del color de la sangre ni del oro.",
+        "Corta el que no es ni el primero ni el ultimo.",
+        "Haz 1 + 1 y corta ese cable contando desde la izquierda."
+      ],
+      "amarillo": [
+        "Corta el que no sea del color de la fresa ni del cielo.",
+        "Corta el ultimo, el de la derecha.",
+        "Haz 9 / 3 y corta ese cable contando desde la izquierda."
+      ]
+    },
+    "no": {
+      "rojo": [
+        "No cortes el que no sea del color del mar ni del sol.",
+        "No cortes el primero empezando por la izquierda.",
+        "Haz 7 - 6 y no cortes ese cable contando desde la izquierda."
+      ],
+      "azul": [
+        "No cortes el que no sea del color de la sangre ni del oro.",
+        "No cortes el que no es ni el primero ni el ultimo.",
+        "Haz 1 + 1 y no cortes ese cable contando desde la izquierda."
+      ],
+      "amarillo": [
+        "No cortes el que no sea del color de la fresa ni del cielo.",
+        "No cortes el ultimo, el de la derecha.",
+        "Haz 9 / 3 y no cortes ese cable contando desde la izquierda."
+      ]
+    }
+  }
+}
