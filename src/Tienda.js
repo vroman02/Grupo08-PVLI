@@ -1,5 +1,6 @@
 import VariablesGlobales from "./VariablesGlobales.js";
 import OBJETOS_TIENDA from "./ObjetosTienda.js";
+import Leyenda from "./Leyenda.js";
 
 export default class Tienda extends Phaser.Scene
 {
@@ -33,10 +34,9 @@ export default class Tienda extends Phaser.Scene
             this.load.image('goldcoin-' + i, 'assets/coin/goldcoin-' + i + '.png');
         }
 
-        //y las 2 caras d la moneda
+        //y las 2 caras de la moneda
         this.load.image('goldcoin-heads', 'assets/coin/goldcoin-heads.png');
         this.load.image('goldcoin-tails', 'assets/coin/goldcoin-tails.png');
-
     }
 
     create()
@@ -65,17 +65,15 @@ export default class Tienda extends Phaser.Scene
 
         //reanudo el tablero que se quedó pausado al entrar y cierro la tienda
         volver.once('pointerdown', () => {
-            
+            this.leyenda?.ocultar();
             this.scene.stop();
             this.scene.resume('tablero-principal');
-            
         });
 
         if (!this.tablero)
         {
             return;
         }
-            
 
         //centro el personaje abajo y lo escalo para que quepa entero
         const personaje = this.add.image(width / 2, height - 12, 'tienda-personaje')
@@ -88,7 +86,7 @@ export default class Tienda extends Phaser.Scene
 
         this.crearIndicadorVida();
 
-        //este texto se muestra si al jugador no le llegan los años
+        //este texto se muestra si no hay años o espacio suficiente
         this.mensaje = this.add.text(width / 2, height - 22, '', {
             fontFamily: 'Isometra',
             fontSize: '18px',
@@ -97,11 +95,14 @@ export default class Tienda extends Phaser.Scene
             padding: { x: 10, y: 5 }
         }).setOrigin(0.5, 1).setVisible(false);
 
+        //creo la leyenda de los objetos
+        this.leyenda = new Leyenda(this);
+
         //elijo dos objetos aleatorios del catálogo
         const objetos = this.elegirObjetos();
 
         //posición de los dos objetos sobre las manos
-        const alturaObjetos = height * 0.48;
+        const alturaObjetos = height * 0.53;
 
         this.izquierda = this.crearObjeto(
             width * 0.22,
@@ -115,7 +116,7 @@ export default class Tienda extends Phaser.Scene
             objetos[1]
         );
 
-                //animación de la moneda
+        //animación de la moneda
         if (!this.anims.exists('girar-moneda'))
         {
             this.anims.create({
@@ -132,16 +133,13 @@ export default class Tienda extends Phaser.Scene
                 repeat: 3
             });
         }
-
-        //VariablesGlobales.crearIndicadorVida(this, '#ffffff');
-
     }
 
     crearIndicadorVida()
     {
         const tablero = this.tablero;
 
-        //recuadro claro detrás del indicador, 320 es el ancho
+        //recuadro claro detrás del indicador
         this.add.rectangle(20, 20, 320, 65, 0xf5e7d3).setOrigin(0);
 
         this.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
@@ -174,7 +172,6 @@ export default class Tienda extends Phaser.Scene
             tablero.ALTO_BARRA,
             0xff0000
         ).setOrigin(0);
-    
     }
 
     crearObjeto(x, y, datos)
@@ -191,8 +188,14 @@ export default class Tienda extends Phaser.Scene
         }
 
         const imagen = this.add.image(x, y, textura);
-        imagen.setScale(84 / Math.max(imagen.width, imagen.height));
+        imagen.setScale(100 / Math.max(imagen.width, imagen.height));
         imagen.setInteractive({ useHandCursor: true });
+
+        //muestro la leyenda al pasar el ratón
+        this.leyenda.agregar(
+            imagen,
+            datos.nombre + '\n' + (datos.descripcion || '')
+        );
 
         //cambio el color del objeto al pasar el ratón
         imagen.on('pointerover', () => {
@@ -206,9 +209,8 @@ export default class Tienda extends Phaser.Scene
             imagen.clearTint();
         });
 
-
-        //hago que los objetos floten un poco 
-        this.tweens.add({
+        //hago que los objetos floten un poco
+        const movimiento = this.tweens.add({
             targets: imagen,
             y: imagen.y - 8,
             duration: 1200,
@@ -217,21 +219,19 @@ export default class Tienda extends Phaser.Scene
             repeat: -1
         });
 
-        //pongo el precio debajo del objeto
-        const etiqueta = this.add.text(x, y + 48, `${precio} años`, {
+        //precio encima del objeto, en blanco y sin fondo
+        const etiqueta = this.add.text(x, y - 65, `${precio} años`, {
             fontFamily: 'Isometra',
-            fontSize: '20px',
-            color: '#000000',
-            backgroundColor: '#f5e7d3',
-            padding: { x: 10, y: 4 }
-        }).setOrigin(0.5, 0);
-
+            fontSize: '24px',
+            color: '#ffffff'
+        }).setOrigin(0.5);
 
         //guardo los datos del objeto junto a su imagen y etiqueta
         const objeto = {
             ...datos,
             imagen,
-            etiqueta
+            etiqueta,
+            movimiento
         };
 
         //compro pulsando el objeto
@@ -247,6 +247,13 @@ export default class Tienda extends Phaser.Scene
 
         const tablero = this.tablero;
 
+        //compruebo la variable global del inventario
+        if (VariablesGlobales.InventarioLleno)
+        {
+            this.mensaje.setText('Inventario lleno (3/3)').setVisible(true);
+            return;
+        }
+
         //compruebo si tengo suficiente vida
         if (tablero.esperanzaVida < objeto.precio)
         {
@@ -254,11 +261,35 @@ export default class Tienda extends Phaser.Scene
             return;
         }
 
+        //guardo el objeto antes de descontar los años
+        const agregado = tablero.inventario.agregarObjeto({
+            id: objeto.id,
+            nombre: objeto.nombre,
+            descripcion: objeto.descripcion,
+            tipo: objeto.tipo,
+            textura: objeto.textura,
+            efecto: objeto.efecto,
+            cantidad: objeto.cantidad
+        });
+
+        if (agregado === false)
+        {
+            this.mensaje.setText('Inventario lleno (3/3)').setVisible(true);
+            return;
+        }
+
         //resto los años del tablero
         this.compraHecha = true;
         tablero.esperanzaVida = tablero.esperanzaVida - objeto.precio;
 
-        
+        //oculto la leyenda y detengo el movimiento de ambos objetos
+        this.leyenda.ocultar();
+        this.izquierda.movimiento.stop();
+        this.derecha.movimiento.stop();
+
+        this.izquierda.imagen.clearTint();
+        this.derecha.imagen.clearTint();
+
         //compruebo qué objeto he comprado
         let descartado;
 
@@ -284,35 +315,24 @@ export default class Tienda extends Phaser.Scene
             }
         }
 
-        //guardo el objeto en el inventario con sus propiedades
-        tablero.inventario.agregarObjeto({
-            id: objeto.id,
-            nombre: objeto.nombre,
-            tipo: objeto.tipo,
-            textura: objeto.textura,
-            efecto: objeto.efecto,
-            cantidad: objeto.cantidad
-        });
-
         const vida = String(tablero.esperanzaVida);
         const ancho = tablero.ANCHO_BARRA * tablero.esperanzaVida / tablero.MAX_VIDA_PJ;
 
-        //actualizo la vida en la tienda y el tablero
+        //actualizo la vida en la tienda y en el tablero
         this.textoVida.setText(vida);
         this.barraVida.setSize(ancho, tablero.ALTO_BARRA);
-        tablero.textoVida.setText(vida);
+        tablero.valorEsperanzaVida.setText(vida);
         tablero.barraVida.setSize(ancho, tablero.ALTO_BARRA);
+
         this.mensaje.setVisible(false);
 
         //desactivo los objetos después de comprar
         this.izquierda.imagen.disableInteractive();
-        this.izquierda.etiqueta.disableInteractive();
         this.derecha.imagen.disableInteractive();
-        this.derecha.etiqueta.disableInteractive();
 
         //marco el objeto comprado y bloqueo el otro
-        objeto.etiqueta.setText('Comprado');
-        descartado.etiqueta.setText('Bloqueado').setBackgroundColor('#b6b6b6');
+        objeto.etiqueta.setText('Comprado').setColor('#ffffff');
+        descartado.etiqueta.setText('Bloqueado').setColor('#ffffff');
 
         this.ponerEnGris(descartado.imagen);
     }
@@ -325,6 +345,7 @@ export default class Tienda extends Phaser.Scene
         if (!this.textures.exists(claveGris))
         {
             const original = imagen.texture.getSourceImage();
+
             const textura = this.textures.createCanvas(
                 claveGris,
                 original.width,
@@ -355,39 +376,14 @@ export default class Tienda extends Phaser.Scene
         });
     }
 
-
-    //elijo 2 objetos aleatorios sin repetir
+    //elijo dos objetos aleatorios sin repetir
     elegirObjetos()
     {
-        //m copio el array para no modificar el original (los 3 ...)
+        //copio el array para no modificar el original
         const disponibles = [...OBJETOS_TIENDA];
 
-        //esto del phaser mezcla los objetos del array
         Phaser.Utils.Array.Shuffle(disponibles);
 
-        //devuelvo las posiciones 0 y 1 del array (las 2 primeras)
         return disponibles.slice(0, 2);
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

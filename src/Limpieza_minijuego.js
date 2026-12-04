@@ -86,15 +86,14 @@ export default class Limpieza_minijuego extends Phaser.Scene
             this.textoProgreso.setText(`${Math.floor(limpio * 100)}%`);
 
             // 97% y no 100%: nadie llega a cada píxel de los bordes
-            if (limpio >= 0.999) {
+            if (limpio >= 0.999) 
+            {
                
                 this.terminado = true;
                 this.mascara.clear().render();   // se borra lo que quede
                 this.textoProgreso.setText('100%');
                 //this.boton.setVisible(true);
                 //this.events.emit('limpieza-completa');  // o this.scene.start(...)
-                
-               
             }
         });
 
@@ -182,7 +181,13 @@ export default class Limpieza_minijuego extends Phaser.Scene
                 this.temporizador.remove();
                 this.imgContador.setVisible(false);
                 this.textoTiempo.setVisible(false);
-                this.boton.setVisible(true);
+                if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                else
+                {
+                    this.time.delayedCall(500, () => {
+                        VariablesGlobales.volverAlTablero(this);
+                    });
+                }
             }
         }
     }

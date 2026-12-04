@@ -1,163 +1,218 @@
-import VariablesGlobales from "./VariablesGlobales.js";
-export default class Kendama_minijuego extends Phaser.Scene 
-{
-// Nombre de la escena para el SceneManager
-    constructor() {
-            super({ key: 'kendama-minigame' });
-            this.victoria = false;
-        }
 
+import VariablesGlobales from "./VariablesGlobales.js";
+
+export default class Kendama_minijuego extends Phaser.Scene
+{
+    constructor()
+    {
+        super({ key: 'kendama-minigame' });
+        this.victoria = false;
+        this.derrota = false;
+    }
 
     preload()
     {
         //precargo las imagenes
         this.load.image('kendama', 'assets/minigames/Kendama/KendamaDani.png');
         this.load.image('calle', 'assets/minigames/Kendama/Fondo_Japones.png');
+        this.load.image('fondoInfierno', 'assets/minigames/Kendama/infernus.jpg');
         this.load.image('panelVictoria', 'assets/minigames/Kendama/panelVictoria.png');
+        this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
     }
 
-    create(){
+    create()
+    {
+        //reinicio los estados del minijuego
+        this.victoria = false;
+        this.derrota = false;
+        this.temporizadorIniciado = false;
+        this.temporizador = null;
+        this.primerLanzamientoSoltado = false;
+
+        //cooldown entre lanzamientos en segundos
+        this.cooldownLanzamiento = 0.5;
+        this.ultimoLanzamiento = -this.cooldownLanzamiento;
+
+        //configuracion del balanceo en modo infierno
+        this.velocidadBalanceo = 4;
+        this.inclinacionMaxima = 14;
+
+        //guardo el modo de juego al entrar en la escena
+        this.modoInfierno = VariablesGlobales.ModoInfierno === true;
+
+        //establezco el tiempo segun la dificultad (en segundos tmb)
+        if (this.modoInfierno)
+        {
+            this.tiempoMaximo = 9;
+        }
+        else
+        {
+            this.tiempoMaximo = 12;
+        }
+
+        this.tiempoRestante = this.tiempoMaximo;
 
         //CONSTANTES
         const RADIO_BOLA = 40;
-        //en negativo para que tire hacia arriba
         const VELOCIDAD_BOLA = -600;
-        //gravedad del mundo
         const GRAVEDAD = 550;
-        
 
-        const fondo = this.add.image(480, 270, 'calle');
+        //selecciono el fondo segun el modo de juego
+        let imagenFondo = 'calle';
+
+        if (this.modoInfierno)
+        {
+            imagenFondo = 'fondoInfierno';
+        }
+
+        const fondo = this.add.image(480, 270, imagenFondo);
         fondo.setDisplaySize(960, 540);
-        
+
         //imagen del kendama
-        const kendama = this.add.image(450, 340, 'kendama');
-        kendama.setDisplaySize(360, 450);
+        this.kendama = this.add.image(450, 340, 'kendama');
+        this.kendama.setDisplaySize(360, 450);
 
+        //datos para el balanceo
+        this.centroGiroX = 450;
+        this.centroGiroY = 450;
+        this.anguloKendama = 0;
+        this.tiempoBalanceo = 0;
 
-        //para que la bola respete los limites visuales
+        //limites del mundo
         this.physics.world.setBounds(0, 0, this.scale.width, this.scale.height);
 
+        //bola del kendama
+        this.bola = this.add.circle(650, 475, RADIO_BOLA, 0xff0000);
 
+        //agujero de la bola
+        this.agujero = this.add.circle(650, 445, 12, 0x000000);
 
-        //bola del kendama (en color rojo)
-        this.bola = this.add.circle(650, 400, RADIO_BOLA, 0xff0000);
-        //agujero de la bola (color negro)
-        this.agujero = this.add.circle(750, 388, 12, 0x000000);
-
-        //añado físicas a la bola
+        //añado fisicas a la bola
         this.physics.add.existing(this.bola);
 
-        //para que rebote
         this.bola.body.setBounce(0.6);
-
-        //para que el collider interactue con los limites
         this.bola.body.setCollideWorldBounds(true);
         this.bola.body.setCircle(RADIO_BOLA);
 
-
-        //establece la gravedad  del mundo q afecta a la bola (haciendo que caiga hacia abajo)
+        //gravedad
         this.physics.world.gravity.y = GRAVEDAD;
 
-
-        //incio la bola sin velocidad xq si no hace un extraño al recargar la pagina
-        //aunque hay un pequeño bug que si mueves el ratón mientras esta cargando pues lo detecta y se empieza a mover la bola antes d tiempo
-        //KNOWN ISSUE
-
-        this.bola.body.setVelocity(0,0);
+        //inicio la bola sin movimiento
+        this.bola.body.setVelocity(0, 0);
         this.bola.body.setAllowGravity(false);
 
-
-        //cuando se hace click le aplico fuerza a la bola en vertical
+        //al pulsar lanzo la bola
         this.input.on('pointerdown', () => {
-            //si ha ganado no quiero que se mueva más la bola
-            if(this.victoria){
+
+            if (this.victoria || this.derrota)
+            {
                 return;
             }
+
+            //compruebo si ha pasado el cooldown en segundos
+            if (this.time.now / 1000 - this.ultimoLanzamiento < this.cooldownLanzamiento)
+            {
+                return;
+            }
+
+            //guardo el instante del ultimo lanzamiento en segundos
+            this.ultimoLanzamiento = this.time.now / 1000;
+
+            //inicio el contador en el primer lanzamiento
+            if (!this.temporizadorIniciado)
+            {
+                this.temporizadorIniciado = true;
+                this.iniciarTemporizador();
+            }
+
             this.bola.body.setAllowGravity(true);
             this.bola.body.setVelocityY(VELOCIDAD_BOLA);
         });
 
-        //aplico fuerza también en horizontal
+        //compruebo cuando se suelta el raton
+        this.input.on('pointerup', () => {
+
+            if (this.temporizadorIniciado)
+            {
+                this.primerLanzamientoSoltado = true;
+            }
+        });
+
+        //movimiento horizontal de la bola
         this.input.on('pointermove', (pointer) => {
-            if(this.victoria){
+
+            if (this.victoria || this.derrota)
+            {
                 return;
             }
-            if (pointer.isDown) {
-                //detecto hacia donde tiene que ir la bola en función de la posición en x del ratón y de la bola y la multiplico por 3 para que sea más vistoso el cambio de velocidad horizontal
+
+            if (!this.primerLanzamientoSoltado)
+            {
+                return;
+            }
+
+            if (pointer.isDown)
+            {
                 this.bola.body.setVelocityX((pointer.x - this.bola.x) * 3);
             }
         });
 
-        //collider del palo
-        this.palo = this.add.rectangle(
-            450, 450,       //centro del collider
-            20, 510,        //ancho y alto
-            0x00ff00, 0.3   //color (verde) y transparencia
-        );
+        //creo los colliders del palo
+        this.collidersPalo = [];
 
-        //le digo a phaser que participa en las físicas y como está en true es que es estático
-        this.physics.add.existing(this.palo, true);
+        if (this.modoInfierno)
+        {
+            //divido el palo en segmentos para simular su inclinacion
+            for (let i = 0; i < 18; i++)
+            {
+                const segmento = this.add.rectangle(
+                    450,
+                    195 + i * 20,
+                    20,
+                    22,
+                    0x00ff00,
+                    0.3
+                );
 
-        //añado el collider
-        this.physics.add.collider(this.bola, this.palo);
-                
+                this.physics.add.existing(segmento, true);
+                this.physics.add.collider(this.bola, segmento);
 
-        //zona de captura (ciruculo rojo)
+                this.collidersPalo.push(segmento);
+            }
+        }
+        else
+        {
+            //collider original en modo normal
+            this.palo = this.add.rectangle(
+                450, 450,
+                20, 510,
+                0x00ff00, 0.3
+            );
+
+            this.physics.add.existing(this.palo, true);
+            this.physics.add.collider(this.bola, this.palo);
+        }
+
+        //zona de captura
         this.zonaCaptura = this.add.circle(
-            450, 170,       //posición d la punta
-            12,             //radio
+            450, 170,
+            12,
             0xff0000,
             0.5
         );
 
-        //lo añado al sistema de fisicas (aqunque estoo sería como un trigger)
         this.physics.add.existing(this.zonaCaptura, true);
 
         //cuerda
         this.cuerda = this.add.graphics();
 
-
-
-        //lo mismo
+        //fisicas del agujero
         this.physics.add.existing(this.agujero);
 
-        
-        //le quito la gravedad y hago que no se pueda mvoer
         this.agujero.body.setAllowGravity(false);
         this.agujero.body.setImmovable(true);
 
-
-        //si se tocan el agujero con el trigger d la punta hemos ganado
-        this.physics.add.overlap(
-            this.agujero,
-            this.zonaCaptura,
-            () => {
-
-            
-            if (this.victoria)
-            {
-                return;
-            } 
-
-            this.victoria = true;
-
-                //reincio los valores para la próxima vez que se entre al minijuego
-               this.bola.body.setVelocity(0, 0);
-               this.bola.body.setAllowGravity(false);
-
-               //pongo el delayedCall para que espere 0.8s antes de llamar al panel de victoria y asi se vea como la bola ha sido clavada en el kendama
-               //this.time.delayedCall(800,()=>{
-                    //this.mostrarPanelVictoria();
-                    boton.setVisible(true);
-               //});
-
-                console.log("¡ENCeste!");
-            }
-        );
-
-
-
-        //Boton volver
+        //boton volver
         const boton = this.add.text(825, 480, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
@@ -179,48 +234,249 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         boton.on('pointerout', () => {
             boton.setStyle({
-                color: '#000000',
-                backgroundColor: '#ffffff'
+                color: '#000000', backgroundColor: '#ffffff'
             });
         });
 
         boton.on('pointerdown', () => {
             this.victoria = false;
+            this.derrota = false;
             this.scene.start('selector-minigames');
         });
+
+        //compruebo si el agujero toca la zona de captura
+        this.physics.add.overlap(
+            this.agujero,
+            this.zonaCaptura,
+            () => {
+
+                if (this.victoria || this.derrota)
+                {
+                    return;
+                }
+
+                this.victoria = true;
+
+                //detengo el temporizador
+                if (this.temporizador)
+                {
+                    this.temporizador.remove();
+                }
+
+                //detengo la bola
+                this.bola.body.setVelocity(0, 0);
+                this.bola.body.setAllowGravity(false);
+
+                //oculto el contador al ganar
+                this.textoTiempo.setVisible(false);
+                this.imgContador.setVisible(false);
+
+                boton.setVisible(true);
+
+                console.log("¡Enceste!");
+            }
+        );
+
+        this.botonVolver = boton;
+
+        //contador del minijuego de limpieza
+        this.textoTiempo = this.add.text(820, 0, String(this.tiempoMaximo), {
+            fontFamily: 'Isometra',
+            fontSize: '40px',
+            color: '#000000',
+            backgroundColor: '#ffffff',
+            padding: { x: 70, y: 15 },
+            align: 'right',
+            wordWrap: { width: 700 }
+        });
+
+        this.textoTiempo.setDepth(10);
+
+        //imagen del reloj
+        this.imgContador = this.add.image(830, 17, 'imagenContador');
+        this.imgContador.setDisplaySize(40, 45);
+        this.imgContador.setOrigin(0, 0);
+        this.imgContador.setDepth(11);
+
+        this.escalaOriginalImgX = this.imgContador.scaleX;
+        this.escalaOriginalImgY = this.imgContador.scaleY;
 
         VariablesGlobales.crearIndicadorVida(this, '#ffffff');
     }
 
+    iniciarTemporizador()
+    {
+        if (this.temporizador)
+        {
+            this.temporizador.remove();
+        }
 
+        this.tiempoRestante = this.tiempoMaximo;
 
-    update() 
+        this.textoTiempo.setText(String(this.tiempoRestante));
+        this.textoTiempo.setColor('#000000');
+        this.textoTiempo.setBackgroundColor('#ffffff');
+
+        this.temporizador = this.time.addEvent({
+            delay: 1000,
+            callback: this.tickTiempo,
+            callbackScope: this,
+            loop: true
+        });
+    }
+
+    tickTiempo()
+    {
+        this.tiempoRestante--;
+
+        if (this.tiempoRestante > 0)
+        {
+            this.textoTiempo.setText(String(this.tiempoRestante));
+
+            if (this.tiempoRestante <= 3)
+            {
+                this.textoTiempo.setColor('#ff0000');
+            }
+        }
+        else
+        {
+            this.textoTiempo.setText("0");
+            this.textoTiempo.setColor('#ffffff');
+            this.textoTiempo.setBackgroundColor('#ff0000');
+
+            this.temporizador.remove();
+
+            if (!this.victoria)
+            {
+                this.derrota = true;
+
+                //detengo la bola
+                this.bola.body.setVelocity(0, 0);
+                this.bola.body.setAllowGravity(false);
+                this.bola.body.setEnable(false);
+
+                //desactivo el agujero
+                this.agujero.body.setEnable(false);
+
+                this.botonVolver.setVisible(true);
+            }
+        }
+
+        this.animacionLatido(this.textoTiempo, 1.2, 1.2, 200);
+
+        this.animacionLatido(
+            this.imgContador,
+            this.escalaOriginalImgX * 1.2,
+            this.escalaOriginalImgY * 1.2,
+            200
+        );
+    }
+
+    animacionLatido(objeto, escalaX, escalaY, duracion)
+    {
+        this.tweens.add({
+            targets: objeto,
+            scaleX: escalaX,
+            scaleY: escalaY,
+            duration: duracion,
+            yoyo: true,
+            ease: 'Sine.easeInOut'
+        });
+    }
+
+    update(time, delta)
     {
         const BORDE_BOLA = -30;
 
-        this.agujero.setPosition(this.bola.x,this.bola.y - BORDE_BOLA);
+        //actualizo la posicion del agujero
+        this.agujero.setPosition(this.bola.x, this.bola.y - BORDE_BOLA);
 
-        //borro la cuerda para dibujar la actual
+        //actualizo el cuerpo fisico del agujero
+        this.agujero.body.updateFromGameObject();
+
+        //posicion original de la cuerda
+        let cuerdaX = 450;
+        let cuerdaY = 290;
+
+        //balanceo solamente en modo infierno
+        if (this.modoInfierno)
+        {
+            //solo se balancea mientras se esta jugando
+            if (!this.victoria && !this.derrota)
+            {
+                this.tiempoBalanceo += delta;
+
+                //calculo un movimiento suave usando segundos
+                this.anguloKendama = Math.sin(
+                    this.tiempoBalanceo / 1000 * this.velocidadBalanceo
+                ) * this.inclinacionMaxima;
+            }
+
+            //convierto el angulo a radianes
+            const angulo = Phaser.Math.DegToRad(this.anguloKendama);
+
+            const seno = Math.sin(angulo);
+            const coseno = Math.cos(angulo);
+
+            //giro la imagen alrededor de la parte inferior
+            const distanciaImagen = 340 - this.centroGiroY;
+
+            this.kendama.x = this.centroGiroX - distanciaImagen * seno;
+            this.kendama.y = this.centroGiroY + distanciaImagen * coseno;
+            this.kendama.setRotation(angulo);
+
+            //muevo los segmentos del collider
+            for (let i = 0; i < this.collidersPalo.length; i++)
+            {
+                const segmento = this.collidersPalo[i];
+
+                const distancia = 195 + i * 20 - this.centroGiroY;
+
+                const nuevaX = this.centroGiroX - distancia * seno;
+                const nuevaY = this.centroGiroY + distancia * coseno;
+
+                segmento.setPosition(nuevaX, nuevaY);
+
+                //sincronizo el cuerpo fisico con el objeto
+                segmento.body.updateFromGameObject();
+            }
+
+            //muevo la punta de captura
+            const distanciaPunta = 170 - this.centroGiroY;
+
+            const puntaX = this.centroGiroX - distanciaPunta * seno;
+            const puntaY = this.centroGiroY + distanciaPunta * coseno;
+
+            this.zonaCaptura.setPosition(puntaX, puntaY);
+
+            //sincronizo las fisicas de la punta
+            this.zonaCaptura.body.updateFromGameObject();
+
+            //muevo el origen de la cuerda
+            const distanciaCuerda = 290 - this.centroGiroY;
+
+            cuerdaX = this.centroGiroX - distanciaCuerda * seno;
+            cuerdaY = this.centroGiroY + distanciaCuerda * coseno;
+        }
+
+        //dibujo la cuerda
         this.cuerda.clear();
-
-        //la dibujo con 4 d grosor y en blanco
         this.cuerda.lineStyle(4, 0xffffff);
-
-        //y pinto la linea entre el punto fijo que es el medio del kendama y la posición actual de la bola
-        this.cuerda.lineBetween(450, 290,this.bola.x, this.bola.y);
+        this.cuerda.lineBetween(cuerdaX, cuerdaY, this.bola.x, this.bola.y);
     }
 
-
-
-    mostrarPanelVictoria(){
-
-        //mostrar imagen de victoria
-        const panel = this.add.image(this.scale.width/2,this.scale.height/2,'panelVictoria');
+    mostrarPanelVictoria()
+    {
+        //metodo antiguo que ya no se utiliza
+        const panel = this.add.image(
+            this.scale.width / 2,
+            this.scale.height / 2,
+            'panelVictoria'
+        );
 
         panel.setDepth(100);
         panel.setScale(0.4);
 
-        //boton volver al menu
         const botonMenu = this.add.text(
             this.scale.width / 2,
             this.scale.height / 2 + 60,
@@ -239,20 +495,11 @@ export default class Kendama_minijuego extends Phaser.Scene
         botonMenu.setDepth(101);
         botonMenu.setInteractive({ useHandCursor: true });
 
-
         botonMenu.on('pointerdown', () => {
-            //reinicio todo 
-            this.bola.body.setVelocity(0,0);
+            this.bola.body.setVelocity(0, 0);
             this.bola.body.setAllowGravity(false);
             this.victoria = false;
-
             this.scene.start('menu-principal');
         });
-
-
     }
-
-    
-
 }
-

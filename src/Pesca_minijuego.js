@@ -222,7 +222,13 @@ export default class Pesca_minijuego extends Phaser.Scene
 
             this.pez.setVisible(false);
             this.pescao.setVisible(true);
-            this.boton.setVisible(true);
+            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                this.time.delayedCall(500, () => {
+                    VariablesGlobales.volverAlTablero(this);
+                });
+            }
             this.mira.setVisible(false);
         }
         if (this.fallos == this.maxfallos && !this.peznt)
@@ -232,7 +238,13 @@ export default class Pesca_minijuego extends Phaser.Scene
             salpicadura.setDisplaySize(200, 100);
             salpicadura.setDepth(1);
             this.peznt = true;
-            this.boton.setVisible(true);
+            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                this.time.delayedCall(500, () => {
+                    VariablesGlobales.volverAlTablero(this);
+                });
+            }
             this.mira.setVisible(false);
         }
         

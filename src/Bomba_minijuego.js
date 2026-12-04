@@ -1,4 +1,5 @@
-//PISTAS: estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> cable -> lista de pistas.
+import VariablesGlobales from "./VariablesGlobales.js";
+//PISTAS: ahora estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> tipo ('si'/'no') -> cable -> lista
 
 //TIEMPO para desactivar la bomba, en SEGUNDOS (empieza a contar cuando baja la pista)
 const TIEMPO_TOTAL = 30;
@@ -11,9 +12,10 @@ const TIEMPO_PISTA_INFIERNO = 2;
 export default class Bomba_minijuego extends Phaser.Scene 
 {
 // Nombre de la escena para el SceneManager
-    constructor() {
-            super({ key: 'bomba-minigame' });
-        }
+    constructor() 
+    {
+        super({ key: 'bomba-minigame' });
+    }
 
 
     //INICIO DE LA ESCENA: para el modo infierno se lanza con this.scene.start('bomba-minigame', { infierno: true })
@@ -331,7 +333,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         }
 
         //Boton volver
-        const boton = this.add.text(W - 95, H - 45, 'VOLVER', {
+        this.boton = this.add.text(W - 95, H - 45, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -339,25 +341,25 @@ export default class Bomba_minijuego extends Phaser.Scene
             padding: { x: 20, y: 10 }
         });
 
-        boton.setOrigin(0.5);
-        boton.setDepth(3);
-        boton.setInteractive({ useHandCursor: true });
+        this.boton.setOrigin(0.5);
+        this.boton.setDepth(3);
+        this.boton.setInteractive({ useHandCursor: true });
 
-        boton.on('pointerover', () => {
-            boton.setStyle({
+        this.boton.on('pointerover', () => {
+            this.boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        boton.on('pointerout', () => {
-            boton.setStyle({
+        this.boton.on('pointerout', () => {
+            this.boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        boton.on('pointerdown', () => {
+        this.boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
     }
@@ -453,7 +455,11 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.tijeras.setVisible(false);
 
         this.time.delayedCall(800, () => {
-            this.scene.start('selector-minigames');
+            if (VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                VariablesGlobales.volverAlTablero(this);
+            }
         });
     }
 
@@ -560,10 +566,17 @@ export default class Bomba_minijuego extends Phaser.Scene
             }
 
             actual++;
-            if (actual < paginas.length) {
+            if (actual < paginas.length) 
+            {
                 mostrarPagina(actual);
-            } else {
-                this.scene.start('selector-minigames');
+            } 
+            else
+            {
+                if (VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                else
+                {
+                    VariablesGlobales.volverAlTablero(this);
+                }
             }
         };
 
@@ -600,7 +613,4 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.cameras.main.shake(400, 0.02);
         }
     }
-
-
-
 }

@@ -1,5 +1,6 @@
 import VariablesGlobales from "./VariablesGlobales.js";
 import Inventario from "./Inventario.js";
+import Leyenda from "./Leyenda.js";
 
 export default class TableroPrincipal extends Phaser.Scene
 {
@@ -11,10 +12,11 @@ export default class TableroPrincipal extends Phaser.Scene
     preload()
     {
         const TABLERO_DEBUG = true;
-        //Imagen personaje
+
+        //imagen personaje
         this.load.image('personaje-lateral', 'assets/characters/PersonajeLateral.png');
 
-        //fuente ISOMETRA
+        //fuente isometra
         this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
 
         //caras dado
@@ -28,10 +30,9 @@ export default class TableroPrincipal extends Phaser.Scene
         //imagen moneda
         this.load.image('moneda-destino', 'assets/coin/goldcoin-1.png');
 
-        //Tablero aleatorio si no estamos en modo debug
-        if(TABLERO_DEBUG)
+        if (TABLERO_DEBUG)
         {
-            this.load.json('tableroData', `tableros/tablero-DEBUG.json`);
+            this.load.json('tableroData', 'tableros/tablero-DEBUG.json');
         }
         else
         {
@@ -53,33 +54,43 @@ export default class TableroPrincipal extends Phaser.Scene
     create()
     {
         this.cameras.main.setBackgroundColor('#99c9f0');
-
-        //Desactiva el menú del click derecho
         this.input.mouse.disableContextMenu();
 
-        //Segunda cámara para que no se mueva el HUD
+        //segunda cámara para que no se mueva el hud
         this.hudCam = this.cameras.add(0, 0, this.scale.width, this.scale.height);
         this.objetosHUD = [];
         this.objetosMundo = [];
 
-        //Resetear variables al volver al tablero
-        this.events.on('wake', () => 
+        //creo la leyenda para los objetos de la mochila
+        this.leyenda = new Leyenda(this);
+        this.cameras.main.ignore(this.leyenda.texto);
+
+        //movimiento de cámara
+        this.arrastrando = false;
+        let ratonInicioX = 0;
+        let ratonInicioY = 0;
+        let camaraInicioX = 0;
+        let camaraInicioY = 0;
+
+        this.events.on('wake', () =>
         {
             this.tirandoDado = false;
             this.esperandoEleccion = false;
+            this.arrastrando = false;
+            ratonInicioX = 0;
+            ratonInicioY = 0;
+            camaraInicioX = this.cameras.main.scrollX;
+            camaraInicioY = this.cameras.main.scrollY;
         });
 
-    //INICIALIZAR TABLERO
+        //inicializar tablero
         const data = this.cache.json.get('tableroData');
-
-        //Clonar los datos cacheados a variable local (petaba si no)
         this.nodos = structuredClone(data.nodos);
 
-        //Límites de la cámara
         const LIMITE_X_MIN = -2500;
-        const LIMITE_X_MAX =  5000;
+        const LIMITE_X_MAX = 5000;
         const LIMITE_Y_MIN = -3000;
-        const LIMITE_Y_MAX =  3500;
+        const LIMITE_Y_MAX = 3500;
 
         this.cameras.main.setBounds(
             LIMITE_X_MIN,
@@ -88,15 +99,7 @@ export default class TableroPrincipal extends Phaser.Scene
             LIMITE_Y_MAX - LIMITE_Y_MIN
         );
 
-    //MOVIMIENTO DE CÁMARA
-        this.arrastrando = false;
-        let ratonInicioX = 0;
-        let ratonInicioY = 0;
-        let camaraInicioX = 0;
-        let camaraInicioY = 0;
-
-        //Activar movimiento si se pulsa el click izqdo
-        this.input.on('pointerdown', (pointer) => 
+        this.input.on('pointerdown', (pointer) =>
         {
             if (pointer.leftButtonDown())
             {
@@ -108,39 +111,35 @@ export default class TableroPrincipal extends Phaser.Scene
             }
         });
 
-        //Desactivar arrastrado si se suelta el click
-        this.input.on('pointerup', (pointer) => 
+        this.input.on('pointerup', (pointer) =>
         {
             if (pointer.leftButtonReleased()) this.arrastrando = false;
         });
 
-        //Si se mueve el ratón mover la cámara
-        this.input.on('pointermove', (pointer) => 
+        this.input.on('pointermove', (pointer) =>
         {
             if (this.arrastrando || pointer.leftButtonDown())
             {
                 const movimientoX = pointer.x - ratonInicioX;
                 const movimientoY = pointer.y - ratonInicioY;
                 const zoomActual = this.cameras.main.zoom;
-        
-                //Cuanto mas lejos más rápido se mueve (calidad de vida)
+
                 this.cameras.main.scrollX = camaraInicioX - (movimientoX / zoomActual);
                 this.cameras.main.scrollY = camaraInicioY - (movimientoY / zoomActual);
-            }   
+            }
         });
 
-        //Zoom con la rueda del ratón
-        this.input.on('wheel', (pointer, gameObjects, deltaX, deltaY) => 
+        //zoom con la rueda
+        this.input.on('wheel', (pointer, gameObjects, deltaX, deltaY) =>
         {
             const camara = this.cameras.main;
             let paso;
-            if (deltaY > 0) paso = -0.2;    //La rueda va hacia abajo, se aleja la cámara
-            else paso = 0.2;    //La reuda va hacia arriba, se acerca la cámara
 
-            //Límite de zoom in y out
+            if (deltaY > 0) paso = -0.2;
+            else paso = 0.2;
+
             const zoomObjetivo = Phaser.Math.Clamp(camara.zoom + paso, 0.2, 2.0);
 
-            //Evitar más de un tween a la vez
             if (this.tweenZoom) this.tweenZoom.stop();
 
             this.tweenZoom = this.tweens.add({
@@ -151,65 +150,61 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
-    //DIBUJAR CASILLAS
+        //dibujar casillas
         const tamano = 45;
-        const colores = [0xffffff, 0x00ff00, 0xff0000, 0xffff00];   //cada tipo es un color 0 blanco, 1 verde, 2 rojo , 3 casilla final (lógicamente solo puede haber una y al final)
+        const colores = [0xffffff, 0x00ff00, 0xff0000, 0xffff00];
 
-        //Líneas que conectan las casillas. Son de color gris
         const lineas = this.add.graphics();
         lineas.lineStyle(2, 0x555555, 0.7);
-        lineas.setDepth(-1);    //Se ve por debajo de todo
+        lineas.setDepth(-1);
         this.objetosMundo.push(lineas);
 
-        //Conectarlos con líneas
-        this.nodos.forEach(casilla => 
+        this.nodos.forEach(casilla =>
         {
-            casilla.siguientes.forEach(i => 
+            casilla.siguientes.forEach(i =>
             {
                 const sig = this.nodos[i];
-                //Conecta dos casillas con una línea
                 lineas.lineBetween(casilla.x, casilla.y, sig.x, sig.y);
             });
         });
 
-        //Dibujar las casillas
-        this.nodos.forEach(casilla => 
+        this.nodos.forEach(casilla =>
         {
-            casilla.rectangle = this.add.rectangle(casilla.x, casilla.y, tamano, tamano, colores[casilla.tipo]);
+            casilla.rectangle = this.add.rectangle(
+                casilla.x, casilla.y, tamano, tamano, colores[casilla.tipo]
+            );
             this.objetosMundo.push(casilla.rectangle);
         });
 
-    //DADO //////////////
+        //dado utilizado durante la animación
         this.dado = this.add.image(480, 120, 'dado1');
         this.dado.setDisplaySize(90, 90);
+        this.dado.setVisible(false);
         this.objetosHUD.push(this.dado);
-
 
         this.tirandoDado = false;
         this.esperandoEleccion = false;
         this.marcadoresEleccion = [];
 
-    //PERSONAJE
+        //personaje
         this.MAX_VIDA_PJ = 100;
         this.posicionJugador = 0;
-        const casillaInicio = this.nodos[0];   //Casilla de inicio
 
-        this.personaje = this.add.image(casillaInicio.x, casillaInicio.y, 'personaje-lateral');
+        const casillaInicio = this.nodos[0];
+
+        this.personaje = this.add.image(
+            casillaInicio.x, casillaInicio.y, 'personaje-lateral'
+        );
         this.personaje.setDisplaySize(80, 80);
-        this.personaje.setDepth(1); //Para que se dibuje por delante del tablero
+        this.personaje.setDepth(1);
         this.objetosMundo.push(this.personaje);
 
-        //Centrar la cámara ahí
         this.cameras.main.centerOn(casillaInicio.x, casillaInicio.y);
 
-        //los años restantes de vida del jugador
         this.esperanzaVida = this.MAX_VIDA_PJ;
-
-        //creo el inventario del jugador
         this.inventario = new Inventario();
 
-    //HUD
-        //texto esperanza de vida
+        //hud
         const textoVida = this.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
             fontSize: '20px',
             fontFamily: 'Isometra',
@@ -217,7 +212,6 @@ export default class TableroPrincipal extends Phaser.Scene
         });
         this.objetosHUD.push(textoVida);
 
-        //variable a mostar de la vida
         this.valorEsperanzaVida = this.add.text(235, 50, this.esperanzaVida, {
             fontSize: '25px',
             fontFamily: 'Isometra',
@@ -225,67 +219,121 @@ export default class TableroPrincipal extends Phaser.Scene
         });
         this.objetosHUD.push(this.valorEsperanzaVida);
 
-        //BARRA DE VIDA (VISUAL)
         this.ANCHO_BARRA = 200;
         this.ALTO_BARRA = 15;
 
-        //barra de fondo negra
         this.barraFondo = this.add.rectangle(
-            30, 60,
-            this.ANCHO_BARRA,
-            this.ALTO_BARRA,
-            0x000000
+            30, 60, this.ANCHO_BARRA, this.ALTO_BARRA, 0x000000
         );
         this.barraFondo.setOrigin(0, 0);
         this.objetosHUD.push(this.barraFondo);
 
-        //barra de vida roja
         this.barraVida = this.add.rectangle(
-            30, 60,
-            this.ANCHO_BARRA,
-            this.ALTO_BARRA,
-            0xff0000
+            30, 60, this.ANCHO_BARRA, this.ALTO_BARRA, 0xff0000
         );
         this.barraVida.setOrigin(0, 0);
         this.objetosHUD.push(this.barraVida);
 
-        //resalto la casilla en la q esta el jugador para que sea más visual (lo pongo aqui otra vez porque si no la casilla incial no la detecta)
         this.resaltarCasilla();
 
-    //BOTONES
-        //botón tirar dados
-        const botonDados = this.add.text(930, 30, 'TIRAR DADO', {
-            fontSize: '25px',
+        //panel semitransparente para elegir el dado
+        this.panelDados = this.add.container(this.scale.width - 155, 90);
+        this.panelDados.setDepth(10);
+
+        const fondoDados = this.add.rectangle(0, 0, 280, 150, 0x241b18, 0.7);
+        fondoDados.setStrokeStyle(2, 0xffffff, 0.5);
+
+        const tituloDados = this.add.text(0, -61, 'DADOS', {
             fontFamily: 'Isometra',
-            color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 20, y: 10 }
-        });
+            fontSize: '17px',
+            color: '#ffffff'
+        }).setOrigin(0.5);
 
-        botonDados.setOrigin(1, 0);
-        botonDados.setInteractive({ useHandCursor: true });
+        //dado normal
+        const dadoNormal = this.add.image(-65, 0, 'dado1');
+        dadoNormal.setDisplaySize(65, 65);
+        dadoNormal.setInteractive({ useHandCursor: true });
 
-        botonDados.on('pointerdown', () => {
-            //llamo a tirar dado
-            this.tirarDado();
-        });
+        const textoNormal = this.add.text(-65, 51, 'NORMAL', {
+            fontFamily: 'Isometra',
+            fontSize: '13px',
+            color: '#ffffff'
+        }).setOrigin(0.5);
 
-        botonDados.on('pointerover', () => {
-            botonDados.setStyle({
-                color: '#000000',
-                backgroundColor: '#83e5ee'
+        //arriesga dado
+        this.arriesgaDado = this.add.image(65, 0, 'dado4');
+        this.arriesgaDado.setDisplaySize(65, 65);
+        this.arriesgaDado.setTint(0xff3333);
+        this.arriesgaDado.setInteractive({ useHandCursor: true });
+
+        this.textoArriesga = this.add.text(65, 51, 'ARRIESGA', {
+            fontFamily: 'Isometra',
+            fontSize: '13px',
+            color: '#ff7777'
+        }).setOrigin(0.5);
+
+        //tiro el dado pulsando directamente sobre su imagen
+        dadoNormal.on('pointerdown', () => this.tirarDado(false));
+        this.arriesgaDado.on('pointerdown', () => this.tirarDado(true));
+
+        //al pasar el ratón cambia de color y se balancea sin aumentar de tamaño
+        const animarHover = (imagen, colorNormal, colorHover) =>
+        {
+            let balanceo = null;
+
+            imagen.on('pointerover', () =>
+            {
+                imagen.setTint(colorHover);
+
+                if (balanceo)
+                {
+                    balanceo.stop();
+                }
+
+                balanceo = this.tweens.add({
+                    targets: imagen,
+                    angle: { from: -10, to: 10 },
+                    duration: 350,
+                    ease: 'Sine.easeInOut',
+                    yoyo: true,
+                    repeat: -1
+                });
             });
-        });
 
-        botonDados.on('pointerout', () => {
-            botonDados.setStyle({
-                color: '#000000',
-                backgroundColor: '#ffffff'
+            imagen.on('pointerout', () =>
+            {
+                if (balanceo)
+                {
+                    balanceo.stop();
+                    balanceo = null;
+                }
+
+                imagen.setAngle(0);
+                imagen.setTint(colorNormal);
             });
-        });
-        this.objetosHUD.push(botonDados);
+        };
 
-        //Boton volver
+        animarHover(dadoNormal, 0xffffff, 0xffcc00);
+        animarHover(this.arriesgaDado, 0xff3333, 0xff8888);
+
+        this.panelDados.add([
+            fondoDados,
+            tituloDados,
+            dadoNormal,
+            textoNormal,
+            this.arriesgaDado,
+            this.textoArriesga
+        ]);
+
+        //oculto el dado de riesgo si ya estamos en modo infierno
+        if (VariablesGlobales.ModoInfierno)
+        {
+            this.ocultarArriesgaDado();
+        }
+
+        this.objetosHUD.push(this.panelDados);
+
+        //botón volver
         const boton = this.add.text(900, 500, 'VOLVER', {
             fontSize: '10px',
             fontFamily: 'Isometra',
@@ -297,28 +345,33 @@ export default class TableroPrincipal extends Phaser.Scene
         boton.setOrigin(0.5);
         boton.setInteractive({ useHandCursor: true });
 
-        boton.on('pointerover', () => {
+        boton.on('pointerover', () =>
+        {
             boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        boton.on('pointerout', () => {
+        boton.on('pointerout', () =>
+        {
             boton.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        //Si está tirando un dado impedir que se vuelva al menú
-        boton.on('pointerdown', () => {
+        boton.on('pointerdown', () =>
+        {
             if (this.tirandoDado) return;
-            this.scene.start('menu-principal');
+            this.cerrarInventario();
+            this.scene.launch('menu-principal', { tablero: this });
+            this.scene.sleep();
         });
+
         this.objetosHUD.push(boton);
 
-        //boton apuestas
+        //botón apuestas
         const botonApuestas = this.add.text(150, 500, 'Apuestas', {
             fontSize: '10px',
             fontFamily: 'Isometra',
@@ -330,32 +383,34 @@ export default class TableroPrincipal extends Phaser.Scene
         botonApuestas.setOrigin(0.5);
         botonApuestas.setInteractive({ useHandCursor: true });
 
-        botonApuestas.on('pointerover', () => {
+        botonApuestas.on('pointerover', () =>
+        {
             botonApuestas.setStyle({
-                color: '#ffffff',
+                color: '#000000',
                 backgroundColor: '#ff0000'
             });
         });
 
-        botonApuestas.on('pointerout', () => {
+        botonApuestas.on('pointerout', () =>
+        {
             botonApuestas.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        //Si está tirando un dado impedir que se cargue la escena
-        botonApuestas.on('pointerdown', () => {
+        botonApuestas.on('pointerdown', () =>
+        {
             if (this.tirandoDado) return;
             this.cerrarInventario();
             this.scene.launch('apuestas', { tablero: this });
             this.scene.pause();
         });
+
         this.objetosHUD.push(botonApuestas);
 
-        //boton tienda
-        const botonTienda = this.add.text(60, 500, 'TIENDA', 
-        {
+        //botón tienda
+        const botonTienda = this.add.text(60, 500, 'TIENDA', {
             fontSize: '10px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -366,7 +421,7 @@ export default class TableroPrincipal extends Phaser.Scene
         botonTienda.setOrigin(0.5);
         botonTienda.setInteractive({ useHandCursor: true });
 
-        botonTienda.on('pointerover', () => 
+        botonTienda.on('pointerover', () =>
         {
             botonTienda.setStyle({
                 color: '#000000',
@@ -374,7 +429,7 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
-        botonTienda.on('pointerout', () => 
+        botonTienda.on('pointerout', () =>
         {
             botonTienda.setStyle({
                 color: '#000000',
@@ -382,18 +437,18 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
-        botonTienda.on('pointerdown', () => 
+        botonTienda.on('pointerdown', () =>
         {
             if (this.tirandoDado) return;
             this.cerrarInventario();
             this.scene.launch('tienda', { tablero: this });
             this.scene.pause();
         });
+
         this.objetosHUD.push(botonTienda);
 
-        //botón del inventario (mochila)
-        const botonInventario = this.add.text(250, 500, 'MOCHILA', 
-        {
+        //botón mochila
+        const botonInventario = this.add.text(250, 500, 'MOCHILA', {
             fontSize: '10px',
             fontFamily: 'Isometra',
             color: '#000000',
@@ -404,7 +459,7 @@ export default class TableroPrincipal extends Phaser.Scene
         botonInventario.setOrigin(0.5);
         botonInventario.setInteractive({ useHandCursor: true });
 
-        botonInventario.on('pointerover', () => 
+        botonInventario.on('pointerover', () =>
         {
             botonInventario.setStyle({
                 color: '#000000',
@@ -412,7 +467,7 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
-        botonInventario.on('pointerout', () => 
+        botonInventario.on('pointerout', () =>
         {
             botonInventario.setStyle({
                 color: '#000000',
@@ -420,33 +475,24 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
-        botonInventario.on('pointerdown', () => 
+        botonInventario.on('pointerdown', () =>
         {
             if (this.tirandoDado) return;
             this.mostrarInventario();
         });
+
         this.objetosHUD.push(botonInventario);
 
-    //ASIGNAR QUÉ DIBUJA CADA CÁMARA
+        //asignar qué dibuja cada cámara
         this.cameras.main.ignore(this.objetosHUD);
         this.hudCam.ignore(this.objetosMundo);
-
     }
 
     comprobarCasillaJugador(tipo)
     {
-        if (tipo == 1)
-        {
-            return this.casillaMinijuego();
-        }
-        else if (tipo == 2)
-        {
-            return this.casillaPerderVida();
-        }
-        else if (tipo == 3)
-        {
-            return this.casillaGanar();
-        }
+        if (tipo == 1) return this.casillaMinijuego();
+        else if (tipo == 2) return this.casillaPerderVida();
+        else if (tipo == 3) return this.casillaGanar();
 
         return false;
     }
@@ -456,47 +502,39 @@ export default class TableroPrincipal extends Phaser.Scene
         let numAleatorio = Phaser.Math.Between(0, 5);
         let escenaMinijuego = '';
         let nombreMinijuego = '';
+
         switch (numAleatorio)
         {
-            //minijuego pesca
             case 0:
                 escenaMinijuego = 'pesca-minigame';
                 nombreMinijuego = '¡PESCA!';
                 break;
-            //minijuego bomba
             case 1:
                 escenaMinijuego = 'bomba-minigame';
                 nombreMinijuego = '¡BOMBA!';
                 break;
-            //mini pintura
             case 2:
                 escenaMinijuego = 'limpieza-minigame';
                 nombreMinijuego = '¡LIMPIEZA!';
                 break;
-            //minijuego kendama
             case 3:
                 escenaMinijuego = 'kendama-minigame';
                 nombreMinijuego = '¡KENDAMA!';
                 break;
-            //minijuego disparos
             case 4:
                 escenaMinijuego = 'shooter-minigame';
                 nombreMinijuego = '¡DISPAROS!';
                 break;
-            //minijuego profesor
             case 5:
                 escenaMinijuego = 'profesor-minigame';
                 nombreMinijuego = '¡EL PROFESOR!';
                 break;
-
             default:
                 console.log("TIPO DE CASILLA DESCONOCIDO");
                 break;
         }
 
-        // Pequeña alerta visual
-        const textoMinijuego = this.add.text(480, 200, nombreMinijuego, 
-        {
+        const textoMinijuego = this.add.text(480, 200, nombreMinijuego, {
             fontSize: '40px',
             fontFamily: 'Isometra',
             color: '#ffffff',
@@ -509,12 +547,11 @@ export default class TableroPrincipal extends Phaser.Scene
         this.objetosHUD.push(textoMinijuego);
         this.cameras.main.ignore(textoMinijuego);
 
-        //Lanzar el minijuego sin destruir el tablero tras una espera para poder leer el texto
-        this.time.delayedCall(1000, () => 
+        this.time.delayedCall(1000, () =>
         {
             textoMinijuego.destroy();
             this.scene.launch(escenaMinijuego, { tablero: this });
-            this.scene.sleep(); //Pausa el tablero
+            this.scene.sleep();
         });
 
         return true;
@@ -526,21 +563,23 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.esperanzaVida = Math.max(0, this.esperanzaVida - PERDIDA_VIDA_ROJA);
         this.valorEsperanzaVida.setText(this.esperanzaVida);
-        this.barraVida.setSize(this.ANCHO_BARRA * (this.esperanzaVida / this.MAX_VIDA_PJ), this.ALTO_BARRA);
+        this.barraVida.setSize(
+            this.ANCHO_BARRA * (this.esperanzaVida / this.MAX_VIDA_PJ),
+            this.ALTO_BARRA
+        );
+
         console.log("pierdes vida");
 
-        //Texto que indica cuánta vida pierdes
         const textoPerderVida = this.add.text(480, 200, '-' + PERDIDA_VIDA_ROJA + ' AÑOS', {
-            fontSize: '40px', 
-            fontFamily: 'Isometra', 
+            fontSize: '40px',
+            fontFamily: 'Isometra',
             color: '#ff0000',
-            backgroundColor: '#000000cc', 
+            backgroundColor: '#000000cc',
             padding: { x: 20, y: 10 }
         });
+
         textoPerderVida.setOrigin(0.5);
         textoPerderVida.setDepth(100);
-        
-        //Añadirlo a elementos del HUD
         this.objetosHUD.push(textoPerderVida);
         this.cameras.main.ignore(textoPerderVida);
 
@@ -553,8 +592,7 @@ export default class TableroPrincipal extends Phaser.Scene
             onComplete: () => textoPerderVida.destroy()
         });
 
-        //Desbloqueamos el dado después de 1 segundo
-        this.time.delayedCall(1000, () => 
+        this.time.delayedCall(1000, () =>
         {
             this.tirandoDado = false;
             this.esperandoEleccion = false;
@@ -565,19 +603,18 @@ export default class TableroPrincipal extends Phaser.Scene
 
     casillaGanar()
     {
-        const textoGanar = this.add.text(480, 270, '¡HAS GANADO!', 
-        {
-        fontSize: '50px',
-        fontFamily: 'Isometra', 
-        color: '#ffff00',
-        backgroundColor: '#000000cc', 
-        padding: { x: 20, y: 10 }
+        const textoGanar = this.add.text(480, 270, '¡HAS GANADO!', {
+            fontSize: '50px',
+            fontFamily: 'Isometra',
+            color: '#ffff00',
+            backgroundColor: '#000000cc',
+            padding: { x: 20, y: 10 }
         });
+
         textoGanar.setOrigin(0.5);
         textoGanar.setDepth(100);
         textoGanar.setScale(0);
 
-        //Añadir el texto a los objetos deo HUD
         this.objetosHUD.push(textoGanar);
         this.cameras.main.ignore(textoGanar);
 
@@ -588,91 +625,184 @@ export default class TableroPrincipal extends Phaser.Scene
             ease: 'Back.easeOut'
         });
 
-        //Esperar 2 segundos antes de cambiar de escena
-        this.time.delayedCall(2000, () => {
-            this.scene.start('escena-manolo');
+        this.time.delayedCall(2000, () =>
+        {
+            this.scene.launch('escena-manolo', { tablero: this });
+            this.scene.pause();
         });
 
         return true;
     }
 
-    tirarDado()
+    //oculto el arriesga dado cuando se activa el modo infierno
+    ocultarArriesgaDado()
     {
-        //si ya estamos tirando el dado no hace nada
-        if (this.tirandoDado || this.esperandoEleccion) return;
-
-        this.tirandoDado = true;
-
-        //genero un número aleatorio del 1 al 6
-        const resultado = Phaser.Math.Between(1, 6);
-
-        //numero máximo de cambios de cara
-        const NUM_CAMBIOS_CARA = 20;
-        let cambios = 0;
-
-        //creo un obnjeto con la propiedad d progreso que irá incrementando de 0 a 12 en 2s (2000ms)
-        const animacion = { progreso: 0 };
-
-        this.tweens.add({
-            targets: animacion,
-            progreso: NUM_CAMBIOS_CARA,
-            duration: 2000,
-            ease: 'Linear',
-
-            //mientras se esta ejecuntando el tween cambio las caras del dado
-            onUpdate: () => {
-                const nuevoCambio = Math.floor(animacion.progreso);
-
-                if (nuevoCambio > cambios)// && cambios < NUM_CAMBIOS_CARA)
-                {
-                    cambios = nuevoCambio;
-                    this.dado.setTexture('dado' + Phaser.Math.Between(1, 6));
-                }
-            },
-
-            //cuando termina el tween ejecuto la logica
-            onComplete: () => 
-            {
-                this.dado.setTexture('dado' + resultado);
-                this.dado.rotation = 0;
-                console.log('Dado:', resultado);
-                this.moverJugador(resultado);
-            }
-        });
-
-        //hago que gire el dado
-        this.tweens.add({
-            targets: this.dado,
-            rotation: Math.PI * 4,
-            duration: 2000,
-            ease: 'Cubic.easeOut'
-        });
+        this.arriesgaDado.setVisible(false);
+        this.arriesgaDado.disableInteractive();
+        this.textoArriesga.setVisible(false);
     }
+
+    //ambos dados utilizan el mismo método y la misma animación
+    tirarDado(arriesgar = false, dadoEspecial = false, indiceObjeto = -1)
+    {
+        
+    if (this.tirandoDado || this.esperandoEleccion) return;
+    if (arriesgar && VariablesGlobales.ModoInfierno) return;
+
+    this.tirandoDado = true;
+
+    let resultado;
+
+    if (dadoEspecial)
+    {
+        //dado especial del 1 al 3
+        resultado = Phaser.Math.Between(1, 3);
+
+        //consumo el objeto al utilizarlo
+        if (indiceObjeto >= 0)
+        {
+            this.inventario.eliminarObjeto(indiceObjeto);
+        }
+
+        this.cerrarInventario();
+    }
+    else if (arriesgar)
+    {
+        const probabilidad = Math.random();
+
+        if (probabilidad < 0.5)
+        {
+            //50% de obtener un 4 y activar el modo infierno
+            resultado = 4;
+        }
+        else if (probabilidad < 0.75)
+        {
+            //25% de obtener un 6
+            resultado = 6;
+        }
+        else
+        {
+            //25% de obtener un 7
+            resultado = 7;
+        }
+    }
+    else
+    {
+        //dado normal del 1 al 6
+        resultado = Phaser.Math.Between(1, 6);
+    }
+
+    const NUM_CAMBIOS_CARA = 20;
+    let cambios = 0;
+    const animacion = { progreso: 0 };
+
+    this.dado.setVisible(true);
+    this.dado.setTexture('dado1');
+    this.dado.setTint((arriesgar || dadoEspecial) ? 0xff3333 : 0xffffff);
+    this.dado.setAngle(0);
+
+    this.tweens.add({
+        targets: animacion,
+        progreso: NUM_CAMBIOS_CARA,
+        duration: 2000,
+        ease: 'Linear',
+
+        onUpdate: () =>
+        {
+            const nuevoCambio = Math.floor(animacion.progreso);
+
+            if (nuevoCambio > cambios)
+            {
+                cambios = nuevoCambio;
+
+                this.dado.setTexture(
+                    'dado' + Phaser.Math.Between(1, dadoEspecial ? 3 : 6)
+                );
+            }
+        },
+
+        onComplete: () =>
+        {
+            this.dado.setTexture('dado' + Math.min(resultado, 6));
+            this.dado.rotation = 0;
+
+            let textoSiete = null;
+
+            if (resultado === 7)
+            {
+                //represento el siete con un número hasta tener su textura
+                textoSiete = this.add.text(480, 120, '7', {
+                    fontFamily: 'Isometra',
+                    fontSize: '75px',
+                    color: '#ff3333',
+                    stroke: '#000000',
+                    strokeThickness: 6
+                }).setOrigin(0.5).setDepth(101);
+
+                this.cameras.main.ignore(textoSiete);
+            }
+
+            if (arriesgar && resultado === 4)
+            {
+                VariablesGlobales.ModoInfierno = true;
+                this.ocultarArriesgaDado();
+            }
+
+            console.log('Dado:', resultado);
+
+            this.time.delayedCall(650, () =>
+            {
+                this.dado.setVisible(false);
+
+                if (textoSiete)
+                {
+                    textoSiete.destroy();
+                }
+
+                this.moverJugador(resultado);
+            });
+        }
+    });
+
+    //reutilizo el giro del dado original
+    this.tweens.add({
+        targets: this.dado,
+        rotation: Math.PI * 4,
+        duration: 2000,
+        ease: 'Cubic.easeOut'
+    });
+}
 
     moverJugador(pasosRestantes)
     {
         const casillaActual = this.nodos[this.posicionJugador];
 
-        //Si el jugador está parado se comprueba su casilla y se desactiva el estado de tirando dado
-        if (pasosRestantes <= 0 || casillaActual.tipo === 3 || casillaActual.siguientes.length === 0)
+        if (pasosRestantes <= 0 ||
+            casillaActual.tipo === 3 ||
+            casillaActual.siguientes.length === 0)
         {
             const bloqueado = this.comprobarCasillaJugador(casillaActual.tipo);
-            if (!bloqueado) 
+
+            if (!bloqueado)
             {
                 this.tirandoDado = false;
                 this.esperandoEleccion = false;
             }
+
             return;
         }
 
         const opciones = casillaActual.siguientes;
-        //Si solo hay 1 opcion no es intersección
+
         if (opciones.length === 1)
         {
             this.posicionJugador = opciones[0];
             this.actualizarPosicionJugador();
-            //Delay de movimiento para que parezca como un party game
-            this.time.delayedCall(300, () => { this.moverJugador(pasosRestantes - 1); });
+
+            this.time.delayedCall(300, () =>
+            {
+                this.moverJugador(pasosRestantes - 1);
+            });
         }
         else
         {
@@ -683,41 +813,45 @@ export default class TableroPrincipal extends Phaser.Scene
     actualizarPosicionJugador()
     {
         const casilla = this.nodos[this.posicionJugador];
+
         this.personaje.setPosition(casilla.x, casilla.y);
         this.resaltarCasilla();
 
-        //Mover la cámara hacia el jugador
-        if (!this.arrastrando) this.cameras.main.pan(casilla.x, casilla.y, 500, 'Sine.easeInOut');
+        if (!this.arrastrando)
+        {
+            this.cameras.main.pan(casilla.x, casilla.y, 500, 'Sine.easeInOut');
+        }
     }
 
     mostrarEleccion(opciones, pasosRestantes)
     {
         this.esperandoEleccion = true;
 
-        //Mostrar texto de pregunta
-        this.textoEleccion = this.add.text(480, 40, '¿A DÓNDE QUIERES IR?',
-        {
-            fontSize: '22px', fontFamily: 'Isometra',
-            color: '#ffffff', backgroundColor: '#000000cc',
+        this.textoEleccion = this.add.text(480, 40, '¿A DÓNDE QUIERES IR?', {
+            fontSize: '22px',
+            fontFamily: 'Isometra',
+            color: '#ffffff',
+            backgroundColor: '#000000cc',
             padding: { x: 15, y: 6 }
-        })
+        });
+
         this.textoEleccion.setOrigin(0.5);
         this.textoEleccion.setDepth(30);
-        
-        //Meter en los objetos de UI el texto de pregunta y hacer que la cámara principal lo ignore
         this.objetosHUD.push(this.textoEleccion);
-        this.cameras.main.ignore(this.textoEleccion); // Es HUD
+        this.cameras.main.ignore(this.textoEleccion);
 
-        opciones.forEach(i => 
+        opciones.forEach(i =>
         {
             const casilla = this.nodos[i];
 
-            const marcador = this.add.circle(casilla.x, casilla.y, 20, 0x00aaff, 0.35);
-            marcador.setStrokeStyle(3, 0x00aaff);   //Borde
+            const marcador = this.add.circle(
+                casilla.x, casilla.y, 20, 0x00aaff, 0.35
+            );
+
+            marcador.setStrokeStyle(3, 0x00aaff);
             marcador.setDepth(5);
             marcador.setInteractive({ useHandCursor: true });
-            
-            //Meter en los objetos de mundo el marcador y hacer que la cámara de HUD lo ignore
+
             this.objetosMundo.push(marcador);
             this.hudCam.ignore(marcador);
 
@@ -729,60 +863,55 @@ export default class TableroPrincipal extends Phaser.Scene
                 repeat: -1
             });
 
-            //Cuando pulsas en un marcador eliges esa dirección
-            marcador.on('pointerdown', () => 
+            marcador.on('pointerdown', () =>
             {
                 this.elegirDireccion(i, pasosRestantes);
             });
 
-            //Guardar para saber qué borrar en elegirDireccion
-            this.marcadoresEleccion.push({ marcador, tween: tweenMarcador });
+            this.marcadoresEleccion.push({
+                marcador,
+                tween: tweenMarcador
+            });
         });
     }
 
     elegirDireccion(i, pasosRestantes)
     {
-        //Borrar los marcadores
-        this.marcadoresEleccion.forEach(m => 
+        this.marcadoresEleccion.forEach(m =>
         {
             m.tween.stop();
             m.marcador.destroy();
         });
+
         this.marcadoresEleccion = [];
 
-        //Borrar el texto de pregunta
-        if (this.textoEleccion) 
+        if (this.textoEleccion)
         {
             this.textoEleccion.destroy();
             this.textoEleccion = null;
         }
 
-        //Salir del estado de espera
         this.esperandoEleccion = false;
         this.posicionJugador = i;
         this.actualizarPosicionJugador();
 
-        //Delay de movimiento para que parezca como un party game
-        this.time.delayedCall(300, () => {
+        this.time.delayedCall(300, () =>
+        {
             this.moverJugador(pasosRestantes - 1);
         });
     }
 
     resaltarCasilla()
     {
-        //detener el tween anterior si existe
         if (this.tweenCasilla) this.tweenCasilla.stop();
 
-        //recupero el aspecto original de todas las casillas (cambiando su alpha que es lo único que modifica el tween)
-        this.nodos.forEach(casilla => 
+        this.nodos.forEach(casilla =>
         {
             casilla.rectangle.setAlpha(1);
         });
 
-        //miro cual es  la casilla actual
         const casillaActual = this.nodos[this.posicionJugador].rectangle;
 
-        //pongo el efecto de parpadeo
         this.tweenCasilla = this.tweens.add({
             targets: casillaActual,
             alpha: 0.5,
@@ -797,18 +926,18 @@ export default class TableroPrincipal extends Phaser.Scene
         //cierro la mochila si ya está abierta
         if (this.panelInventario)
         {
-            this.panelInventario.destroy();
-            this.panelInventario = null;
+            this.cerrarInventario();
             return;
         }
 
-        //creo el panel d la mochila
+        //creo el panel de la mochila
         this.panelInventario = this.add.container(480, 270);
         this.panelInventario.setDepth(10);
         this.objetosHUD.push(this.panelInventario);
         this.cameras.main.ignore(this.panelInventario);
 
-        const fondo = this.add.rectangle(0, 0, 500, 350, 0x241b18);
+        //fondo marrón del inventario
+        const fondo = this.add.rectangle(0, 0, 500, 350, 0x8B5A2B);
         fondo.setStrokeStyle(3, 0xffffff);
 
         const titulo = this.add.text(0, -145, 'INVENTARIO', {
@@ -819,7 +948,6 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.panelInventario.add([fondo, titulo]);
 
-        //muestro los objetos que tengo
         const objetos = this.inventario.obtenerObjetos();
 
         if (objetos.length === 0)
@@ -834,24 +962,27 @@ export default class TableroPrincipal extends Phaser.Scene
         }
         else
         {
-            objetos.forEach((objeto, indice) => {
-
-                //calculo la posición del objeto
+            objetos.forEach((objeto, indice) =>
+            {
                 const x = -150 + indice * 150;
                 const y = -20;
 
-                //muestro la imagen del objeto
                 const imagen = this.add.image(x, y, objeto.textura);
                 imagen.setScale(55 / Math.max(imagen.width, imagen.height));
-
-                //permito utilizar el objeto al pulsarlo
                 imagen.setInteractive({ useHandCursor: true });
 
-                imagen.on('pointerdown', () => {
+                //muestro la leyenda al pasar el ratón sobre el objeto
+                this.leyenda.agregar(
+                    imagen,
+                    objeto.nombre + '\n' + (objeto.descripcion || 'Sin descripción')
+                );
+
+                imagen.on('pointerdown', () =>
+                {
+                    this.leyenda.ocultar();
                     this.usarObjeto(objeto, indice);
                 });
 
-                //pongo el nombre debajo de la imagen
                 const texto = this.add.text(x, y + 38, objeto.nombre, {
                     fontSize: '12px',
                     fontFamily: 'Isometra',
@@ -863,10 +994,11 @@ export default class TableroPrincipal extends Phaser.Scene
         }
     }
 
-    //cierro la mochila si está abierta
-    //esto es porque si no al cambiar d escena se quedaba abierto y sina actualizarse
     cerrarInventario()
     {
+        //oculto la leyenda antes de cerrar la mochila
+        this.leyenda.ocultar();
+
         if (this.panelInventario)
         {
             this.panelInventario.destroy();
@@ -874,23 +1006,27 @@ export default class TableroPrincipal extends Phaser.Scene
         }
     }
 
-    //utilizo un objeto del inventario
     usarObjeto(objeto, indice)
     {
-        //compruebo qué efecto tiene el objeto
         if (objeto.efecto == 'moneda')
         {
             this.lanzarMoneda(objeto, indice);
         }
-
-        //aquiiii hay q ir metiendo el resto segun se vayan creando
-        //@todos
+        else if (objeto.id == 'dado-maldito')
+        {
+            //utilizo el dado especial rojo desde la mochila
+            this.tirarDado(false, true, indice);
+        }
+        else if (objeto.id == 'dado-blanco')
+        {
+            //elimino el dado blanco sin hacer nada
+            this.inventario.eliminarObjeto(indice);
+            this.cerrarInventario();
+        }
     }
 
-    //lanzo la moneda y aplico su efecto
     lanzarMoneda(objeto, indice)
     {
-        //evito lanzar varias monedas a la vez
         if (this.monedaGirando)
         {
             return;
@@ -898,76 +1034,72 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.monedaGirando = true;
 
-        //elijo aleatoriamente si sale cara o cruz
         const resultadoMoneda = Phaser.Math.Between(1, 2);
 
-        //cierro la mochila
         this.cerrarInventario();
 
-        //oscurezco el tablero mientras gira la moneda
+        //oscurezco el tablero durante la animación
         const fondo = this.add.rectangle(
             480, 270, 960, 540, 0x000000, 0.65
         ).setDepth(20).setInteractive();
 
-        //creo la moneda en el centro de la pantalla
         const moneda = this.add.sprite(480, 240, 'goldcoin-1');
         moneda.setScale(3);
         moneda.setDepth(21);
 
-        //La cámara del mundo ignoran el fondo y la moneda
         this.cameras.main.ignore(fondo);
         this.cameras.main.ignore(moneda);
 
-        //reproduzco la animación
         moneda.play('girar-moneda');
 
-        //cuando termina el giro muestro el resultado
-        moneda.once('animationcomplete', () => {
-
+        moneda.once('animationcomplete', () =>
+        {
             let cantidad = objeto.cantidad;
             let resultado;
             let color;
 
             if (resultadoMoneda == 1)
             {
-                //cara, gano años
                 moneda.setTexture('goldcoin-heads');
                 resultado = 'CARA: +' + cantidad + ' AÑOS';
                 color = '#108510';
             }
             else
             {
-                //cruz, pierdo años
                 moneda.setTexture('goldcoin-tails');
                 cantidad = -cantidad;
                 resultado = 'CRUZ: ' + cantidad + ' AÑOS';
                 color = '#ff4444';
             }
 
-            //la vida siempre queda entre 0 y 100
-            this.esperanzaVida = Phaser.Math.Clamp(this.esperanzaVida + cantidad, 0, this.MAX_VIDA_PJ);
+            this.esperanzaVida = Phaser.Math.Clamp(
+                this.esperanzaVida + cantidad,
+                0,
+                this.MAX_VIDA_PJ
+            );
+
             this.valorEsperanzaVida.setText(String(this.esperanzaVida));
 
-            const ancho = this.ANCHO_BARRA * this.esperanzaVida / this.MAX_VIDA_PJ;
+            const ancho = this.ANCHO_BARRA *
+                this.esperanzaVida / this.MAX_VIDA_PJ;
+
             this.barraVida.setSize(ancho, this.ALTO_BARRA);
 
-            //elimino la moneda utilizada del inventario
+            //elimino la moneda utilizada
             this.inventario.eliminarObjeto(indice);
 
-            //muestro el resultado debajo de la moneda
             const texto = this.add.text(480, 370, resultado, {
                 fontFamily: 'Isometra',
                 fontSize: '28px',
                 color: color
             });
+
             texto.setOrigin(0.5);
             texto.setDepth(21);
-
-            //Ocultar el texto a la cámara del mundo
             this.cameras.main.ignore(texto);
 
-            //espero 1,5 segundos antes de quitar la animación
-            this.time.delayedCall(1500, () => {
+            this.time.delayedCall(1500, () =>
+            {
                 moneda.destroy();
                 texto.destroy();
                 fondo.destroy();
