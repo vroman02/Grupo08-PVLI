@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 
 export default class ZonaApuestas extends Phaser.Scene
 {
@@ -88,6 +88,6 @@ export default class ZonaApuestas extends Phaser.Scene
             this.scene.resume('tablero-principal');
         });
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 }

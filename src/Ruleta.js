@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 //VariablesGlobales.crearIndicadorVida(this, '#ffffff');
 export default class Ruleta extends Phaser.Scene
 {
@@ -148,7 +148,7 @@ export default class Ruleta extends Phaser.Scene
                  this.scene.start('apuestas');
         });
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     
     }
 }

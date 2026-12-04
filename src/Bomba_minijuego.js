@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import { variablesSingleton } from "./VariablesGlobales.js";
 //PISTAS: ahora estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> tipo ('si'/'no') -> cable -> lista
 
 //TIEMPO para desactivar la bomba, en SEGUNDOS (empieza a contar cuando baja la pista)
@@ -17,16 +17,6 @@ export default class Bomba_minijuego extends Phaser.Scene
         super({ key: 'bomba-minigame' });
     }
 
-
-    //INICIO DE LA ESCENA: para el modo infierno se lanza con this.scene.start('bomba-minigame', { infierno: true })
-    init(data)
-    {
-        this.infierno = false;
-
-        if (data && data.infierno === true) {
-            this.infierno = true;
-        }
-    }
 
      preload()
     {
@@ -157,9 +147,11 @@ export default class Bomba_minijuego extends Phaser.Scene
 
                 if (this.cablesACortar.includes(c.color) === false) {
                     //se ha cortado un cable que no tocaba: la bomba explota y sale el comic
+                    variablesSingleton.modificarVida(-20);
                     this.perder();
                 } else if (this.cablesACortar.every(nombre => this.cortados.includes(nombre))) {
                     //ya estan cortados todos los que habia que cortar
+                    variablesSingleton.modificarVida(10);
                     this.ganar();
                 }
             });
@@ -171,7 +163,7 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         //TIMER en la pantalla verde de la bomba (PANTALLA = medida sobre la imagen de 800x600: x 329-419, y 240-290)
         this.tiempoRestante = TIEMPO_TOTAL;
-        if (this.infierno) {
+        if (variablesSingleton.ModoInfierno) {
             this.tiempoRestante = TIEMPO_INFIERNO;
         }
         const PANTALLA = { x: 329, y: 240, w: 91, h: 51 };
@@ -289,7 +281,7 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         //El papel de la pista baja SOLO pasados unos segundos y desaparece; despues se activa el juego y las tijeras
         let tiempoPista = TIEMPO_PISTA;
-        if (this.infierno) {
+        if (variablesSingleton.ModoInfierno) {
             tiempoPista = TIEMPO_PISTA_INFIERNO;
         }
 
@@ -323,7 +315,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         });
 
         //Cartel del modo infierno
-        if (this.infierno) {
+        if (variablesSingleton.ModoInfierno) {
             const cartel = this.add.text(20, 20, 'MODO INFIERNO', {
                 fontSize: '26px',
                 fontFamily: 'Isometra',
@@ -362,6 +354,8 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.boton.on('pointerdown', () => {
             this.scene.start('selector-minigames');
         });
+
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     update(time, delta)
@@ -433,7 +427,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         }
 
         let modo = 'normal';
-        if (this.infierno) {
+        if (variablesSingleton.ModoInfierno) {
             modo = 'infierno';
         }
 
@@ -455,10 +449,10 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.tijeras.setVisible(false);
 
         this.time.delayedCall(800, () => {
-            if (VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if (variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
-                VariablesGlobales.volverAlTablero(this);
+                variablesSingleton.volverAlTablero(this);
             }
         });
     }
@@ -572,10 +566,10 @@ export default class Bomba_minijuego extends Phaser.Scene
             } 
             else
             {
-                if (VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                if (variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
                 else
                 {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 }
             }
         };
@@ -602,7 +596,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         //FLASHBANG al explotar: pantalla en blanco que tarda en desaparecer (mas larga en modo infierno) y temblor.
         //Va al final y comprobado para que, pase lo que pase con el efecto, el comic salga igual
         let duracionFlash = 700;
-        if (this.infierno) {
+        if (variablesSingleton.ModoInfierno) {
             duracionFlash = 2200;
         }
 

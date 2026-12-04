@@ -1,5 +1,5 @@
 
-import VariablesGlobales from "./VariablesGlobales.js";
+import { variablesSingleton } from "./VariablesGlobales.js";
 
 export default class Kendama_minijuego extends Phaser.Scene
 {
@@ -37,11 +37,8 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.velocidadBalanceo = 4;
         this.inclinacionMaxima = 14;
 
-        //guardo el modo de juego al entrar en la escena
-        this.modoInfierno = VariablesGlobales.ModoInfierno === true;
-
         //establezco el tiempo segun la dificultad (en segundos tmb)
-        if (this.modoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             this.tiempoMaximo = 9;
         }
@@ -60,7 +57,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         //selecciono el fondo segun el modo de juego
         let imagenFondo = 'calle';
 
-        if (this.modoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             imagenFondo = 'fondoInfierno';
         }
@@ -160,7 +157,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         //creo los colliders del palo
         this.collidersPalo = [];
 
-        if (this.modoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             //divido el palo en segmentos para simular su inclinacion
             for (let i = 0; i < 18; i++)
@@ -255,6 +252,7 @@ export default class Kendama_minijuego extends Phaser.Scene
                     return;
                 }
 
+                variablesSingleton.modificarVida(10);
                 this.victoria = true;
 
                 //detengo el temporizador
@@ -272,11 +270,11 @@ export default class Kendama_minijuego extends Phaser.Scene
                 this.imgContador.setVisible(false);
 
                 //boton.setVisible(true);
-                if(VariablesGlobales.MinijuegosDebug) boton.setVisible(true);
+                if(variablesSingleton.MinijuegosDebug) boton.setVisible(true);
                 else
                 {
                     this.time.delayedCall(500, () => {
-                        VariablesGlobales.volverAlTablero(this);
+                        variablesSingleton.volverAlTablero(this);
                     });
                 }
 
@@ -308,7 +306,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.escalaOriginalImgX = this.imgContador.scaleX;
         this.escalaOriginalImgY = this.imgContador.scaleY;
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     iniciarTemporizador()
@@ -355,6 +353,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
             if (!this.victoria)
             {
+                variablesSingleton.modificarVida(-15);
                 this.derrota = true;
 
                 //detengo la bola
@@ -366,11 +365,11 @@ export default class Kendama_minijuego extends Phaser.Scene
                 this.agujero.body.setEnable(false);
 
                 //this.botonVolver.setVisible(true);
-                if(VariablesGlobales.MinijuegosDebug) this.botonVolver.setVisible(true);
+                if(variablesSingleton.MinijuegosDebug) this.botonVolver.setVisible(true);
                 else
                 {
                     this.time.delayedCall(500, () => {
-                        VariablesGlobales.volverAlTablero(this);
+                        variablesSingleton.volverAlTablero(this);
                     });
                 }
             }
@@ -413,7 +412,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         let cuerdaY = 290;
 
         //balanceo solamente en modo infierno
-        if (this.modoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             //solo se balancea mientras se esta jugando
             if (!this.victoria && !this.derrota)

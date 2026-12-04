@@ -11,7 +11,7 @@ export default class Shooter_zigzagEnemy extends Phaser.GameObjects.Image
         this.topeAncho = 850;
         this.topeAlto = 1050;
         this.haLlegado = false;
-        this.daño = 10;
+        this.daño = 3;
         this.indiceWaypoint = 0;
 
         // Carriles del zigzag

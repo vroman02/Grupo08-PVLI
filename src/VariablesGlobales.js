@@ -1,13 +1,13 @@
-export default class VariablesGlobales
+ class VariablesGlobales
 {
-    static ModoInfierno = false;
-    static MinijuegosDebug = false;
-    static EsperanzaVida = 100;
-    static indicadoresVida = [];
-    static MinijuegosDebug = false;
-    static InventarioLleno = false;
+    ModoInfierno = false;
+    MinijuegosDebug = false;
+    EsperanzaVida = 100;
+    indicadoresVida = [];
+    MinijuegosDebug = false;
+    InventarioLleno = false;
 
-    static crearIndicadorVida(scene, color)
+    crearIndicadorVida(scene, color)
     {
         const textoVidaHUD = scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
             fontSize: '20px',
@@ -18,7 +18,7 @@ export default class VariablesGlobales
         textoVidaHUD.setDepth(100);
 
         //muestro los años que tiene el jugador al abrir la tienda
-        scene.textoVida = scene.add.text(235, 50, String(VariablesGlobales.EsperanzaVida), {
+        scene.textoVida = scene.add.text(235, 50, String(this.EsperanzaVida), {
             fontSize: '25px',
             fontFamily: 'Isometra',
             color: '#fc3636'
@@ -26,7 +26,7 @@ export default class VariablesGlobales
         scene.textoVida.setDepth(100);
 
         //la barra roja ocupa la parte de vida que le queda al jugador
-        const ancho = 200 * VariablesGlobales.EsperanzaVida / 100;
+        const ancho = 200 * this.EsperanzaVida / 100;
         scene.barraVida = scene.add.rectangle(30, 60, ancho, 15, 0xff0000).setOrigin(0);
         scene.barraVida.setDepth(100);
 
@@ -51,13 +51,22 @@ export default class VariablesGlobales
         }
     }
 
-    static modificarVida(cant)
+    modificarVida(cant)
     {
         console.log("Modificando vida:", cant);
 
-        if (this.EsperanzaVida + cant <= 100 && this.EsperanzaVida + cant >= 0)
-        {
-            this.EsperanzaVida += cant;
+            if (this.EsperanzaVida + cant > 100)
+            {
+                this.EsperanzaVida = 100;
+            }
+            else if (this.EsperanzaVida - cant < 0)
+            {
+                this.EsperanzaVida = 0;
+            }
+            else
+            {
+                this.EsperanzaVida += cant;
+            }
 
             const ancho = 200 * this.EsperanzaVida / 100;
 
@@ -67,11 +76,9 @@ export default class VariablesGlobales
                 this.animacionLatido(indicador);
                 this.animacionDaño(indicador, cant);
             });
-
-        }
     }
 
-    static animacionLatido(indicador)
+    animacionLatido(indicador)
     {
         indicador.texto.scene.tweens.add({
             targets: indicador.texto,
@@ -83,7 +90,7 @@ export default class VariablesGlobales
         });
     }
 
-    static animacionDaño(indicador, cant)
+    animacionDaño(indicador, cant)
     {
         const scene = indicador.texto.scene;
 
@@ -111,7 +118,7 @@ export default class VariablesGlobales
         }
     }
 
-    static volverAlTablero(scene)
+    volverAlTablero(scene)
     {
         const tablero = scene.scene.get('tablero-principal');
         const estado = tablero.sys.settings.status;
@@ -129,3 +136,5 @@ export default class VariablesGlobales
         else scene.scene.start('tablero-principal');
     }
 }
+
+export const variablesSingleton = new VariablesGlobales();

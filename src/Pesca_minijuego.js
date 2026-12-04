@@ -1,5 +1,5 @@
-import VariablesGlobales from "./VariablesGlobales.js";
 import Pez_pesca from "./Pez_pesca.js";
+import { variablesSingleton } from "./VariablesGlobales.js";
 
 export default class Pesca_minijuego extends Phaser.Scene 
 {
@@ -31,7 +31,7 @@ export default class Pesca_minijuego extends Phaser.Scene
 
         this.fase = 0;
         this.fallos = 0;
-        if (VariablesGlobales.ModoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             this.maxfallos = 1;
         }
@@ -162,6 +162,7 @@ export default class Pesca_minijuego extends Phaser.Scene
                 if (this.pez.x < 600 && this.pez.x > 500)
                 {
                     this.fase++;
+                    variablesSingleton.modificarVida(5);
                 }
                 else
                 {
@@ -182,14 +183,14 @@ export default class Pesca_minijuego extends Phaser.Scene
                     }
                     this.fallos++;
                     this.vidas.pop().destroy();
-                    VariablesGlobales.modificarVida(10);
+                    variablesSingleton.modificarVida(-5);
                     
                 }
             }
             
         });
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     update(t, dt)
@@ -222,11 +223,11 @@ export default class Pesca_minijuego extends Phaser.Scene
 
             this.pez.setVisible(false);
             this.pescao.setVisible(true);
-            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
                 this.time.delayedCall(500, () => {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 });
             }
             this.mira.setVisible(false);
@@ -238,11 +239,11 @@ export default class Pesca_minijuego extends Phaser.Scene
             salpicadura.setDisplaySize(200, 100);
             salpicadura.setDepth(1);
             this.peznt = true;
-            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
                 this.time.delayedCall(500, () => {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 });
             }
             this.mira.setVisible(false);

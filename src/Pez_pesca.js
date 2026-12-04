@@ -1,10 +1,10 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 export default class Pez_pesca extends Phaser.GameObjects.Image {
     constructor(scene, x, y) 
     {
         super(scene, x, y, 'pez');
         scene.add.existing(this);
-        if (VariablesGlobales.ModoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             this.VEL = 1.25;
         }

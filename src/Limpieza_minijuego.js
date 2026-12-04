@@ -1,5 +1,5 @@
 import Esponja from "./Limpieza_esponja.js";
-import VariablesGlobales from "./VariablesGlobales.js";
+import { variablesSingleton } from "./VariablesGlobales.js";
 
 export default class Limpieza_minijuego extends Phaser.Scene 
 {
@@ -24,7 +24,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.load.image('graffiti',`assets/minigames/Limpieza/Graffitis/${this.graffitiActual}.png`);
 
         //Temporizador
-        if (VariablesGlobales.ModoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             this.tiempoMaximo = 5;
         }
@@ -92,6 +92,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
                 this.terminado = true;
                 this.mascara.clear().render();   // se borra lo que quede
                 this.textoProgreso.setText('100%');
+                variablesSingleton.modificarVida(5);
                 //this.boton.setVisible(true);
                 //this.events.emit('limpieza-completa');  // o this.scene.start(...)
             }
@@ -161,7 +162,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         //Bool para que el update se haga una sola vez
         this.once = false;
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     update()
@@ -181,11 +182,11 @@ export default class Limpieza_minijuego extends Phaser.Scene
                 this.temporizador.remove();
                 this.imgContador.setVisible(false);
                 this.textoTiempo.setVisible(false);
-                if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
                 else
                 {
                     this.time.delayedCall(500, () => {
-                        VariablesGlobales.volverAlTablero(this);
+                        variablesSingleton.volverAlTablero(this);
                     });
                 }
             }
@@ -233,6 +234,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
             this.textoTiempo.setColor('#ffFFFF');
             this.textoTiempo.setBackgroundColor('#ff0000');
             this.temporizador.remove();
+            variablesSingleton.modificarVida(-5);
             if (!this.terminado)
             {
                 this.terminado = true;

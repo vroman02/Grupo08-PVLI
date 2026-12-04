@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 
 export default class Inventario
 {
@@ -6,13 +6,13 @@ export default class Inventario
     {
         //guardo los objetos del jugador en un array
         this.objetos = [];
-        VariablesGlobales.InventarioLleno = false;
+        variablesSingleton.InventarioLleno = false;
     }
 
     //añado un objeto al inventario
     agregarObjeto(objeto)
     {
-        if (VariablesGlobales.InventarioLleno)
+        if (variablesSingleton.InventarioLleno)
         {
             return false;
         }
@@ -21,11 +21,11 @@ export default class Inventario
 
         if (this.objetos.length >= 3)
         {
-            VariablesGlobales.InventarioLleno = true;
+            variablesSingleton.InventarioLleno = true;
         }
         else
         {
-            VariablesGlobales.InventarioLleno = false;
+            variablesSingleton.InventarioLleno = false;
         }
 
         return true;
@@ -38,11 +38,11 @@ export default class Inventario
 
         if (this.objetos.length >= 3)
         {
-            VariablesGlobales.InventarioLleno = true;
+            variablesSingleton.InventarioLleno = true;
         }
         else
         {
-            VariablesGlobales.InventarioLleno = false;
+            variablesSingleton.InventarioLleno = false;
         }
     }
 

@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 import OBJETOS_TIENDA from "./ObjetosTienda.js";
 import Leyenda from "./Leyenda.js";
 
@@ -248,7 +248,7 @@ export default class Tienda extends Phaser.Scene
         const tablero = this.tablero;
 
         //compruebo la variable global del inventario
-        if (VariablesGlobales.InventarioLleno)
+        if (variablesSingleton.InventarioLleno)
         {
             this.mensaje.setText('Inventario lleno (3/3)').setVisible(true);
             return;

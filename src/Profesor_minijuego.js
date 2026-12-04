@@ -1,5 +1,5 @@
 import pregunta from './pregunta.js';
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 
 export default class Profesor_minijuego extends Phaser.Scene 
 {
@@ -36,7 +36,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.fallosActuales = 0;
 
         this.fallosMaximos = 5;
-        if(VariablesGlobales.ModoInfierno) this.fallosMaximos = 3;
+        if(variablesSingleton.ModoInfierno) this.fallosMaximos = 3;
 
         //TEMPORAL
         this.añosDeVida = 100;
@@ -60,7 +60,7 @@ export default class Profesor_minijuego extends Phaser.Scene
     create()
     {
         //Lista de preguntas
-        if(VariablesGlobales.ModoInfierno) this.listaPreguntas = this.cache.json.get('ListaPreguntasInfierno');
+        if(variablesSingleton.ModoInfierno) this.listaPreguntas = this.cache.json.get('ListaPreguntasInfierno');
         else this.listaPreguntas = this.cache.json.get('ListaDePreguntas');
 
         //Controla por qué pregunta vamos
@@ -149,7 +149,7 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         this.mostrarPregunta();
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     spawnProfeContento()
@@ -188,11 +188,11 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         if(progreso == 1)
         {
-            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
                 this.time.delayedCall(500, () => {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 });
             }
             return;
@@ -224,7 +224,7 @@ export default class Profesor_minijuego extends Phaser.Scene
     {
         this.tiempoRestante--;
 
-        if(VariablesGlobales.ModoInfierno && this.intercambios.includes(this.tiempoRestante)) this.miPregunta.intercambiaRespuestas();        
+        if(variablesSingleton.ModoInfierno && this.intercambios.includes(this.tiempoRestante)) this.miPregunta.intercambiaRespuestas();        
         if (this.tiempoRestante > 0) 
         {
             this.textoTiempo.setText(String(this.tiempoRestante));
@@ -261,13 +261,13 @@ export default class Profesor_minijuego extends Phaser.Scene
 
     procesarFallo()
     {
-        this.añosDeVida -= this.añosARestar;
+        variablesSingleton.modificarVida(-3);
         //this.añosRestantes.setText(String(this.añosDeVida));
         //Animación del texto
         //this.animacionLatido(this.añosRestantes, 1.2, 1.2, 200);
 
         //Animacion del corazon
-        this.animacionLatido(this.corazon, this.escalaOriginalCorX * 1.2, this.escalaOriginalCorY * 1.2, 200);
+        //this.animacionLatido(this.corazon, this.escalaOriginalCorX * 1.2, this.escalaOriginalCorY * 1.2, 200);
         this.actualizarEnfado();
         this.siguientePregunta();
     }
@@ -277,11 +277,11 @@ export default class Profesor_minijuego extends Phaser.Scene
         //Si se ha respondido a todo acaba
         if (this.contadorDePreguntas >= this.preguntasParaResponder) 
         {
-            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
                 this.time.delayedCall(500, () => {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 });
             }
             return;
@@ -308,7 +308,7 @@ export default class Profesor_minijuego extends Phaser.Scene
 
         //Asignar preguntas a intercambiar si está activo el modo infierno
         this.intercambios = [];
-        if (VariablesGlobales.ModoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             let numIntercambios = Phaser.Math.Between(2, 4);
 
@@ -328,6 +328,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         //Si se ha acertado se quita al profe enfadado y se vuelve a poner al contento
         this.miPregunta.on('acierto', () => {
             console.log("¡Has acertado!");
+            variablesSingleton.modificarVida(5);
             //Si existe un temporizador se borra antes de crear uno nuevo
             if (this.temporizador) this.temporizador.remove();
             this.siguientePregunta();

@@ -1,4 +1,3 @@
-import VariablesGlobales from "./VariablesGlobales.js";
 export default class Shooter_civil extends Phaser.GameObjects.Image
 {
     constructor(scene, x, y)
@@ -15,8 +14,7 @@ export default class Shooter_civil extends Phaser.GameObjects.Image
         this.topeAncho = 700;
         this.topeAlto  = 900;
         this.haLlegado = false;
-        if(VariablesGlobales.ModoInfierno) this.daño = 20;
-        else this.daño = 10;
+        this.daño = 5;
     }
 
     preload()

@@ -3,7 +3,7 @@ import Shooter_shieldEnemy from './Shooter_shieldEnemy.js';
 import Shooter_zigzagEnemy from './Shooter_zigzagEnemy.js';
 import Shooter_civil from './Shooter_civil.js';
 import mira from'./mira.js';
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 export default class Shooter_minijuego extends Phaser.Scene 
 {
 // Nombre de la escena para el SceneManager
@@ -29,7 +29,7 @@ export default class Shooter_minijuego extends Phaser.Scene
         this.maxCivil = 1;
         this.tiempoDeSpawneo = 1500;
 
-        if(VariablesGlobales.ModoInfierno)
+        if(variablesSingleton.ModoInfierno)
         {
             this.tiempoDeSpawneo = 1000;
             this.maxCivil = 5;
@@ -189,7 +189,7 @@ export default class Shooter_minijuego extends Phaser.Scene
             this.scene.start('selector-minigames');
         });
 
-        VariablesGlobales.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
 
     update(t, dt) 
@@ -223,7 +223,7 @@ export default class Shooter_minijuego extends Phaser.Scene
             let randomCoorY = Phaser.Math.Between(150, 400);
             let enemigoElegido;
 
-            if(VariablesGlobales.ModoInfierno)
+            if(variablesSingleton.ModoInfierno)
             {
                 enemigoElegido = Phaser.Math.Between(0, 10); //Probabilidad de civil más alta
 
@@ -346,7 +346,7 @@ export default class Shooter_minijuego extends Phaser.Scene
 
                         //Todo el bloque de recibir daño
                         //this.vidaJugador -= nuevoEnemigo.daño;
-                        VariablesGlobales.modificarVida(-nuevoEnemigo.daño);
+                        variablesSingleton.modificarVida(-nuevoEnemigo.daño);
                         //this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
                         //this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
 
@@ -376,7 +376,7 @@ export default class Shooter_minijuego extends Phaser.Scene
             //Cuando recibes daño se muestra, si la vida es 30 o menos se muestra en rojo
             nuevoEnemigo.on('recibe-daño', () => 
             {
-                VariablesGlobales.modificarVida(-nuevoEnemigo.daño);
+                variablesSingleton.modificarVida(-nuevoEnemigo.daño);
 
                 /*
                 this.vidaJugador -= nuevoEnemigo.daño;
@@ -402,11 +402,11 @@ export default class Shooter_minijuego extends Phaser.Scene
                //Si la vida llega a 0 pierdes
                 if(this.vidaJugador <= 0)
                 {
-                    if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+                    if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
                     else
                     {
                         this.time.delayedCall(500, () => {
-                            VariablesGlobales.volverAlTablero(this);
+                            variablesSingleton.volverAlTablero(this);
                         });
                     }
                 }
@@ -465,6 +465,10 @@ export default class Shooter_minijuego extends Phaser.Scene
                     onComplete: () =>
                     {
                         enemigo.destroy();
+                        if(!esCivil)
+                        {
+                            variablesSingleton.modificarVida(1);
+                        }
                         if (alMorir) alMorir.call(this);
                     }
                 });
@@ -476,11 +480,11 @@ export default class Shooter_minijuego extends Phaser.Scene
     {
         if (this.enemigosMuertos >= this.numEnemigos)
         {
-            if(VariablesGlobales.MinijuegosDebug) this.boton.setVisible(true);
+            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
             else
             {
                 this.time.delayedCall(500, () => {
-                    VariablesGlobales.volverAlTablero(this);
+                    variablesSingleton.volverAlTablero(this);
                 });
             }
         }

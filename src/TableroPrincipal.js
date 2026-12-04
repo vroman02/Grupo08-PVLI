@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 import Inventario from "./Inventario.js";
 import Leyenda from "./Leyenda.js";
 
@@ -326,7 +326,7 @@ export default class TableroPrincipal extends Phaser.Scene
         ]);
 
         //oculto el dado de riesgo si ya estamos en modo infierno
-        if (VariablesGlobales.ModoInfierno)
+        if (variablesSingleton.ModoInfierno)
         {
             this.ocultarArriesgaDado();
         }
@@ -647,7 +647,7 @@ export default class TableroPrincipal extends Phaser.Scene
     {
         
     if (this.tirandoDado || this.esperandoEleccion) return;
-    if (arriesgar && VariablesGlobales.ModoInfierno) return;
+    if (arriesgar && variablesSingleton.ModoInfierno) return;
 
     this.tirandoDado = true;
 
@@ -744,7 +744,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
             if (arriesgar && resultado === 4)
             {
-                VariablesGlobales.ModoInfierno = true;
+                variablesSingleton.ModoInfierno = true;
                 this.ocultarArriesgaDado();
             }
 

@@ -1,4 +1,4 @@
-import VariablesGlobales from "./VariablesGlobales.js";
+import {variablesSingleton} from "./VariablesGlobales.js";
 export default class Menu extends Phaser.Scene 
 {
     // Nombre de la escena para el SceneManager
@@ -127,7 +127,7 @@ export default class Menu extends Phaser.Scene
         });
 
         let textoInfierno = 'MODO INFIERNO: NO';
-        if (VariablesGlobales.ModoInfierno) textoInfierno = 'MODO INFIERNO: SI';
+        if (variablesSingleton.ModoInfierno) textoInfierno = 'MODO INFIERNO: SI';
         
         //BOTON DE ACTIVAR MODO INFIERNO////////////
         let botonModoInfierno = this.add.text(0, 400, textoInfierno, 
@@ -160,17 +160,17 @@ export default class Menu extends Phaser.Scene
         //salir
         botonModoInfierno.on('pointerdown', () => 
         {
-            if(!VariablesGlobales.ModoInfierno)
+            if(!variablesSingleton.ModoInfierno)
             {
-                VariablesGlobales.ModoInfierno = true;
+                variablesSingleton.ModoInfierno = true;
                 botonModoInfierno.setText('MODO INFIERNO: SI');
             }
             else
             {
-                VariablesGlobales.ModoInfierno = false;
+                variablesSingleton.ModoInfierno = false;
                 botonModoInfierno.setText('MODO INFIERNO: NO');
             }
-            console.log(`MODO INFIERNO ACTIVO: ${VariablesGlobales.ModoInfierno}`);
+            console.log(`MODO INFIERNO ACTIVO: ${variablesSingleton.ModoInfierno}`);
         });
         
         //BOTON DE CREDITOS////////////

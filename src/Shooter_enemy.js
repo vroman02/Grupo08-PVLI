@@ -14,7 +14,7 @@ export default class Shooter_enemy extends Phaser.GameObjects.Image
         this.topeAncho = 700;
         this.topeAlto  = 900;
         this.haLlegado = false;
-        this.daño = 10;
+        this.daño = 3;
     }
 
     preload()
