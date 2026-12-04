@@ -1,12 +1,12 @@
-//PISTAS: ahora estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> tipo ('si'/'no') -> cable -> lista
+//PISTAS: estan en un JSON externo (assets/minigames/Bomba/pistas.json): modo -> cable -> lista de pistas.
 
 //TIEMPO para desactivar la bomba, en SEGUNDOS (empieza a contar cuando baja la pista)
 const TIEMPO_TOTAL = 30;
 const TIEMPO_INFIERNO = 15;           //en modo infierno el tiempo se reduce
 
-//TIEMPO que se ve la pista, en SEGUNDOS, antes de que el papel baje solo (con ENTER baja antes)
-const TIEMPO_PISTA = 8;
-const TIEMPO_PISTA_INFIERNO = 6;
+//TIEMPO que se ve la pista, en SEGUNDOS, antes de que el papel baje solo (hay que recordarla)
+const TIEMPO_PISTA = 3;
+const TIEMPO_PISTA_INFIERNO = 2;
 
 export default class Bomba_minijuego extends Phaser.Scene 
 {
@@ -44,8 +44,8 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.load.image('manga1', 'assets/minigames/Bomba/Pagina1Comienzo.jpg');
         this.load.image('manga2', 'assets/minigames/Bomba/Pagina2Explosion.jpg');
 
-        //Pistas en un JSON externo
-        this.load.json('pistasBomba', 'assets/minigames/Bomba/pistas.json');
+        //Pistas en un JSON externo. El ?v=... evita que el navegador (o http-server) use una copia VIEJA guardada en cache
+        this.load.json('pistasBomba', 'assets/minigames/Bomba/pistas.json?v=' + Date.now());
 
         //Iconos de la pista: tijeras con tick (SI cortar) y tijeras con X (NO cortar)
         this.load.image('pistaSi', 'assets/minigames/Bomba/PistaSi.png');
@@ -117,7 +117,9 @@ export default class Bomba_minijuego extends Phaser.Scene
                 const halo = this.add.image(cable.x + desplazamientos[j][0], cable.y + desplazamientos[j][1], 'cables', c.color + '_1');
                 halo.setOrigin(0, 1);
                 halo.setScale(ESCALA);
-                halo.setTintFill(0xffffff);
+                if (typeof halo.setTintFill === 'function') {
+                    halo.setTintFill(0xffffff);
+                }
                 halo.setAlpha(0.7);
                 halo.setBlendMode(Phaser.BlendModes.ADD);
                 halo.setDepth(1.5);
@@ -204,9 +206,9 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.cablesACortar = colores.filter(nombre => nombre !== this.cablePista);
         }
 
-        const textoPista = this.sacarPista(this.cablePista, this.tipoPista);
+        const textoPista = this.sacarPista(this.cablePista);
 
-        //Pista: al empezar se ve en el centro. Con ENTER baja en linea recta (sin aceleracion)
+        //Pista: al empezar se ve pegada abajo; pasados unos segundos baja en linea recta (sin aceleracion)
         //Va pegada al borde INFERIOR de la pantalla (los brazos salen por abajo) como en el boceto
         const ESCALA_PAPEL = 1;
         const papel = this.add.image(W / 2, H, 'pista');
@@ -221,7 +223,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         const arribaPapel = papel.y - papel.displayHeight;
 
         //ICONO arriba del hueco: tijeras con tick (SI cortar) o con X (NO cortar). Filtro suave para que no salga pixelado
-        const ALTO_ICONO = 40;
+        const ALTO_ICONO = 50;
         this.textures.get('pistaSi').setFilter(Phaser.Textures.FilterMode.LINEAR);
         this.textures.get('pistaNo').setFilter(Phaser.Textures.FilterMode.LINEAR);
 
@@ -283,38 +285,28 @@ export default class Bomba_minijuego extends Phaser.Scene
         };
         ponerFrameTijeras('tijeras_1');
 
-        //Baja el papel de la pista y desaparece; despues se activa el juego y las tijeras
-        let pistaBajada = false;
-        const bajarPista = () => {
-            //solo se baja una vez (con ENTER o cuando pasa el tiempo)
-            if (pistaBajada === false) {
-                pistaBajada = true;
-
-                this.tweens.add({
-                    targets: grupoPista,
-
-                    //Bajada
-                    y: papel.displayHeight,
-                    duration: 500,
-                    ease: 'Linear',
-                    onComplete: () => {
-                        grupoPista.destroy();
-                        this.juegoActivo = true;
-                        this.input.setDefaultCursor('none');     //se oculta la flechita
-                        tijeras.setVisible(true);
-                    }
-                });
-            }
-        };
-
-        //Con ENTER baja antes; si no se pulsa, baja sola pasado el tiempo de la pista (hay que recordarla)
-        this.input.keyboard.once('keydown-ENTER', bajarPista);
-
+        //El papel de la pista baja SOLO pasados unos segundos y desaparece; despues se activa el juego y las tijeras
         let tiempoPista = TIEMPO_PISTA;
         if (this.infierno) {
             tiempoPista = TIEMPO_PISTA_INFIERNO;
         }
-        this.time.delayedCall(tiempoPista * 1000, bajarPista);
+
+        this.time.delayedCall(tiempoPista * 1000, () => {
+            this.tweens.add({
+                targets: grupoPista,
+
+                //Bajada
+                y: papel.displayHeight,
+                duration: 500,
+                ease: 'Linear',
+                onComplete: () => {
+                    grupoPista.destroy();
+                    this.juegoActivo = true;
+                    this.input.setDefaultCursor('none');     //se oculta la flechita
+                    tijeras.setVisible(true);
+                }
+            });
+        });
 
         //Click izquierdo frame 2 durante un momento y vuelve al frame 1
         this.input.on('pointerdown', (pointer) => {
@@ -427,13 +419,14 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.halos[color].forEach(halo => halo.setVisible(visible));
     }
 
-    //DEVUELVE UNA PISTA AL AZAR DEL JSON SEGUN EL MODO, EL TIPO ('si' / 'no') Y EL CABLE
-    sacarPista(color, tipo)
+    //DEVUELVE UNA PISTA AL AZAR DEL JSON SEGUN EL MODO Y EL CABLE (si algo falla avisa en el papel y la consola en vez de romper el juego)
+    sacarPista(color)
     {
         const todas = this.cache.json.get('pistasBomba');
 
-        //Si el JSON no se ha cargado se avisa en el papel en vez de petar
+        //Si el JSON no se ha cargado (ruta mal, o la cache del navegador)
         if (todas === undefined) {
+            console.warn('No se ha cargado pistas.json (revisa la ruta en assets/minigames/Bomba/)');
             return 'No se ha cargado pistas.json';
         }
 
@@ -442,7 +435,14 @@ export default class Bomba_minijuego extends Phaser.Scene
             modo = 'infierno';
         }
 
-        return Phaser.Utils.Array.GetRandom(todas[modo][tipo][color]);
+        //Si el JSON no tiene la estructura modo -> cable -> lista (por ejemplo es una version antigua)
+        const lista = todas[modo] ? todas[modo][color] : undefined;
+        if (Array.isArray(lista) === false || lista.length === 0) {
+            console.warn('pistas.json no tiene pistas para ' + modo + ' / ' + color + ' (puede ser una version antigua o estar en cache)');
+            return 'Falta la pista de ' + color + ' en pistas.json';
+        }
+
+        return Phaser.Utils.Array.GetRandom(lista);
     }
 
     //VICTORIA: de momento solo se para el juego y se vuelve al selector (PLACEHOLDER, cambiar por lo que corresponda)
@@ -467,14 +467,6 @@ export default class Bomba_minijuego extends Phaser.Scene
         //Se devuelve la flechita y se esconden las tijeras
         this.input.setDefaultCursor('default');
         this.tijeras.setVisible(false);
-
-        //FLASHBANG al explotar: pantalla en blanco que tarda en desaparecer (mas larga en modo infierno) y temblor
-        let duracionFlash = 700;
-        if (this.infierno) {
-            duracionFlash = 2200;
-        }
-        this.cameras.main.flash(duracionFlash, 255, 255, 255);
-        this.cameras.main.shake(400, 0.02);
 
         const W = this.scale.width;
         const H = this.scale.height;
@@ -505,12 +497,29 @@ export default class Bomba_minijuego extends Phaser.Scene
         let recorrido = 0;       //pixeles que hay que recorrer para llegar al final de la pagina
         let yFinal = 0;          //posicion y a la que termina la pagina
         let leida = false;       //true cuando la pagina ya ha llegado abajo del todo
+        let avisoFalta = null;   //mensaje si una pagina no se ha podido cargar
 
         //Las paginas son verticales (mas altas que la pantalla): se ajustan al ANCHO y bajan solas
         const mostrarPagina = (i) => {
             if (paginaImg) paginaImg.destroy();
+            if (avisoFalta) avisoFalta.destroy();
+            avisoFalta = null;
             leida = false;
             aviso.setVisible(false);
+
+            //Si la imagen de la pagina no se ha cargado (nombre o ruta mal en el preload) se avisa en vez de verse todo en negro
+            if (this.textures.exists(paginas[i]) === false) {
+                console.warn('No se ha cargado la imagen ' + paginas[i] + ' (revisa su ruta en el preload)');
+
+                avisoFalta = this.add.text(W / 2, H / 2, 'No se ha cargado la imagen del comic (' + paginas[i] + ')\nRevisa su nombre y ruta en el preload', {
+                    fontFamily: 'Isometra',
+                    fontSize: '24px',
+                    color: '#ffffff',
+                    align: 'center'
+                });
+                avisoFalta.setOrigin(0.5);
+                avisoFalta.setDepth(22);
+            }
 
             //Con pixelArt:true las imagenes se ven pixeladas; para el manga se usa filtro suave
             this.textures.get(paginas[i]).setFilter(Phaser.Textures.FilterMode.LINEAR);
@@ -576,6 +585,20 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.input.keyboard.on('keydown-ENTER', avanzar);
 
         mostrarPagina(0);
+
+        //FLASHBANG al explotar: pantalla en blanco que tarda en desaparecer (mas larga en modo infierno) y temblor.
+        //Va al final y comprobado para que, pase lo que pase con el efecto, el comic salga igual
+        let duracionFlash = 700;
+        if (this.infierno) {
+            duracionFlash = 2200;
+        }
+
+        if (typeof this.cameras.main.flash === 'function') {
+            this.cameras.main.flash(duracionFlash, 255, 255, 255);
+        }
+        if (typeof this.cameras.main.shake === 'function') {
+            this.cameras.main.shake(400, 0.02);
+        }
     }
 
 
