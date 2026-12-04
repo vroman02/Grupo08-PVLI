@@ -27,12 +27,12 @@ export default class pregunta extends Phaser.GameObjects.Container
         //Texto de la pregunta
         let textoPregunta = scene.add.text(0, 0, pregunta, {
         fontFamily: 'Isometra',
-        fontSize: '20px',
+        fontSize: '30px',
         color: '#000000',
         backgroundColor: '#ffffff',
         padding: { x: 15, y: 15 },
         align: 'center',
-        wordWrap: { width: 300 }
+        wordWrap: { width: 700 }
         });
         textoPregunta.setOrigin(0.5);
         this.add(textoPregunta);
@@ -202,7 +202,6 @@ export default class pregunta extends Phaser.GameObjects.Container
         const pos1 = { x: r1.x, y: r1.y };
         const pos2 = { x: r2.x, y: r2.y };
 
-        // Tween de posición puro y duro
         this.scene.tweens.add({
             targets: r1,
             x: pos2.x,

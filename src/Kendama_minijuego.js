@@ -271,7 +271,14 @@ export default class Kendama_minijuego extends Phaser.Scene
                 this.textoTiempo.setVisible(false);
                 this.imgContador.setVisible(false);
 
-                boton.setVisible(true);
+                //boton.setVisible(true);
+                if(VariablesGlobales.MinijuegosDebug) boton.setVisible(true);
+                else
+                {
+                    this.time.delayedCall(500, () => {
+                        VariablesGlobales.volverAlTablero(this);
+                    });
+                }
 
                 console.log("¡Enceste!");
             }
@@ -358,7 +365,14 @@ export default class Kendama_minijuego extends Phaser.Scene
                 //desactivo el agujero
                 this.agujero.body.setEnable(false);
 
-                this.botonVolver.setVisible(true);
+                //this.botonVolver.setVisible(true);
+                if(VariablesGlobales.MinijuegosDebug) this.botonVolver.setVisible(true);
+                else
+                {
+                    this.time.delayedCall(500, () => {
+                        VariablesGlobales.volverAlTablero(this);
+                    });
+                }
             }
         }
 

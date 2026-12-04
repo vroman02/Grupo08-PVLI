@@ -121,11 +121,11 @@ export default class VariablesGlobales
             scene.scene.wake('tablero-principal');
             scene.scene.stop();
         } 
-        else if (estado === Phaser.Scenes.PAUSED) {
-            // Compatibilidad con cualquier escena que aún use pause()
+        else if (estado === Phaser.Scenes.PAUSED) 
+        {
             scene.scene.resume('tablero-principal');
             scene.scene.stop();
         }
-        else scene.scene.start('selector-minigames');
+        else scene.scene.start('tablero-principal');
     }
 }
