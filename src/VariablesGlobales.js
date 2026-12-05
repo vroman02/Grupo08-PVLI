@@ -2,32 +2,47 @@
 {
     ModoInfierno = false;
     MinijuegosDebug = false;
-    EsperanzaVida = 100;
-    indicadoresVida = [];
-    MinijuegosDebug = false;
     InventarioLleno = false;
+    jugadorActual = null;
+    tableroActual = null;
+    indicadoresVida = [];
 
     crearIndicadorVida(scene, color)
     {
-        const textoVidaHUD = scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
+        let vidaActual = 100;
+        if (this.jugadorActual !== null) 
+        {
+            vidaActual = this.jugadorActual.esperanzaVida;
+        }
+
+        scene.textoVidaHUD = scene.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
             fontSize: '20px',
             fontFamily: 'Isometra',
             color: color
         });
-
-        textoVidaHUD.setDepth(100);
+        scene.textoVidaHUD.setDepth(100);
 
         //muestro los años que tiene el jugador al abrir la tienda
-        scene.textoVida = scene.add.text(235, 50, String(this.EsperanzaVida), {
+        scene.textoVida = scene.add.text(235, 50, String(vidaActual), {
             fontSize: '25px',
             fontFamily: 'Isometra',
             color: '#fc3636'
         });
         scene.textoVida.setDepth(100);
 
+        //Una barra para el fondo de la barra roja
+        scene.barraFondo = scene.add.rectangle(30, 60, 200, 15, 0x000000).setOrigin(0).setDepth(100);
+
         //la barra roja ocupa la parte de vida que le queda al jugador
-        const ancho = 200 * this.EsperanzaVida / 100;
-        scene.barraVida = scene.add.rectangle(30, 60, ancho, 15, 0xff0000).setOrigin(0);
+        const ancho = 200 * vidaActual / 100;
+        let colorBarra = 0xff0000; //Por defecto es roja
+        //Cambiar de color la barra a la del jugador
+        if (this.jugadorActual !== null)
+        {
+            colorBarra = this.jugadorActual.color;
+        }
+
+        scene.barraVida = scene.add.rectangle(30, 60, ancho, 15, colorBarra).setOrigin(0);
         scene.barraVida.setDepth(100);
 
         const indicador = {
@@ -55,27 +70,48 @@
     {
         console.log("Modificando vida:", cant);
 
-            if (this.EsperanzaVida + cant > 100)
-            {
-                this.EsperanzaVida = 100;
-            }
-            else if (this.EsperanzaVida - cant < 0)
-            {
-                this.EsperanzaVida = 0;
-            }
-            else
-            {
-                this.EsperanzaVida += cant;
-            }
+        if (this.jugadorActual === null) return;
 
-            const ancho = 200 * this.EsperanzaVida / 100;
+        //Calcular la vida nueva primero
+        const vidaCalculada = this.jugadorActual.esperanzaVida + cant;
 
-            this.indicadoresVida.forEach(indicador => {
-                indicador.texto.setText(String(this.EsperanzaVida));
-                indicador.barra.width = ancho;
-                this.animacionLatido(indicador);
-                this.animacionDaño(indicador, cant);
-            });
+        if (vidaCalculada > 100)
+        {
+            this.jugadorActual.esperanzaVida = 100;
+        }
+        else if (vidaCalculada < 0)
+        {
+            this.jugadorActual.esperanzaVida = 0;
+        }
+        else
+        {
+            this.jugadorActual.esperanzaVida = vidaCalculada;
+        }
+
+        const ancho = 200 * this.jugadorActual.esperanzaVida / 100;
+
+        this.indicadoresVida.forEach(indicador => {
+            indicador.texto.setText(String(this.jugadorActual.esperanzaVida));
+            indicador.barra.width = ancho;
+            this.animacionLatido(indicador);
+            this.animacionDaño(indicador, cant);
+        });
+    }
+
+    actualizarIndicadoresVida()
+    {
+        if (this.jugadorActual === null) return;
+
+        const vida = this.jugadorActual.esperanzaVida;
+        const ancho = 200 * vida / 100;
+        const colorBarra = this.jugadorActual.color;
+
+        this.indicadoresVida.forEach(indicador => 
+        {
+            indicador.texto.setText(String(vida));
+            indicador.barra.width = ancho;
+            indicador.barra.fillColor = colorBarra;
+        });
     }
 
     animacionLatido(indicador)

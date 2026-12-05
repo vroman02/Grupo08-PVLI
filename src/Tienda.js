@@ -137,41 +137,9 @@ export default class Tienda extends Phaser.Scene
 
     crearIndicadorVida()
     {
-        const tablero = this.tablero;
-
-        //recuadro claro detrás del indicador
         this.add.rectangle(20, 20, 320, 65, 0xf5e7d3).setOrigin(0);
 
-        this.add.text(30, 30, 'ESPERANZA DE VIDA: ', {
-            fontSize: '20px',
-            fontFamily: 'Isometra',
-            color: '#000000'
-        });
-
-        //muestro los años que tiene el jugador al abrir la tienda
-        this.textoVida = this.add.text(235, 50, String(tablero.esperanzaVida), {
-            fontSize: '25px',
-            fontFamily: 'Isometra',
-            color: '#fc3636'
-        });
-
-        //barra de fondo negra
-        this.add.rectangle(
-            30, 60,
-            tablero.ANCHO_BARRA,
-            tablero.ALTO_BARRA,
-            0x000000
-        ).setOrigin(0);
-
-        //la barra roja ocupa la parte de vida que le queda al jugador
-        const ancho = tablero.ANCHO_BARRA * tablero.esperanzaVida / tablero.MAX_VIDA_PJ;
-
-        this.barraVida = this.add.rectangle(
-            30, 60,
-            ancho,
-            tablero.ALTO_BARRA,
-            0xff0000
-        ).setOrigin(0);
+        variablesSingleton.crearIndicadorVida(this, '#000000');
     }
 
     crearObjeto(x, y, datos)
@@ -246,23 +214,24 @@ export default class Tienda extends Phaser.Scene
         if (this.compraHecha) return;
 
         const tablero = this.tablero;
+        const jugador = tablero.jugadorActual;
 
         //compruebo la variable global del inventario
-        if (variablesSingleton.InventarioLleno)
+        if (jugador.inventario.obtenerObjetos().length >= 3)
         {
             this.mensaje.setText('Inventario lleno (3/3)').setVisible(true);
             return;
         }
 
         //compruebo si tengo suficiente vida
-        if (tablero.esperanzaVida < objeto.precio)
+        if (jugador.esperanzaVida < objeto.precio)
         {
             this.mensaje.setText('No tienes suficientes años de vida').setVisible(true);
             return;
         }
 
         //guardo el objeto antes de descontar los años
-        const agregado = tablero.inventario.agregarObjeto({
+        const agregado = jugador.inventario.agregarObjeto({
             id: objeto.id,
             nombre: objeto.nombre,
             descripcion: objeto.descripcion,
@@ -280,7 +249,7 @@ export default class Tienda extends Phaser.Scene
 
         //resto los años del tablero
         this.compraHecha = true;
-        tablero.esperanzaVida = tablero.esperanzaVida - objeto.precio;
+        variablesSingleton.modificarVida(-objeto.precio);
 
         //oculto la leyenda y detengo el movimiento de ambos objetos
         this.leyenda.ocultar();
@@ -314,15 +283,6 @@ export default class Tienda extends Phaser.Scene
                 tablero.dadoComprado = 'derecha';
             }
         }
-
-        const vida = String(tablero.esperanzaVida);
-        const ancho = tablero.ANCHO_BARRA * tablero.esperanzaVida / tablero.MAX_VIDA_PJ;
-
-        //actualizo la vida en la tienda y en el tablero
-        this.textoVida.setText(vida);
-        this.barraVida.setSize(ancho, tablero.ALTO_BARRA);
-        tablero.valorEsperanzaVida.setText(vida);
-        tablero.barraVida.setSize(ancho, tablero.ALTO_BARRA);
 
         this.mensaje.setVisible(false);
 
