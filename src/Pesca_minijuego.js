@@ -24,7 +24,10 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('vida', 'assets/CorazonTemp.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
         this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
-
+        this.load.spritesheet('AnimacionCaña', 'assets/minigames/Pesca/AnimacionCaña.png', {
+            frameWidth: 400,
+            frameHeight: 400
+        });
     }
 
     create(){
@@ -46,6 +49,8 @@ export default class Pesca_minijuego extends Phaser.Scene
         //Crear fondo
         const fondo = this.add.image(480, 270, 'barco');
         fondo.setDisplaySize(960, 540);
+
+        this.textures.get('barco').setFilter(Phaser.Textures.FilterMode.LINEAR);
 
         //Crear medidores
         this.medidorfasevacio = this.add.image(63, 250, 'medidorvacio');
@@ -82,7 +87,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         
         //Crear pez
         this.pez = new Pez_pesca(this, 100, 300)
-        this.pez.setDisplaySize(120, 150);
+        this.pez.setDisplaySize(170, 200);
         this.pez.setAlpha(0.75);
 
         //Crear pez pescao
@@ -90,10 +95,21 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.pescao.setDisplaySize(200, 225);
         this.pescao.setVisible(false);
 
-        //Imagen de la caña
-        const can = this.add.image(450, 270, 'cania');
-        can.setDisplaySize(360, 750);
-        can.setDepth(2);
+        //Caña animada
+        this.cana = this.add.sprite(450, 270, 'AnimacionCaña');
+        this.cana.setDisplaySize(360, 750);
+        this.cana.setDepth(2);
+
+        //Crear la animación de la caña
+        if (!this.anims.exists('animar_cana')) 
+        {
+            this.anims.create({
+                key: 'animar_cana',
+                frames: this.anims.generateFrameNumbers('AnimacionCaña', { start: 0, end: 7 }),
+                frameRate: 10,
+                repeat: 0
+            });
+        }
 
 
 
@@ -159,6 +175,8 @@ export default class Pesca_minijuego extends Phaser.Scene
         sedal.on('pointerdown', () => {
             if (this.fase < 3 && this.fallos < this.maxfallos)
             {
+                this.cana.play('animar_cana');
+
                 if (this.pez.x < 600 && this.pez.x > 500)
                 {
                     this.fase++;

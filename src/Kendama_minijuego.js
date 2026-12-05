@@ -18,6 +18,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.load.image('fondoInfierno', 'assets/minigames/Kendama/infernus.jpg');
         this.load.image('panelVictoria', 'assets/minigames/Kendama/panelVictoria.png');
         this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
+        this.load.image('bolaKendama', 'assets/minigames/Kendama/bola.png');
     }
 
     create()
@@ -67,7 +68,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         //imagen del kendama
         this.kendama = this.add.image(450, 340, 'kendama');
-        this.kendama.setDisplaySize(360, 450);
+        this.kendama.setDisplaySize(300, 450);
 
         //datos para el balanceo
         this.centroGiroX = 450;
@@ -78,8 +79,9 @@ export default class Kendama_minijuego extends Phaser.Scene
         //limites del mundo
         this.physics.world.setBounds(0, 0, this.scale.width, this.scale.height);
 
-        //bola del kendama
-        this.bola = this.add.circle(650, 475, RADIO_BOLA, 0xff0000);
+
+        this.bola = this.add.sprite(650, 475, 'bolaKendama');
+        this.bola.setDisplaySize(100, 100);
 
         //agujero de la bola
         this.agujero = this.add.circle(650, 445, 12, 0x000000);
