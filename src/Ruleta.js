@@ -17,6 +17,12 @@ export default class Ruleta extends Phaser.Scene
         frameHeight: 256
         });
         this.load.json('colores', 'archivos/ColoresRule.json');
+        this.load.image('flechaup', 'assets/apuestas/flechaarriba.png');
+        this.load.image('flechadown', 'assets/apuestas/flechaabajo.png');
+        this.load.image('negro', 'assets/apuestas/negro.png');
+        this.load.image('rojo', 'assets/apuestas/rojo.png');
+        this.load.image('verde', 'assets/apuestas/verde.png');
+        this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
     }
 
     create()
@@ -60,6 +66,109 @@ export default class Ruleta extends Phaser.Scene
             verde: 0x00ff00
         };
 
+        //Texto apuesta
+        this.apuesta = 0;
+        this.textoapuesta = this.add.text(150, 185, String(this.apuesta), {
+        fontSize: '40px',
+        fontFamily: 'Isometra',
+        color: '#ff0000',
+        padding: { x: 30, y: 15 }
+        });
+        this.textoapuesta.setOrigin(0.5);
+
+        //Flecha arriba
+        const flechaup = this.add.image(150, 125, 'flechaup');
+        flechaup.setDisplaySize(75, 75);
+        flechaup.setInteractive({ useHandCursor: true });
+
+        flechaup.on('pointerdown', () => {
+            if (this.apuesta + 5 <= 100)
+            {
+                this.apuesta += 5;
+            }
+            this.textoapuesta.setText(String(this.apuesta));
+        });
+
+         flechaup.on('pointerover', () => {
+            flechaup.setDisplaySize(100, 100);
+        });
+
+         flechaup.on('pointerout', () => {
+            flechaup.setDisplaySize(75, 75);
+        });
+
+        //Flecha abajo
+        const flechadown = this.add.image(150, 245, 'flechadown');
+        flechadown.setDisplaySize(75, 75);
+        flechadown.setInteractive({ useHandCursor: true });
+
+        flechadown.on('pointerdown', () => {
+            if (this.apuesta - 5 >= 0)
+            {
+                this.apuesta -= 5;
+            }
+            this.textoapuesta.setText(String(this.apuesta));
+        });
+
+         flechadown.on('pointerover', () => {
+            flechadown.setDisplaySize(100, 100);
+        });
+
+         flechadown.on('pointerout', () => {
+            flechadown.setDisplaySize(75, 75);
+        });
+
+        //Boton negro
+        const botonnegro = this.add.image(150, 320, 'negro');
+        botonnegro.setDisplaySize(100, 75);
+        botonnegro.setInteractive({ useHandCursor: true });
+
+        botonnegro.on('pointerdown', () => {
+            this.seleccion = 'negro';
+        });
+
+         botonnegro.on('pointerover', () => {
+            botonnegro.setDisplaySize(125, 100);
+        });
+
+         botonnegro.on('pointerout', () => {
+            botonnegro.setDisplaySize(100, 75);
+        });
+
+        //Boton rojo
+        const botonrojo = this.add.image(150, 400, 'rojo');
+        botonrojo.setDisplaySize(100, 75);
+        botonrojo.setInteractive({ useHandCursor: true });
+
+        botonrojo.on('pointerdown', () => {
+            this.seleccion = 'rojo';
+        });
+
+         botonrojo.on('pointerover', () => {
+            botonrojo.setDisplaySize(125, 100);
+        });
+
+         botonrojo.on('pointerout', () => {
+            botonrojo.setDisplaySize(100, 75);
+        });
+
+        //Boton verde
+        const botonverde = this.add.image(150, 480, 'verde');
+        botonverde.setDisplaySize(100, 75);
+        botonverde.setInteractive({ useHandCursor: true });
+
+        botonverde.on('pointerdown', () => {
+            this.seleccion = 'verde';
+        });
+
+         botonverde.on('pointerover', () => {
+            botonverde.setDisplaySize(125, 100);
+        });
+
+         botonverde.on('pointerout', () => {
+            botonverde.setDisplaySize(100, 75);
+        });
+
         //Botón girar
         const spin = this.add.text(this.scale.width/2, 485, 'SPIN', {
         fontSize: '30px',
@@ -81,6 +190,8 @@ export default class Ruleta extends Phaser.Scene
         });
 
         spin.on('pointerdown', () => {
+
+            variablesSingleton.modificarVida(-this.apuesta);
 
             if (this.txtres) {
                 this.txtres.destroy();
@@ -111,7 +222,57 @@ export default class Ruleta extends Phaser.Scene
                             this.resul = Math.round(angulo / sector) % 37;
                             this.color = this.colores[this.resul];
                             this.recuadro = this.add.rectangle(830, this.scale.height/2 - 33, 100, 90, coloresHex[this.color]);
-                            this.txtres = this.add.text(830, this.scale.height/2 - 33, `${this.resul}`, { fontSize: '40px', fontFamily: 'Isometra', color: '#ffffff'}).setOrigin(0.5);;
+                            this.txtres = this.add.text(830, this.scale.height/2 - 33, `${this.resul}`, { fontSize: '40px', fontFamily: 'Isometra', color: '#ffffff'}).setOrigin(0.5);
+                            if (this.color == this.seleccion)
+                            {
+                                if(this.color == 'verde')
+                                {
+                                    this.mult = 37;
+                                }
+                                else
+                                {
+                                    this.mult = 2;
+                                }
+                                variablesSingleton.modificarVida(this.apuesta * this.mult);
+
+                                // Fondo del multiplicador
+                                const fondoMult = this.add.rectangle(this.scale.width/2, this.scale.height/2, this.scale.width, this.scale.height, coloresHex[this.color]);
+                                fondoMult.setAlpha(0.7);
+                                fondoMult.setDepth(10);
+
+                                // Texto del multiplicador
+                                const textoMult = this.add.text(
+                                    this.scale.width/2,
+                                    this.scale.height/2,
+                                    'X' + this.mult,
+                                    {
+                                        fontSize: '100px',
+                                        fontFamily: 'Isometra',
+                                        color: '#ffffff',
+                                        fontStyle: 'bold'
+                                    }
+                                ).setOrigin(0.5).setDepth(11);
+
+                                this.tweens.add({
+                                    targets: [fondoMult, textoMult],
+                                    scale: 1,
+                                    duration: 300,
+                                    ease: 'Back.Out',
+                                    onComplete: () => {
+                                        this.time.delayedCall(600, () => {
+                                            this.tweens.add({
+                                                targets: [fondoMult, textoMult],
+                                                alpha: 0,
+                                                duration: 300,
+                                                onComplete: () => {
+                                                    fondoMult.destroy();
+                                                    textoMult.destroy();
+                                                }
+                                            });
+                                        });
+                                    }
+                                });
+                            }
                         }
                     });
                 }
