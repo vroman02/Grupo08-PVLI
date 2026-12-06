@@ -82,6 +82,7 @@ export default class Ruleta extends Phaser.Scene
         flechaup.setInteractive({ useHandCursor: true });
 
         flechaup.on('pointerdown', () => {
+            if (this.girando) return;
             if (this.apuesta + 5 <= 100)
             {
                 this.apuesta += 5;
@@ -103,6 +104,7 @@ export default class Ruleta extends Phaser.Scene
         flechadown.setInteractive({ useHandCursor: true });
 
         flechadown.on('pointerdown', () => {
+            if (this.girando) return;
             if (this.apuesta - 5 >= 0)
             {
                 this.apuesta -= 5;
@@ -118,21 +120,35 @@ export default class Ruleta extends Phaser.Scene
             flechadown.setDisplaySize(75, 75);
         });
 
+        this.seleccion = null;
+
         //Boton negro
         const botonnegro = this.add.image(150, 320, 'negro');
         botonnegro.setDisplaySize(100, 75);
         botonnegro.setInteractive({ useHandCursor: true });
 
         botonnegro.on('pointerdown', () => {
+            if (this.girando) return;
             this.seleccion = 'negro';
+            botonnegro.setTint(0xffff00);
+            botonrojo.clearTint();
+            botonrojo.setDisplaySize(100, 75);
+            botonverde.clearTint();
+            botonverde.setDisplaySize(100, 75);
         });
 
          botonnegro.on('pointerover', () => {
-            botonnegro.setDisplaySize(125, 100);
+            if (this.seleccion != 'negro') 
+            {
+                botonnegro.setDisplaySize(125, 100);
+            }
         });
 
          botonnegro.on('pointerout', () => {
-            botonnegro.setDisplaySize(100, 75);
+            if (this.seleccion != 'negro') 
+            {
+                botonnegro.setDisplaySize(100, 75);
+            }
         });
 
         //Boton rojo
@@ -141,15 +157,27 @@ export default class Ruleta extends Phaser.Scene
         botonrojo.setInteractive({ useHandCursor: true });
 
         botonrojo.on('pointerdown', () => {
+            if (this.girando) return;
             this.seleccion = 'rojo';
+            botonrojo.setTint(0xffff00);
+            botonnegro.clearTint();
+            botonnegro.setDisplaySize(100, 75);
+            botonverde.clearTint();
+            botonverde.setDisplaySize(100, 75);
         });
 
          botonrojo.on('pointerover', () => {
-            botonrojo.setDisplaySize(125, 100);
+            if (this.seleccion != 'rojo')
+            {
+                botonrojo.setDisplaySize(125, 100);
+            }
         });
 
          botonrojo.on('pointerout', () => {
-            botonrojo.setDisplaySize(100, 75);
+            if (this.seleccion != 'rojo')
+            {
+                botonrojo.setDisplaySize(100, 75);
+            }
         });
 
         //Boton verde
@@ -158,16 +186,31 @@ export default class Ruleta extends Phaser.Scene
         botonverde.setInteractive({ useHandCursor: true });
 
         botonverde.on('pointerdown', () => {
+            if (this.girando) return;
             this.seleccion = 'verde';
+            botonverde.setTint(0xffff00);
+            botonnegro.clearTint();
+            botonnegro.setDisplaySize(100, 75);
+            botonrojo.clearTint();
+            botonrojo.setDisplaySize(100, 75);
         });
 
          botonverde.on('pointerover', () => {
-            botonverde.setDisplaySize(125, 100);
+            if (this.seleccion != 'verde')
+            {
+                botonverde.setDisplaySize(125, 100);
+            }
+
         });
 
          botonverde.on('pointerout', () => {
-            botonverde.setDisplaySize(100, 75);
+            if (this.seleccion != 'verde')
+            {
+                botonverde.setDisplaySize(100, 75);
+            }
         });
+
+        this.girando = false;
 
         //Botón girar
         const spin = this.add.text(this.scale.width/2, 485, 'SPIN', {
@@ -191,6 +234,12 @@ export default class Ruleta extends Phaser.Scene
 
         spin.on('pointerdown', () => {
 
+            if (this.girando || this.apuesta == 0 || this.seleccion == null)
+            {
+                return;
+            }
+
+            this.girando = true;
             variablesSingleton.modificarVida(-this.apuesta);
 
             if (this.txtres) {
@@ -201,7 +250,6 @@ export default class Ruleta extends Phaser.Scene
                 this.recuadro.destroy();
             }
 
-            spin.disableInteractive();
             const vel = Phaser.Math.Between(500, 1500);
             const vueltas = Phaser.Math.Between(1, 4);
             this.tweens.add({
@@ -216,7 +264,6 @@ export default class Ruleta extends Phaser.Scene
                         angle: this.ruleta.angle + fin,
                         duration: vel,
                         onComplete: () => {
-                            spin.setInteractive({ useHandCursor: true });
                             const sector = 360 / 37;
                             const angulo = Phaser.Math.Wrap(-this.ruleta.angle, 0, 360);
                             this.resul = Math.round(angulo / sector) % 37;
@@ -273,6 +320,7 @@ export default class Ruleta extends Phaser.Scene
                                     }
                                 });
                             }
+                            this.girando = false;
                         }
                     });
                 }
@@ -306,7 +354,8 @@ export default class Ruleta extends Phaser.Scene
         });
 
         boton.on('pointerdown', () => {
-                 this.scene.start('apuestas');
+            if (this.girando) return;
+            this.scene.start('apuestas');
         });
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');

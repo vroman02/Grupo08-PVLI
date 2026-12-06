@@ -71,6 +71,7 @@
         console.log("Modificando vida:", cant);
 
         if (this.jugadorActual === null) return;
+        if (cant > 0 && this.jugadorActual.esperanzaVida == 100) return;
 
         //Calcular la vida nueva primero
         const vidaCalculada = this.jugadorActual.esperanzaVida + cant;
