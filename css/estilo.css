@@ -113,7 +113,7 @@ body
 #btn-fullscreen 
 {
   position: absolute;
-  bottom: 10px;
+  top: 10px;
   left: 10px;
   z-index: 1000;               /* por encima del canvas de Phaser */
   width: 44px;

@@ -22,6 +22,9 @@ export default class Menu extends Phaser.Scene
         //BACKGROUNDS (Tableros del Mario Party)
         this.load.image('tablero-infierno', 'assets/backgrounds/TableroPlaceholderInfierno.jpeg');
         this.load.image('tablero-normal', 'assets/backgrounds/TableroPlaceholderNormal.jpg');
+        
+        //Pantalla de carga
+        this.load.image('pCarga', 'assets/backgrounds/PantallaCarga.jpg');
 
         //CHARACTERS (Goku en nube quedaba bonico)
         this.load.image('personaje-principal', 'assets/characters/PlaceholderPersonajePrincipal.png');
@@ -86,12 +89,9 @@ export default class Menu extends Phaser.Scene
                 });
             });
 
-        //esto es para cuando has pulsado, aqui teneis q vincular vuestras escenas @marcos @victor
         boton.on('pointerdown', () => {
-            //mostrarPanel(true);
-                this.scene.start('tablero-principal');
-                console.log('Has pulsado JUGAR');
-            });
+            this.scene.start('pantalla-carga', { destino: 'tablero-principal' });
+        });
 
         
         //BOTON DE OCPIONES////////////
@@ -233,7 +233,7 @@ export default class Menu extends Phaser.Scene
         });
 
         botonSelector.on('pointerdown', () => {
-            this.scene.start('selector-minigames');
+            this.scene.start('pantalla-carga', { destino: 'selector-minigames' });
         });
 
 

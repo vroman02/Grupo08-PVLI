@@ -23,7 +23,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('fallo', 'assets/minigames/Pesca/Miss.png');
         this.load.image('vida', 'assets/CorazonTemp.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
-        this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
+        this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
         this.load.spritesheet('AnimacionCaña', 'assets/minigames/Pesca/AnimacionCaña.png', {
             frameWidth: 400,
             frameHeight: 400

@@ -59,7 +59,7 @@ export default class Shooter_minijuego extends Phaser.Scene
         this.load.image('civil', 'assets/characters/mamaCoco.png');
 
         //Viñeta de recibir dañó
-        this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
+        this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
     }
 
     create()

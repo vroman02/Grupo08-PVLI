@@ -13,15 +13,6 @@ export default class Limpieza_minijuego extends Phaser.Scene
     {
         this.load.image('esponja', 'assets/minigames/Limpieza/esponja.png');
         this.load.image('pared', 'assets/minigames/Limpieza/Pared.jpg');
-       
-        //Graffiti random
-        this.NUM_GRAFFITIS = 15;
-        this.graffitiActual = Phaser.Math.Between(1, this.NUM_GRAFFITIS);
-        if (this.textures.exists('graffiti'))
-        {
-            this.textures.remove('graffiti');
-        }
-        this.load.image('graffiti',`assets/minigames/Limpieza/Graffitis/${this.graffitiActual}.png`);
 
         //Temporizador
         if (variablesSingleton.ModoInfierno)
@@ -36,14 +27,19 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
     }
 
-    create(){
+    create()
+    {
+        //Elegimos un graffiti al azar y guardamos su clave
+        this.NUM_GRAFFITIS = 15;
+        this.graffitiActual = Phaser.Math.Between(1, this.NUM_GRAFFITIS);
+        this.claveGraffiti = 'graffiti-' + this.graffitiActual;
 
         //Imagen del fondo
         const fondo = this.add.image(480, 270, 'pared');
         fondo.setDisplaySize(960, 540);
 
         //Se crea el grafitti
-        const graffiti = this.add.image(this.scale.width/2, this.scale.height/2, 'graffiti');
+        const graffiti = this.add.image(this.scale.width/2, this.scale.height/2, this.claveGraffiti);
         graffiti.setDisplaySize(840, 540);
 
         //Se crea la máscara
@@ -56,7 +52,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         // Rejilla de puntos donde hay pintura (alfa del grafitti > 0).
         // Se usan los píxeles reales de la imagen para no contar las zonas transparentes.
         const CELDA = 10;
-        const textura = this.textures.get('graffiti').getSourceImage();
+        const textura = this.textures.get(this.claveGraffiti).getSourceImage();
         const izquierda = graffiti.x - graffiti.displayWidth / 2;
         const arriba = graffiti.y - graffiti.displayHeight / 2;
         this.manchas = [];
@@ -64,7 +60,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
             for (let x = izquierda + CELDA / 2; x < izquierda + graffiti.displayWidth; x += CELDA) {
                 const tx = Math.floor((x - izquierda) / graffiti.displayWidth * textura.width);
                 const ty = Math.floor((y - arriba) / graffiti.displayHeight * textura.height);
-                if (this.textures.getPixelAlpha(tx, ty, 'graffiti') > 0) this.manchas.push({ x, y });
+                if (this.textures.getPixelAlpha(tx, ty, this.claveGraffiti) > 0) this.manchas.push({ x, y });
             }
         }
         this.totalManchas = this.manchas.length;

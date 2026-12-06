@@ -133,23 +133,25 @@
         if (scene.efectoDaño)
         {
             scene.tweens.killTweensOf(scene.efectoDaño);
+            scene.efectoDaño.alpha = 0;
 
             if (cant < 0)
             {
-                scene.efectoDaño.clearTint(); 
+                scene.efectoDaño.setTint(0x880000);
             }
             else
             {
                 //se debería volver verde pero hace algo raro jaja
-                scene.efectoDaño.setTint(0x00ff00);
+                scene.efectoDaño.setTint(0x22aa22);
             }
 
             scene.tweens.add({
                 targets: scene.efectoDaño,
                 alpha: 1,
-                duration: 100,
+                duration: 200,
                 yoyo: true,
-                ease: 'Sine.easeInOut'
+                ease: 'Sine.easeInOut',
+                onComplete: () => scene.efectoDaño.alpha = 0
             });
         }
     }

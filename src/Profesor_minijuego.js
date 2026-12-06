@@ -49,8 +49,9 @@ export default class Profesor_minijuego extends Phaser.Scene
 
     preload()
     {
-        this.load.image('contento', 'assets/minigames/Profesor/Profe_Contento_Editado.png');
-        this.load.image('enfadado', 'assets/minigames/Profesor/Profe_Enfadao_Editado.jpg');
+        this.load.image('contento', 'assets/minigames/Profesor/ProfeContento.png');
+        this.load.image('enfadado', 'assets/minigames/Profesor/ProfeEnfadado.png');
+        this.load.image('serio', 'assets/minigames/Profesor/ProfeSerio.png');
         this.load.image('corazonUI', 'assets/CorazonTemp.png');
         this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
         this.load.json('ListaDePreguntas', 'archivos/ListaDePreguntas.json');
@@ -66,34 +67,17 @@ export default class Profesor_minijuego extends Phaser.Scene
         //Controla por qué pregunta vamos
         this.indicePreguntaActual = Phaser.Math.Between(0, this.listaPreguntas.length - 1); 
 
+        //Número de preguntas aleatorio
+        this.preguntasParaResponder = Phaser.Math.Between(7, 10);
+
         this.spawnProfeContento();
+        this.spawnProfeSerio();
         this.spawnProfeEnfadado();
 
         //El contento empieza siendo totalmente visible y el enfadado no se ve
-        this.profeContento.setAlpha(1);
-        this.profeEnfadado.setAlpha(0);
-
-        /*Años de vida restantes
-        this.añosRestantes = this.add.text(0, 0, this.añosDeVida, {
-        fontFamily: 'Isometra',
-        fontSize: '40px',
-        color: '#000000',
-        backgroundColor: '#ffffff',
-        padding: { x: 45, y: 15 },
-        align: 'center',
-        wordWrap: { width: 700 }
-        });
-        this.añosRestantes.setDepth(10);
-
-
-        this.corazon = this.add.image(10, 25, 'corazonUI');
-        this.corazon.setDisplaySize(30, 30);
-        this.corazon.setOrigin(0, 0);
-        this.corazon.setDepth(20);
-
-        this.escalaOriginalCorX = this.corazon.scaleX;
-        this.escalaOriginalCorY = this.corazon.scaleY;
-        */
+        this.profeContento.setVisible(true);
+        this.profeSerio.setVisible(false);
+        this.profeEnfadado.setVisible(false);
 
         //Tiempo restante para responder
         this.textoTiempo = this.add.text(820, 0, this.tiempoMaximo, {
@@ -155,48 +139,44 @@ export default class Profesor_minijuego extends Phaser.Scene
     spawnProfeContento()
     {
         this.profeContento = this.add.image(480, 270, 'contento');
-        this.profeContento.setDisplaySize(960, 540);
+        this.profeContento.setDisplaySize(800, 600);
     }
 
     spawnProfeEnfadado()
     {
         this.profeEnfadado = this.add.image(450, 300, 'enfadado');
-        this.profeEnfadado.setDisplaySize(500, 650);
+        this.profeEnfadado.setDisplaySize(800, 600);
+    }
+
+    spawnProfeSerio()
+    {
+        this.profeSerio = this.add.image(480, 270, 'serio');
+        this.profeSerio.setDisplaySize(800, 600);
     }
 
     actualizarEnfado()
     {
         this.fallosActuales++;
 
-        //Da un valor de 0 a 1 en función de cuantos fallos lleves
-        const progreso = Phaser.Math.Clamp(this.fallosActuales / this.fallosMaximos, 0, 1);
-
-        //Tweens hace la transición mas suave
-        this.tweens.add({
-            targets: this.profeEnfadado,
-            alpha: progreso,
-            duration: 600,
-            ease: 'Sine.easeInOut'
-        });
-
-        this.tweens.add({
-            targets: this.profeContento,
-            alpha: 1 - progreso,
-            duration: 600,
-            ease: 'Sine.easeInOut'
-        });
-
-        if(progreso == 1)
+        if(this.fallosActuales == 2)
         {
-            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
-            else
-            {
-                this.time.delayedCall(500, () => {
-                    variablesSingleton.volverAlTablero(this);
-                });
-            }
-            return;
+            this.profeContento.setVisible(false);
+            this.profeSerio.setVisible(true);
         }
+
+        else if(this.fallosActuales == 4)
+        {
+            this.profeSerio.setVisible(false);
+            this.profeEnfadado.setVisible(true);
+        }
+
+        else if(this.fallosActuales > 4)
+        {
+            this.mostrarComentarioProfesor(false);
+            return true;
+        }
+
+        return false;
     }
 
     iniciarTemporizador()
@@ -262,13 +242,8 @@ export default class Profesor_minijuego extends Phaser.Scene
     procesarFallo()
     {
         variablesSingleton.modificarVida(-3);
-        //this.añosRestantes.setText(String(this.añosDeVida));
-        //Animación del texto
-        //this.animacionLatido(this.añosRestantes, 1.2, 1.2, 200);
-
-        //Animacion del corazon
-        //this.animacionLatido(this.corazon, this.escalaOriginalCorX * 1.2, this.escalaOriginalCorY * 1.2, 200);
-        this.actualizarEnfado();
+        const partidaTerminada = this.actualizarEnfado();
+        if (partidaTerminada === true) return;
         this.siguientePregunta();
     }
 
@@ -277,13 +252,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         //Si se ha respondido a todo acaba
         if (this.contadorDePreguntas >= this.preguntasParaResponder) 
         {
-            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
-            else
-            {
-                this.time.delayedCall(500, () => {
-                    variablesSingleton.volverAlTablero(this);
-                });
-            }
+            this.mostrarComentarioProfesor(true);
             return;
         }
 
@@ -351,6 +320,104 @@ export default class Profesor_minijuego extends Phaser.Scene
         // Temporizador entre preguntas para poder ver cuál era la respuesta
         this.time.delayedCall(1500, () => {
             this.mostrarPregunta();
+        });
+    }
+
+    obtenerComentarioFinal(esVictoria)
+    {
+        let texto = '';
+        let colorTexto = '#4aff4a';
+        let colorFondo = '#003300';
+
+        if (esVictoria === true)
+        {
+            if (this.fallosActuales === 0)
+            {
+                texto = '¡SOBRESALIENTE! ¡NI UN SOLO FALLO!';
+                colorTexto = '#aaffaa';
+                colorFondo = '#005500';
+            }
+            else if (this.fallosActuales <= 2)
+            {
+                texto = '¡NOTABLE! ¡BUEN TRABAJO!';
+                colorTexto = '#4aff4a';
+                colorFondo = '#003300';
+            }
+            else
+            {
+                texto = 'BUENO... AL MENOS HAS APROBADO';
+                colorTexto = '#ffff66';
+                colorFondo = '#4a3a00';
+            }
+        }
+        else
+        {
+            //Comentarios aleatorios para que no sea siempre igual
+            const comentariosDerrota = [
+                '¡ESTOY HARTO! ¡SUSPENDIDO!',
+                '¡NO HAS ESTUDIADO NADA!',
+                '¡FUERA DE MI CLASE!',
+                '¡ESTA ES LA PEOR CLASE QUE HE DADO!'
+            ];
+
+            texto = Phaser.Utils.Array.GetRandom(comentariosDerrota);
+            colorTexto = '#ff6666';
+            colorFondo = '#4a0000';
+        }
+
+        return { texto, colorTexto, colorFondo };
+    }
+
+    mostrarComentarioProfesor(esVictoria)
+    {
+        //Parar el temporizador
+        if (this.temporizador) this.temporizador.remove();
+
+        const comentario = this.obtenerComentarioFinal(esVictoria);
+
+        const cartel = this.add.text(480, 100, comentario.texto, {
+            fontSize: '30px',
+            fontFamily: 'Isometra',
+            color: comentario.colorTexto,
+            backgroundColor: comentario.colorFondo,
+            padding: { x: 30, y: 15 },
+            align: 'center',
+            stroke: '#000000',
+            strokeThickness: 4
+        });
+        cartel.setOrigin(0.5);
+        cartel.setDepth(300);
+        cartel.setScale(0);
+
+        this.tweens.add({
+            targets: cartel,
+            scale: 1,
+            duration: 400,
+            ease: 'Back.easeOut'
+        });
+
+        //Si es derrota, el profe enfadado tiembla
+        if (esVictoria === false && this.profeEnfadado)
+        {
+            this.tweens.add({
+                targets: this.profeEnfadado,
+                x: { from: 450, to: 470 },
+                duration: 80,
+                yoyo: true,
+                repeat: 5,
+                ease: 'Sine.easeInOut'
+            });
+        }
+
+        //Esperamos para que se lea y cerramos
+        this.time.delayedCall(2200, () => {
+            cartel.destroy();
+
+            if (variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
+            else
+            {
+                variablesSingleton.volverAlTablero(this);
+            }
         });
     }
 
