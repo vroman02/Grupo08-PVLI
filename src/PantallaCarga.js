@@ -112,7 +112,7 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('contento', 'assets/minigames/Profesor/ProfeContento.png');
         this.load.image('enfadado', 'assets/minigames/Profesor/ProfeEnfadado.png');
         this.load.image('serio', 'assets/minigames/Profesor/ProfeSerio.png');
-        this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
+        this.load.image('corazonUI', 'assets/CorazonTemp.png');
         this.load.json('ListaDePreguntas', 'archivos/ListaDePreguntas.json');
         this.load.json('ListaPreguntasInfierno', 'archivos/ListaPreguntasInfierno.json');
 
@@ -126,12 +126,14 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('manga2', 'assets/minigames/Bomba/Pagina2Explosion.jpg');
         this.load.image('pistaSi', 'assets/minigames/Bomba/PistaSi.png');
         this.load.image('pistaNo', 'assets/minigames/Bomba/PistaNo.png');
+        this.load.json('pistasBomba', 'assets/minigames/Bomba/pistas.json?v=' + Date.now());
 
         //Kendama
         this.load.image('kendama', 'assets/minigames/Kendama/KendamaDani.png');
         this.load.image('calle', 'assets/minigames/Kendama/Fondo_Japones.png');
         this.load.image('fondoInfierno', 'assets/minigames/Kendama/infernus.jpg');
         this.load.image('panelVictoria', 'assets/minigames/Kendama/panelVictoria.png');
+        this.load.image('bolaKendama', 'assets/minigames/Kendama/bola.png');
 
         //Limpieza
         this.load.image('esponja', 'assets/minigames/Limpieza/esponja.png');
@@ -153,7 +155,10 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('medidor2', 'assets/minigames/Pesca/Medidor2.png');
         this.load.image('medidor3', 'assets/minigames/Pesca/Medidor3.png');
         this.load.image('fallo', 'assets/minigames/Pesca/Miss.png');
-        this.load.spritesheet('canaAnimada', 'assets/minigames/Pesca/animacion_cania.png', { frameWidth: 400, frameHeight: 400 });
+        this.load.image('vida', 'assets/CorazonTemp.png');
+        this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
+        this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
+        this.load.spritesheet('AnimacionCaña', 'assets/minigames/Pesca/AnimacionCaña.png', {frameWidth: 400, frameHeight: 400});
 
         //Tienda
         this.load.image('tienda-fondo', 'assets/shop/fondotienda.png');
@@ -170,8 +175,14 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('ruleta', 'assets/apuestas/Ruleta.png');
         this.load.image('puntero', 'assets/apuestas/Puntero.png');
         this.load.image('marco', 'assets/apuestas/Marco.png');
-        this.load.spritesheet('fondorule', 'assets/backgrounds/FondoRule.png', { frameWidth: 256, frameHeight: 256 });
+        this.load.spritesheet('fondorule', 'assets/backgrounds/FondoRule.png', {frameWidth: 256, frameHeight: 256});
         this.load.json('colores', 'archivos/ColoresRule.json');
+        this.load.image('flechaup', 'assets/apuestas/flechaarriba.png');
+        this.load.image('flechadown', 'assets/apuestas/flechaabajo.png');
+        this.load.image('negro', 'assets/apuestas/negro.png');
+        this.load.image('rojo', 'assets/apuestas/rojo.png');
+        this.load.image('verde', 'assets/apuestas/verde.png');
+        this.load.audio('sonido-rule', 'assets/sounds/ruleta.mp3')
 
         //Créditos
         this.load.image('FondoPirata', 'assets/backgrounds/pirataEsqueleto.webp');
@@ -185,6 +196,9 @@ export default class PantallaCarga extends Phaser.Scene
 
         //Manolo
         this.load.image('prao4k', 'assets/backgrounds/prao4k.png');
+
+        //Reloj
+        this.load.image('reloj', 'assets/minigames/Reloj.png');
     }
 
     create()

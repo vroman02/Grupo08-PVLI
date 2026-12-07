@@ -11,9 +11,6 @@ export default class Limpieza_minijuego extends Phaser.Scene
 
     preload()
     {
-        this.load.image('esponja', 'assets/minigames/Limpieza/esponja.png');
-        this.load.image('pared', 'assets/minigames/Limpieza/Pared.jpg');
-
         //Temporizador
         if (variablesSingleton.ModoInfierno)
         {
@@ -24,7 +21,6 @@ export default class Limpieza_minijuego extends Phaser.Scene
             this.tiempoMaximo = 10;
         }
         this.tiempoRestante = this.tiempoMaximo;
-        this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
     }
 
     create()
@@ -132,25 +128,26 @@ export default class Limpieza_minijuego extends Phaser.Scene
         });
 
         //Tiempo restante para responder
-        this.textoTiempo = this.add.text(820, 0, this.tiempoMaximo, {
+        this.textoTiempo = this.add.text(855, 95, this.tiempoMaximo, {
             fontFamily: 'Isometra',
             fontSize: '40px',
             color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 70, y: 15 },
+            padding: { x: 22, y: 12 },
             align: 'right',
             wordWrap: { width: 700 }
         });
         this.textoTiempo.setDepth(1);
+        this.textoTiempo.setOrigin(0.5);
 
-        this.imgContador = this.add.image(830, 17, 'imagenContador');
-        this.imgContador.setDisplaySize(40, 45);
-        this.imgContador.setOrigin(0, 0);
+        this.fondoTiempo = this.add.rectangle(855, 95, 85, 60, 0xff0000);
+        this.fondoTiempo.setVisible(false);
+        this.fondoTiempo.setDepth(0);
+
+        //Creo reloj
+        this.imgContador = this.add.image(850, -30, 'reloj');
+        this.imgContador.setDisplaySize(150, 250);
+        this.imgContador.setOrigin(0.5, 0);
         this.imgContador.setDepth(2);
-
-        //Sin esto su animación va rara
-        this.escalaOriginalImgX = this.imgContador.scaleX;
-        this.escalaOriginalImgY = this.imgContador.scaleY;
 
 
         this.iniciarTemporizador();
@@ -195,10 +192,10 @@ export default class Limpieza_minijuego extends Phaser.Scene
         if (this.temporizador) this.temporizador.remove();
         //Reiniciar variables
         this.tiempoRestante = this.tiempoMaximo;
+        this.fondoTiempo.setVisible(false);
         this.textoTiempo.setText(String(this.tiempoRestante));
         // Vuelve a negro al empezar
         this.textoTiempo.setColor('#000000');
-        this.textoTiempo.setBackgroundColor('#ffffff');
 
         //Da un tick cada 1s
         this.temporizador = this.time.addEvent({
@@ -228,7 +225,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
             //Se acabó el tiempo
             this.textoTiempo.setText("0");
             this.textoTiempo.setColor('#ffFFFF');
-            this.textoTiempo.setBackgroundColor('#ff0000');
+            this.fondoTiempo.setVisible(true);
             this.temporizador.remove();
             variablesSingleton.modificarVida(-5);
             if (!this.terminado)
@@ -241,7 +238,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.animacionLatido(this.textoTiempo, 1.2, 1.2, 200);
 
         //Animación de la imagen del contador
-        this.animacionLatido(this.imgContador, this.escalaOriginalImgX * 1.2, this.escalaOriginalImgY * 1.2, 200);
+        //this.animacionLatido(this.imgContador, this.escalaOriginalImgX * 1.2, this.escalaOriginalImgY * 1.2, 200);
     }
 
     animacionLatido(objeto, escalaX, escalaY, duracion)

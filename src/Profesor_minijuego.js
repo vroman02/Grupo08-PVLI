@@ -46,18 +46,6 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.intercambios = [];
     }
 
-
-    preload()
-    {
-        this.load.image('contento', 'assets/minigames/Profesor/ProfeContento.png');
-        this.load.image('enfadado', 'assets/minigames/Profesor/ProfeEnfadado.png');
-        this.load.image('serio', 'assets/minigames/Profesor/ProfeSerio.png');
-        this.load.image('corazonUI', 'assets/CorazonTemp.png');
-        this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
-        this.load.json('ListaDePreguntas', 'archivos/ListaDePreguntas.json');
-        this.load.json('ListaPreguntasInfierno', 'archivos/ListaPreguntasInfierno.json');
-    }
-
     create()
     {
         //Lista de preguntas
@@ -80,32 +68,32 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.profeEnfadado.setVisible(false);
 
         //Tiempo restante para responder
-        this.textoTiempo = this.add.text(820, 0, this.tiempoMaximo, {
+        this.textoTiempo = this.add.text(855, 95, this.tiempoMaximo, {
             fontFamily: 'Isometra',
             fontSize: '40px',
             color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 70, y: 15 },
+            padding: { x: 22, y: 12 },
             align: 'right',
             wordWrap: { width: 700 }
         });
         this.textoTiempo.setDepth(10);
+        this.textoTiempo.setOrigin(0.5);
 
-        this.imgContador = this.add.image(830, 17, 'imagenContador');
-        this.imgContador.setDisplaySize(40, 45);
-        this.imgContador.setOrigin(0, 0);
+        this.fondoTiempo = this.add.rectangle(855, 95, 85, 60, 0xff0000);
+        this.fondoTiempo.setVisible(false);
+        this.fondoTiempo.setDepth(9);
+
+        //Creo reloj
+        this.imgContador = this.add.image(850, -30, 'reloj');
+        this.imgContador.setDisplaySize(150, 250);
+        this.imgContador.setOrigin(0.5, 0);
         this.imgContador.setDepth(20);
-
-        //Sin esto su animación va rara
-        this.escalaOriginalImgX = this.imgContador.scaleX;
-        this.escalaOriginalImgY = this.imgContador.scaleY;
 
         //Boton volver
         this.boton = this.add.text(855, 515, 'VOLVER', {
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
-            backgroundColor: '#ffffff',
             padding: { x: 20, y: 10 }
         });
 
@@ -185,10 +173,10 @@ export default class Profesor_minijuego extends Phaser.Scene
         if (this.temporizador) this.temporizador.remove();
         //Reiniciar variables
         this.tiempoRestante = this.tiempoMaximo;
+        this.fondoTiempo.setVisible(false);
         this.textoTiempo.setText(String(this.tiempoRestante));
         // Vuelve a negro al empezar
         this.textoTiempo.setColor('#000000');
-        this.textoTiempo.setBackgroundColor('#ffffff');
         this.preguntaActiva = true;
 
         //Da un tick cada 1s
@@ -219,8 +207,8 @@ export default class Profesor_minijuego extends Phaser.Scene
         {
             //Se acabó el tiempo
             this.textoTiempo.setText("0");
-            this.textoTiempo.setColor('#ffFFFF');
-            this.textoTiempo.setBackgroundColor('#ff0000');
+            this.textoTiempo.setColor('#ffffff');
+            this.fondoTiempo.setVisible(true);
             this.temporizador.remove();
 
             //Solo contar el fallo si aún había pregunta activa
@@ -236,7 +224,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.animacionLatido(this.textoTiempo, 1.2, 1.2, 200);
 
         //Animación de la imagen del contador
-        this.animacionLatido(this.imgContador, this.escalaOriginalImgX * 1.2, this.escalaOriginalImgY * 1.2, 200);
+        //this.animacionLatido(this.imgContador, this.escalaOriginalImgX * 1.2, this.escalaOriginalImgY * 1.2, 200);
     }
 
     procesarFallo()
@@ -432,5 +420,6 @@ export default class Profesor_minijuego extends Phaser.Scene
             ease: 'Sine.easeInOut'
         });
     }
+    
 }
 

@@ -7,27 +7,6 @@ export default class Ruleta extends Phaser.Scene
         super({ key: 'ruleta' });
     }
 
-    preload()
-    {
-        this.load.image('ruleta', 'assets/apuestas/Ruleta.png');
-        this.load.image('puntero', 'assets/apuestas/Puntero.png');
-        this.load.image('marco', 'assets/apuestas/Marco.png');
-        this.load.spritesheet('fondorule', 'assets/backgrounds/FondoRule.png', {
-        frameWidth: 256,
-        frameHeight: 256
-        });
-        this.load.json('colores', 'archivos/ColoresRule.json');
-        this.load.image('flechaup', 'assets/apuestas/flechaarriba.png');
-        this.load.image('flechadown', 'assets/apuestas/flechaabajo.png');
-        this.load.image('negro', 'assets/apuestas/negro.png');
-        this.load.image('rojo', 'assets/apuestas/rojo.png');
-        this.load.image('verde', 'assets/apuestas/verde.png');
-        this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
-
-        //sonidos 
-        this.load.audio('sonido-rule', 'assets/sounds/ruleta.mp3')
-    }
-
     create()
     {
         //Animacion del fondo

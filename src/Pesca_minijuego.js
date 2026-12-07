@@ -24,10 +24,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('vida', 'assets/CorazonTemp.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
         this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
-        this.load.spritesheet('AnimacionCaña', 'assets/minigames/Pesca/AnimacionCaña.png', {
-            frameWidth: 400,
-            frameHeight: 400
-        });
+        this.load.spritesheet('AnimacionCaña', 'assets/minigames/Pesca/AnimacionCaña.png', {frameWidth: 400, frameHeight: 400});
     }
 
     create(){
@@ -208,7 +205,7 @@ export default class Pesca_minijuego extends Phaser.Scene
             
         });
 
-        variablesSingleton.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#000000');
     }
 
     update(t, dt)

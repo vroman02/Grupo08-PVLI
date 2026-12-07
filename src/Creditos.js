@@ -5,21 +5,6 @@ export default class Creditos extends Phaser.Scene
         super({key : 'escena-creditos'});
     }
 
-    preload()
-    {
-        //Fondo
-        this.load.image('FondoPirata', 'assets/backgrounds/pirataEsqueleto.webp');
-
-        //Imagen Marcos Tedin
-        this.load.image('MarcosTedin', 'assets/creditos/MarcosTedin.png');
-        //Imagen Marcos Solano
-        this.load.image('MarcosSolano', 'assets/creditos/MarcosSolano.png');
-        //Imagen Dani
-        this.load.image('Dani', 'assets/creditos/Dani.png');
-        //Imagen Victor
-        this.load.image('Victor', 'assets/creditos/Victor.jpg');
-    }
-
     create()
     {
         const fondo = this.add.image(480, 270, 'FondoPirata');

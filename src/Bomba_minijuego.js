@@ -17,33 +17,6 @@ export default class Bomba_minijuego extends Phaser.Scene
         super({ key: 'bomba-minigame' });
     }
 
-
-     preload()
-    {
-        this.load.image('Nuke', 'assets/minigames/Bomba/Nuke.png');
-        this.load.image('mesa', 'assets/minigames/Bomba/Mesa_Herramientas.png');
-
-        //Sprite sheet de los cables (columna izquierda = entero, columna derecha = cortado)
-        this.load.image('cables', 'assets/minigames/Bomba/sprite_sheet.png');
-
-        //Papel con la pista
-        this.load.image('pista', 'assets/minigames/Bomba/PistasBomba.png');
-
-        //Sprite sheet de las tijeras (frame 1 = abiertas, frame 2 = cerradas)
-        this.load.image('tijeras', 'assets/minigames/Bomba/sprite_sheetTijera.png');
-
-        //Paginas de manga de la derrota
-        this.load.image('manga1', 'assets/minigames/Bomba/Pagina1Comienzo.jpg');
-        this.load.image('manga2', 'assets/minigames/Bomba/Pagina2Explosion.jpg');
-
-        //Pistas en un JSON externo. El ?v=... evita que el navegador (o http-server) use una copia VIEJA guardada en cache
-        this.load.json('pistasBomba', 'assets/minigames/Bomba/pistas.json?v=' + Date.now());
-
-        //Iconos de la pista: tijeras con tick (SI cortar) y tijeras con X (NO cortar)
-        this.load.image('pistaSi', 'assets/minigames/Bomba/PistaSi.png');
-        this.load.image('pistaNo', 'assets/minigames/Bomba/PistaNo.png');
-    }
-
     create(){
 
         //Tamaño real del canvas (800x600 en horizontal) -> todo se calcula relative a esto

@@ -50,7 +50,8 @@
 
         const indicador = {
             texto: scene.textoVida,
-            barra: scene.barraVida
+            barra: scene.barraVida,
+            escena: scene
         };
         this.indicadoresVida.push(indicador);
 
@@ -97,8 +98,11 @@
         this.indicadoresVida.forEach(indicador => {
             indicador.texto.setText(String(this.jugadorActual.esperanzaVida));
             indicador.barra.width = ancho;
-            this.animacionLatido(indicador);
-            this.animacionDaño(indicador, cant);
+
+            if (indicador.escena.sys.isActive()) {
+                this.animacionLatido(indicador);
+                this.animacionDaño(indicador, cant);
+            }
         });
     }
 

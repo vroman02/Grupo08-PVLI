@@ -7,12 +7,6 @@ export default class EscenaPrueba extends Phaser.Scene
         super({ key: 'escena-manolo' })
     }
 
-    preload()
-    {
-        this.load.image('prao4k', 'assets/backgrounds/prao4k.png');
-        this.load.image('dum', 'assets/characters/DoctorMuerte.png');
-    }
-
     create()
     {
         const fondo = this.add.image(480, 270, 'prao4k');

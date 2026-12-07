@@ -20,13 +20,6 @@ export default class Tienda extends Phaser.Scene
 
     preload()
     {
-        //fondo y personaje de la tienda
-        this.load.image('tienda-fondo', 'assets/shop/fondotienda.png');
-        this.load.image('tienda-personaje', 'assets/shop/personajeTienda.png');
-
-        //imágenes de los objetos
-        this.load.image('tienda-izquierda', 'assets/shop/dadoIzq.png');
-        this.load.image('tienda-derecha', 'assets/shop/DadoDer.png');
 
         //cargo todos los fotogramas de la moneda
         for (let i = 1; i <= 6; i++)
@@ -97,7 +90,7 @@ export default class Tienda extends Phaser.Scene
             height * 0.88 / personaje.height
         ));
 
-        this.crearIndicadorVida();
+        variablesSingleton.crearIndicadorVida(this, '#ffffff');
 
         //este texto se muestra si no hay años o espacio suficiente
         this.mensaje = this.add.text(width / 2, height - 22, '', {
@@ -146,13 +139,6 @@ export default class Tienda extends Phaser.Scene
                 repeat: 3
             });
         }
-    }
-
-    crearIndicadorVida()
-    {
-        this.add.rectangle(20, 20, 320, 65, 0xf5e7d3).setOrigin(0);
-
-        variablesSingleton.crearIndicadorVida(this, '#000000');
     }
 
     crearObjeto(x, y, datos)

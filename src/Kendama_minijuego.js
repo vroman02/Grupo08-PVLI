@@ -10,17 +10,6 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.derrota = false;
     }
 
-    preload()
-    {
-        //precargo las imagenes
-        this.load.image('kendama', 'assets/minigames/Kendama/KendamaDani.png');
-        this.load.image('calle', 'assets/minigames/Kendama/Fondo_Japones.png');
-        this.load.image('fondoInfierno', 'assets/minigames/Kendama/infernus.jpg');
-        this.load.image('panelVictoria', 'assets/minigames/Kendama/panelVictoria.png');
-        this.load.image('imagenContador', 'assets/minigames/Profesor/ConejoReloj.jpg');
-        this.load.image('bolaKendama', 'assets/minigames/Kendama/bola.png');
-    }
-
     create()
     {
         //reinicio los estados del minijuego
@@ -329,29 +318,29 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         this.botonVolver = boton;
 
-        //contador del minijuego
-        this.textoTiempo = this.add.text(820, 0, String(this.tiempoMaximo), {
+        //Tiempo restante para responder
+        this.textoTiempo = this.add.text(855, 95, this.tiempoMaximo, {
             fontFamily: 'Isometra',
             fontSize: '40px',
             color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 70, y: 15 },
+            padding: { x: 22, y: 12 },
             align: 'right',
             wordWrap: { width: 700 }
         });
-
         this.textoTiempo.setDepth(10);
+        this.textoTiempo.setOrigin(0.5);
 
-        //imagen del reloj
-        this.imgContador = this.add.image(830, 17, 'imagenContador');
-        this.imgContador.setDisplaySize(40, 45);
-        this.imgContador.setOrigin(0, 0);
-        this.imgContador.setDepth(11);
+        this.fondoTiempo = this.add.rectangle(855, 95, 85, 60, 0xff0000);
+        this.fondoTiempo.setVisible(false);
+        this.fondoTiempo.setDepth(0);
 
-        this.escalaOriginalImgX = this.imgContador.scaleX;
-        this.escalaOriginalImgY = this.imgContador.scaleY;
+        //Creo reloj
+        this.imgContador = this.add.image(850, -30, 'reloj');
+        this.imgContador.setDisplaySize(150, 250);
+        this.imgContador.setOrigin(0.5, 0);
+        this.imgContador.setDepth(20);
 
-        variablesSingleton.crearIndicadorVida(this, '#ffffff');
+        variablesSingleton.crearIndicadorVida(this, '#000000');
     }
 
     iniciarTemporizador()
@@ -365,7 +354,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         this.textoTiempo.setText(String(this.tiempoRestante));
         this.textoTiempo.setColor('#000000');
-        this.textoTiempo.setBackgroundColor('#ffffff');
+        this.fondoTiempo.setVisible(false);
 
         this.temporizador = this.time.addEvent({
             delay: 1000,
@@ -392,7 +381,7 @@ export default class Kendama_minijuego extends Phaser.Scene
         {
             this.textoTiempo.setText("0");
             this.textoTiempo.setColor('#ffffff');
-            this.textoTiempo.setBackgroundColor('#ff0000');
+            this.fondoTiempo.setVisible(true);
 
             this.temporizador.remove();
 
@@ -425,13 +414,6 @@ export default class Kendama_minijuego extends Phaser.Scene
         }
 
         this.animacionLatido(this.textoTiempo, 1.2, 1.2, 200);
-
-        this.animacionLatido(
-            this.imgContador,
-            this.escalaOriginalImgX * 1.2,
-            this.escalaOriginalImgY * 1.2,
-            200
-        );
     }
 
     animacionLatido(objeto, escalaX, escalaY, duracion)
