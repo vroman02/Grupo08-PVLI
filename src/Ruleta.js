@@ -23,6 +23,9 @@ export default class Ruleta extends Phaser.Scene
         this.load.image('rojo', 'assets/apuestas/rojo.png');
         this.load.image('verde', 'assets/apuestas/verde.png');
         this.load.image('viñetaDaño', 'assets/minigames/Shooter/ViñetaDaño.png');
+
+        //sonidos 
+        this.load.audio('sonido-rule', 'assets/sounds/ruleta.mp3')
     }
 
     create()
@@ -105,6 +108,7 @@ export default class Ruleta extends Phaser.Scene
 
         flechadown.on('pointerdown', () => {
             if (this.girando) return;
+
             if (this.apuesta - 5 >= 0)
             {
                 this.apuesta -= 5;
@@ -238,6 +242,9 @@ export default class Ruleta extends Phaser.Scene
             {
                 return;
             }
+
+            //reproduzco el sonido de la rule
+            this.sound.play('sonido-rule', { volume: 0.5 });
 
             this.girando = true;
             variablesSingleton.modificarVida(-this.apuesta);

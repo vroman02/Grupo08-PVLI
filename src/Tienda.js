@@ -37,6 +37,9 @@ export default class Tienda extends Phaser.Scene
         //y las 2 caras de la moneda
         this.load.image('goldcoin-heads', 'assets/coin/goldcoin-heads.png');
         this.load.image('goldcoin-tails', 'assets/coin/goldcoin-tails.png');
+
+        //sonidos 
+        this.load.audio('sonido-compra', 'assets/sounds/compra.mp3')
     }
 
     create()
@@ -44,6 +47,9 @@ export default class Tienda extends Phaser.Scene
         //pongo la tienda por delante del tablero
         this.scene.bringToTop();
         this.cameras.main.setBackgroundColor('#241b18');
+
+        //muestro la tienda con el fundido
+        this.cameras.main.fadeIn(450, 0, 0, 0);
 
         const { width, height } = this.scale;
 
@@ -64,11 +70,18 @@ export default class Tienda extends Phaser.Scene
         }).setOrigin(1).setDepth(1).setInteractive({ useHandCursor: true });
 
         //reanudo el tablero que se quedó pausado al entrar y cierro la tienda
-        volver.once('pointerdown', () => {
-            this.leyenda?.ocultar();
+        volver.once('pointerdown', () =>
+        {
+            if (this.leyenda != null)
+            {
+                this.leyenda.ocultar();
+            }
+
             this.scene.stop();
             this.scene.resume('tablero-principal');
+            this.tablero.fundidoEntrada();
         });
+
 
         if (!this.tablero)
         {
@@ -251,6 +264,12 @@ export default class Tienda extends Phaser.Scene
         this.compraHecha = true;
         variablesSingleton.modificarVida(-objeto.precio);
 
+        //meto las particulaas al comprar, le paso tmb el id para que la paleta cambie en función del objeto (lo malo es q hay que ponerlas a mano)
+        this.crearParticulasCompra(objeto.imagen.x, objeto.imagen.y, objeto.id);
+
+        //reproduzco el sonido de compra
+        this.sound.play('sonido-compra', { volume: 0.5 });
+
         //oculto la leyenda y detengo el movimiento de ambos objetos
         this.leyenda.ocultar();
         this.izquierda.movimiento.stop();
@@ -296,6 +315,61 @@ export default class Tienda extends Phaser.Scene
 
         this.ponerEnGris(descartado.imagen);
     }
+
+
+    
+    crearParticulasCompra(x, y, idObjeto)
+    {
+        //selecciono los colores según el objeto
+        let colores = [0xffd700, 0xffaa00, 0xffffff];
+
+        if (idObjeto === 'dado-blanco')
+        {
+            colores = [0xffffff, 0x87cefa, 0x00bfff];
+        }
+        else if (idObjeto === 'dado-maldito')
+        {
+            colores = [0xff0000, 0x990000, 0xff6600];
+        }
+        else if (idObjeto === 'moneda-fortuna')
+        {
+            colores = [0xffd700, 0xffaa00, 0xffff66];
+        }
+
+        //creo la textura si todavía no existe
+        if (!this.textures.exists('particula-compra'))
+        {
+            const grafico = this.make.graphics({ x: 0, y: 0 });
+            grafico.fillStyle(0xffffff, 1);
+            grafico.fillCircle(4, 4, 4);
+            grafico.generateTexture('particula-compra', 8, 8);
+            grafico.destroy();
+        }
+
+        //creo las partículas con los colores elegidos
+        const particulas = this.add.particles(x, y, 'particula-compra', {
+            speed: { min: 80, max: 230 },
+            angle: { min: 0, max: 360 },
+            scale: { start: 1.5, end: 0 },
+            alpha: { start: 1, end: 0 },
+            lifespan: 650,
+            quantity: 25,
+            frequency: -1,
+            tint: colores
+        });
+
+        particulas.setDepth(100);
+        particulas.explode(25);
+
+        //elimino el efecto cuando termina
+        this.time.delayedCall(800, () => {
+            particulas.destroy();
+        });
+    }
+
+
+
+
 
     ponerEnGris(imagen)
     {

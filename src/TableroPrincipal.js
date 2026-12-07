@@ -393,13 +393,23 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
+       
         botonApuestas.on('pointerdown', () =>
         {
-            if (this.tirandoDado) return;
+            if (this.tirandoDado || this.transicionActiva)
+            {
+                return;
+            }
+
             this.cerrarInventario();
-            this.scene.launch('apuestas', { tablero: this });
-            this.scene.pause();
+
+            this.fundidoSalida(() =>
+            {
+                this.scene.launch('apuestas', { tablero: this });
+                this.scene.pause();
+            });
         });
+
 
         this.objetosHUD.push(botonApuestas);
 
@@ -431,13 +441,23 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
 
+       
         botonTienda.on('pointerdown', () =>
         {
-            if (this.tirandoDado) return;
+            if (this.tirandoDado || this.transicionActiva)
+            {
+                return;
+            }
+
             this.cerrarInventario();
-            this.scene.launch('tienda', { tablero: this });
-            this.scene.pause();
+
+            this.fundidoSalida(() =>
+            {
+                this.scene.launch('tienda', { tablero: this });
+                this.scene.pause();
+            });
         });
+
 
         this.objetosHUD.push(botonTienda);
 
@@ -1176,4 +1196,55 @@ export default class TableroPrincipal extends Phaser.Scene
             });
         });
     }
+
+
+
+    fundidoSalida(accion)
+    {
+        //evito varias transiciones simultáneas
+        if (this.transicionActiva)
+        {
+            return;
+        }
+
+        this.transicionActiva = true;
+
+        //oscurezco las dos cámaras del tablero
+        this.cameras.main.fadeOut(500, 0, 0, 0);
+        this.hudCam.fadeOut(500, 0, 0, 0);
+
+        //espero a que termine el fundido
+        this.cameras.main.once('camerafadeoutcomplete', () =>
+        {
+            accion();
+            this.transicionActiva = false;
+        });
+    }
+
+    fundidoEntrada()
+    {
+        //vuelvo a mostrar el tablero y la interfaz
+        this.cameras.main.fadeIn(450, 0, 0, 0);
+        this.hudCam.fadeIn(450, 0, 0, 0);
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

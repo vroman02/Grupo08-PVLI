@@ -7,6 +7,12 @@ export default class ZonaApuestas extends Phaser.Scene
         super({ key: 'apuestas' });
     }
 
+    init(datos = {})
+    {
+        //guardo la referencia al tablero principal
+        this.tablero = datos.tablero;
+    }
+
     preload()
     {
         this.load.image('muerte', 'assets/characters/Muerte.png');
@@ -20,6 +26,9 @@ export default class ZonaApuestas extends Phaser.Scene
 
     create()
     {
+        //muestro las apuestas con un fundido de entrada
+        this.cameras.main.fadeIn(550, 0, 0, 0);
+
         //Creo a la muerte
         const muerte = this.add.image(this.scale.width/2, this.scale.height/2 + 30, 'muerte');
         muerte.setDisplaySize(550, 550);
@@ -83,10 +92,13 @@ export default class ZonaApuestas extends Phaser.Scene
         }).setOrigin(1).setDepth(1).setInteractive({ useHandCursor: true });
 
         //reanudo el tablero que se quedó pausado al entrar
-        volver.once('pointerdown', () => {
+        volver.once('pointerdown', () =>
+        {
             this.scene.stop();
             this.scene.resume('tablero-principal');
+            this.tablero.fundidoEntrada();
         });
+
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }
