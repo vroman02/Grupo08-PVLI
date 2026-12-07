@@ -268,7 +268,7 @@ export default class Tienda extends Phaser.Scene
         this.crearParticulasCompra(objeto.imagen.x, objeto.imagen.y, objeto.id);
 
         //reproduzco el sonido de compra
-        this.sound.play('sonido-compra', { volume: 0.5 });
+        this.sound.play('sonido-compra', { volume: variablesSingleton.VolumenEfectos });
 
         //oculto la leyenda y detengo el movimiento de ambos objetos
         this.leyenda.ocultar();

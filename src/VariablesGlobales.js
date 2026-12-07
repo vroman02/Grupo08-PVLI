@@ -6,6 +6,9 @@
     jugadorActual = null;
     tableroActual = null;
     indicadoresVida = [];
+    //sonidos y música
+    VolumenMusica = 0.3;
+    VolumenEfectos = 0.8;
 
     crearIndicadorVida(scene, color)
     {

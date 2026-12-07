@@ -10,6 +10,10 @@ export default class Menu extends Phaser.Scene
     preload()
     {
 
+        //ahora mismo se precarga todo 2 veces pero lo dejo asi para debuggear luego lo quitamos
+
+        //lo comento x si luego hiciese falta pero ahora se cargan en la intro todos los recursos del menú
+        /* */
         //fuente
         this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
 
@@ -28,7 +32,12 @@ export default class Menu extends Phaser.Scene
 
         //CHARACTERS (Goku en nube quedaba bonico)
         this.load.image('personaje-principal', 'assets/characters/PlaceholderPersonajePrincipal.png');
+
+       
+
         
+        //sonidos
+        this.load.audio('musica-fondo', 'assets/sounds/balatro.mp3')
     }
 
     loadFont(name, url) 
@@ -43,6 +52,31 @@ export default class Menu extends Phaser.Scene
 
     create()
     {
+
+        //esto es para que desde opciones se aplique el volumen
+        if (this.game.musicaFondo == null)
+        {
+            this.game.musicaFondo = this.sound.add('musica-fondo', {loop: true, volume: variablesSingleton.VolumenMusica});
+        }
+
+        //inicio la música cuando el navegador permita reproducir audio
+        if (this.sound.locked)
+        {
+            this.sound.once('unlocked', () =>
+            {
+                if (!this.game.musicaFondo.isPlaying)
+                {
+                    this.game.musicaFondo.play();
+                }
+            });
+        }
+        else
+        {
+            if (!this.game.musicaFondo.isPlaying)
+            {
+                this.game.musicaFondo.play();
+            }
+        }
 
         console.log(Phaser.VERSION);
         //fondo amarillo para que destaque
@@ -126,52 +160,7 @@ export default class Menu extends Phaser.Scene
                 this.scene.start('escena-opciones');
         });
 
-        let textoInfierno = 'MODO INFIERNO: NO';
-        if (variablesSingleton.ModoInfierno) textoInfierno = 'MODO INFIERNO: SI';
         
-        //BOTON DE ACTIVAR MODO INFIERNO////////////
-        let botonModoInfierno = this.add.text(0, 400, textoInfierno, 
-        {
-        fontSize: '20px',
-        fontFamily: 'Isometra',
-        color: '#000000',
-        backgroundColor: '#d722bc',
-        padding: { x: 30, y: 15 },
-        align: 'center',
-        wordWrap: { width: 450 }
-        });
-
-        botonModoInfierno.setInteractive({ useHandCursor: true });
-
-        botonModoInfierno.on('pointerover', () => {
-            botonModoInfierno.setStyle({
-                color: '#ffffff',
-                backgroundColor: '#ed1170'
-            });
-        });
-
-        botonModoInfierno.on('pointerout', () => {
-                botonModoInfierno.setStyle({
-                    color: '#000000',
-                    backgroundColor: '#ffffff'
-                });
-            });
-
-        //salir
-        botonModoInfierno.on('pointerdown', () => 
-        {
-            if(!variablesSingleton.ModoInfierno)
-            {
-                variablesSingleton.ModoInfierno = true;
-                botonModoInfierno.setText('MODO INFIERNO: SI');
-            }
-            else
-            {
-                variablesSingleton.ModoInfierno = false;
-                botonModoInfierno.setText('MODO INFIERNO: NO');
-            }
-            console.log(`MODO INFIERNO ACTIVO: ${variablesSingleton.ModoInfierno}`);
-        });
         
         //BOTON DE CREDITOS////////////
 

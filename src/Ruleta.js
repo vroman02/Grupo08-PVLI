@@ -244,7 +244,7 @@ export default class Ruleta extends Phaser.Scene
             }
 
             //reproduzco el sonido de la rule
-            this.sound.play('sonido-rule', { volume: 0.5 });
+            this.sound.play('sonido-rule', { volume: variablesSingleton.VolumenEfectos });
 
             this.girando = true;
             variablesSingleton.modificarVida(-this.apuesta);

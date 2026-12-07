@@ -28,17 +28,21 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.derrota = false;
         this.temporizadorIniciado = false;
         this.temporizador = null;
-        this.primerLanzamientoSoltado = false;
+        this.arrastrandoBola = false;
+        this.puedeLanzar = true;
+        this.bolaEnVuelo = false;
 
-        //cooldown entre lanzamientos en segundos
+        //configuracion del lanzamiento
         this.cooldownLanzamiento = 0.5;
         this.ultimoLanzamiento = -this.cooldownLanzamiento;
+        this.velocidadHorizontalMaxima = 650;
+        this.fuerzaHorizontal = 5;
 
         //configuracion del balanceo en modo infierno
         this.velocidadBalanceo = 4;
         this.inclinacionMaxima = 14;
 
-        //establezco el tiempo segun la dificultad (en segundos tmb)
+        //establezco el tiempo segun la dificultad
         if (variablesSingleton.ModoInfierno)
         {
             this.tiempoMaximo = 9;
@@ -50,10 +54,10 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         this.tiempoRestante = this.tiempoMaximo;
 
-        //CONSTANTES
+        //constantes
         const RADIO_BOLA = 40;
-        const VELOCIDAD_BOLA = -600;
-        const GRAVEDAD = 550;
+        const VELOCIDAD_BOLA = -750;
+        const GRAVEDAD = 650;
 
         //selecciono el fondo segun el modo de juego
         let imagenFondo = 'calle';
@@ -79,19 +83,26 @@ export default class Kendama_minijuego extends Phaser.Scene
         //limites del mundo
         this.physics.world.setBounds(0, 0, this.scale.width, this.scale.height);
 
+        //creo la bola original con sus fisicas
+        this.bola = this.add.circle(650, 475, RADIO_BOLA, 0xff0000);
+        this.bola.setVisible(false);
 
-        this.bola = this.add.sprite(650, 475, 'bolaKendama');
-        this.bola.setDisplaySize(100, 100);
+        //imagen nueva que sigue a la bola original
+        this.imagenBola = this.add.image(650, 475, 'bolaKendama');
+        this.imagenBola.setDisplaySize(80, 80);
 
         //agujero de la bola
         this.agujero = this.add.circle(650, 445, 12, 0x000000);
 
-        //añado fisicas a la bola
+        //añado fisicas a la bola original
         this.physics.add.existing(this.bola);
 
-        this.bola.body.setBounce(0.6);
+        this.bola.body.setBounce(0.2);
         this.bola.body.setCollideWorldBounds(true);
         this.bola.body.setCircle(RADIO_BOLA);
+
+        //guardo la velocidad del lanzamiento
+        this.velocidadLanzamiento = VELOCIDAD_BOLA;
 
         //gravedad
         this.physics.world.gravity.y = GRAVEDAD;
@@ -100,59 +111,84 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.bola.body.setVelocity(0, 0);
         this.bola.body.setAllowGravity(false);
 
-        //al pulsar lanzo la bola
-        this.input.on('pointerdown', () => {
-
+        //solo lanzo si pulso encima de la bola y esta disponible
+        this.input.on('pointerdown', (pointer) =>
+        {
             if (this.victoria || this.derrota)
             {
                 return;
             }
 
-            //compruebo si ha pasado el cooldown en segundos
+            if (!this.puedeLanzar)
+            {
+                return;
+            }
+
+            //compruebo que el clic este dentro de la bola
+            const distancia = Phaser.Math.Distance.Between(
+                pointer.x,
+                pointer.y,
+                this.bola.x,
+                this.bola.y
+            );
+
+            if (distancia > RADIO_BOLA)
+            {
+                return;
+            }
+
+            //compruebo el cooldown
             if (this.time.now / 1000 - this.ultimoLanzamiento < this.cooldownLanzamiento)
             {
                 return;
             }
 
-            //guardo el instante del ultimo lanzamiento en segundos
+            this.arrastrandoBola = true;
+            this.puedeLanzar = false;
+            this.bolaEnVuelo = true;
             this.ultimoLanzamiento = this.time.now / 1000;
 
-            //inicio el contador en el primer lanzamiento
+            //inicio el contador con el primer lanzamiento
             if (!this.temporizadorIniciado)
             {
                 this.temporizadorIniciado = true;
                 this.iniciarTemporizador();
             }
 
+            //lanzo la bola
             this.bola.body.setAllowGravity(true);
-            this.bola.body.setVelocityY(VELOCIDAD_BOLA);
+            this.bola.body.setVelocityY(this.velocidadLanzamiento);
         });
 
-        //compruebo cuando se suelta el raton
-        this.input.on('pointerup', () => {
-
-            if (this.temporizadorIniciado)
-            {
-                this.primerLanzamientoSoltado = true;
-            }
+        //dejo de controlar la bola al soltar el raton
+        this.input.on('pointerup', () =>
+        {
+            this.arrastrandoBola = false;
         });
 
-        //movimiento horizontal de la bola
-        this.input.on('pointermove', (pointer) => {
-
+        //controlo ligeramente la direccion horizontal
+        this.input.on('pointermove', (pointer) =>
+        {
             if (this.victoria || this.derrota)
             {
                 return;
             }
 
-            if (!this.primerLanzamientoSoltado)
+            if (this.arrastrandoBola && pointer.isDown && this.bolaEnVuelo)
             {
-                return;
-            }
+                let velocidadX = (pointer.x - this.bola.x) * this.fuerzaHorizontal;
 
-            if (pointer.isDown)
-            {
-                this.bola.body.setVelocityX((pointer.x - this.bola.x) * 3);
+                //limito la velocidad horizontal
+                if (velocidadX > this.velocidadHorizontalMaxima)
+                {
+                    velocidadX = this.velocidadHorizontalMaxima;
+                }
+                else if (velocidadX < -this.velocidadHorizontalMaxima)
+                {
+                    velocidadX = -this.velocidadHorizontalMaxima;
+                }
+
+                this.bola.body.setVelocityX(velocidadX);
             }
         });
 
@@ -170,7 +206,7 @@ export default class Kendama_minijuego extends Phaser.Scene
                     20,
                     22,
                     0x00ff00,
-                    0.3
+                    0
                 );
 
                 this.physics.add.existing(segmento, true);
@@ -185,7 +221,7 @@ export default class Kendama_minijuego extends Phaser.Scene
             this.palo = this.add.rectangle(
                 450, 450,
                 20, 510,
-                0x00ff00, 0.3
+                0x00ff00, 0
             );
 
             this.physics.add.existing(this.palo, true);
@@ -224,20 +260,23 @@ export default class Kendama_minijuego extends Phaser.Scene
         boton.setInteractive({ useHandCursor: true });
         boton.setVisible(false);
 
-        boton.on('pointerover', () => {
+        boton.on('pointerover', () =>
+        {
             boton.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        boton.on('pointerout', () => {
+        boton.on('pointerout', () =>
+        {
             boton.setStyle({
                 color: '#000000', backgroundColor: '#ffffff'
             });
         });
 
-        boton.on('pointerdown', () => {
+        boton.on('pointerdown', () =>
+        {
             this.victoria = false;
             this.derrota = false;
             this.scene.start('selector-minigames');
@@ -247,8 +286,8 @@ export default class Kendama_minijuego extends Phaser.Scene
         this.physics.add.overlap(
             this.agujero,
             this.zonaCaptura,
-            () => {
-
+            () =>
+            {
                 if (this.victoria || this.derrota)
                 {
                     return;
@@ -256,6 +295,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
                 variablesSingleton.modificarVida(10);
                 this.victoria = true;
+                this.arrastrandoBola = false;
 
                 //detengo el temporizador
                 if (this.temporizador)
@@ -271,11 +311,14 @@ export default class Kendama_minijuego extends Phaser.Scene
                 this.textoTiempo.setVisible(false);
                 this.imgContador.setVisible(false);
 
-                //boton.setVisible(true);
-                if(variablesSingleton.MinijuegosDebug) boton.setVisible(true);
+                if (variablesSingleton.MinijuegosDebug)
+                {
+                    boton.setVisible(true);
+                }
                 else
                 {
-                    this.time.delayedCall(500, () => {
+                    this.time.delayedCall(500, () =>
+                    {
                         variablesSingleton.volverAlTablero(this);
                     });
                 }
@@ -286,7 +329,7 @@ export default class Kendama_minijuego extends Phaser.Scene
 
         this.botonVolver = boton;
 
-        //contador del minijuego de limpieza
+        //contador del minijuego
         this.textoTiempo = this.add.text(820, 0, String(this.tiempoMaximo), {
             fontFamily: 'Isometra',
             fontSize: '40px',
@@ -357,6 +400,7 @@ export default class Kendama_minijuego extends Phaser.Scene
             {
                 variablesSingleton.modificarVida(-15);
                 this.derrota = true;
+                this.arrastrandoBola = false;
 
                 //detengo la bola
                 this.bola.body.setVelocity(0, 0);
@@ -366,11 +410,14 @@ export default class Kendama_minijuego extends Phaser.Scene
                 //desactivo el agujero
                 this.agujero.body.setEnable(false);
 
-                //this.botonVolver.setVisible(true);
-                if(variablesSingleton.MinijuegosDebug) this.botonVolver.setVisible(true);
+                if (variablesSingleton.MinijuegosDebug)
+                {
+                    this.botonVolver.setVisible(true);
+                }
                 else
                 {
-                    this.time.delayedCall(500, () => {
+                    this.time.delayedCall(500, () =>
+                    {
                         variablesSingleton.volverAlTablero(this);
                     });
                 }
@@ -402,6 +449,26 @@ export default class Kendama_minijuego extends Phaser.Scene
     update(time, delta)
     {
         const BORDE_BOLA = -30;
+
+        //compruebo si la bola ha vuelto al suelo
+        if (this.bolaEnVuelo && !this.victoria && !this.derrota)
+        {
+            const suelo = this.physics.world.bounds.bottom;
+
+            if (this.bola.body.blocked.down ||
+                (this.bola.y >= suelo - 40 && this.bola.body.velocity.y >= 0))
+            {
+                this.bolaEnVuelo = false;
+                this.puedeLanzar = true;
+                this.arrastrandoBola = false;
+
+                //detengo el movimiento horizontal al aterrizar
+                this.bola.body.setVelocityX(0);
+            }
+        }
+
+        //sincronizo la imagen con la bola fisica
+        this.imagenBola.setPosition(this.bola.x, this.bola.y);
 
         //actualizo la posicion del agujero
         this.agujero.setPosition(this.bola.x, this.bola.y - BORDE_BOLA);
@@ -510,7 +577,8 @@ export default class Kendama_minijuego extends Phaser.Scene
         botonMenu.setDepth(101);
         botonMenu.setInteractive({ useHandCursor: true });
 
-        botonMenu.on('pointerdown', () => {
+        botonMenu.on('pointerdown', () =>
+        {
             this.bola.body.setVelocity(0, 0);
             this.bola.body.setAllowGravity(false);
             this.victoria = false;
