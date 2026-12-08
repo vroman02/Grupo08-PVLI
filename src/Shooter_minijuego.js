@@ -38,7 +38,7 @@ export default class Shooter_minijuego extends Phaser.Scene
 
     preload()
     {
-        this.load.image('fabrica', 'assets/minigames/Shooter/FondoFabrica.png');
+        this.load.image('fabrica', 'assets/minigames/Shooter/FondoShooter.png');
         this.load.image('pistola', 'assets/minigames/Shooter/pistola.png');
         this.load.image('mira', 'assets/minigames/Shooter/mira.png');
         this.load.spritesheet('pistolaAnimada', 'assets/minigames/Shooter/first_person_gun.png', {
@@ -69,8 +69,8 @@ export default class Shooter_minijuego extends Phaser.Scene
             this.input.setDefaultCursor('default');
         });
 
-        const fondo = this.add.image(480, 270, 'fabrica');
-        fondo.setDisplaySize(960, 740);
+        const fondo = this.add.image(this.scale.width/2, this.scale.height/2, 'fabrica');
+        fondo.setDisplaySize(this.scale.width, this.scale.height);
 
         //Crear la viñeta del efecto de daño
         /*

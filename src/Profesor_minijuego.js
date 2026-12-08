@@ -48,6 +48,10 @@ export default class Profesor_minijuego extends Phaser.Scene
 
     create()
     {
+        //Fondo
+        const fondoprofe = this.add.image(this.scale.width/2, this.scale.height/2, 'fondoprofe');
+        fondoprofe.setDisplaySize(this.scale.width, this.scale.height);
+
         //Lista de preguntas
         if(variablesSingleton.ModoInfierno) this.listaPreguntas = this.cache.json.get('ListaPreguntasInfierno');
         else this.listaPreguntas = this.cache.json.get('ListaDePreguntas');

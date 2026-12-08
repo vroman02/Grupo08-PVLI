@@ -101,7 +101,7 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('corazonUI', 'assets/CorazonTemp.png');
 
         //Shooter
-        this.load.image('fabrica', 'assets/minigames/Shooter/FondoFabrica.png');
+        this.load.image('fabrica', 'assets/minigames/Shooter/FondoShooter.png');
         this.load.image('pistola', 'assets/minigames/Shooter/pistola.png');
         this.load.image('mira', 'assets/minigames/Shooter/mira.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
@@ -115,6 +115,7 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('corazonUI', 'assets/CorazonTemp.png');
         this.load.json('ListaDePreguntas', 'archivos/ListaDePreguntas.json');
         this.load.json('ListaPreguntasInfierno', 'archivos/ListaPreguntasInfierno.json');
+        this.load.image('fondoprofe', 'assets/minigames/Profesor/FondoProfe.png');
 
         //Bomba (pistasBomba lo dejo fuera por el ?v=Date.now())
         this.load.image('Nuke', 'assets/minigames/Bomba/Nuke.png');
