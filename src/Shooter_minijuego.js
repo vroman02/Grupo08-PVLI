@@ -38,28 +38,7 @@ export default class Shooter_minijuego extends Phaser.Scene
 
     preload()
     {
-        this.load.image('fabrica', 'assets/minigames/Shooter/FondoShooter.png');
-        this.load.image('pistola', 'assets/minigames/Shooter/pistola.png');
-        this.load.image('mira', 'assets/minigames/Shooter/mira.png');
-        this.load.spritesheet('pistolaAnimada', 'assets/minigames/Shooter/first_person_gun.png', {
-            frameWidth: 180,
-            frameHeight: 180
-        });
-
-        //Enemigo
-        this.load.image('enemigo', 'assets/characters/DoctorMuerte.png');
-
-        //Enemigo con escudo
-        this.load.image('enemigoEscudo', 'assets/characters/Swat.png');
-
-        //Enemigo zigzag
-        this.load.image('enemigoZigzag', 'assets/characters/Frozono.png');
-
-        //Civil
-        this.load.image('civil', 'assets/characters/mamaCoco.png');
-
-        //Viñeta de recibir dañó
-        this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
+        
     }
 
     create()
@@ -106,8 +85,8 @@ export default class Shooter_minijuego extends Phaser.Scene
             });
         }
 
-        this.pistol = this.add.sprite(780, 315, 'pistolaAnimada');
-        this.pistol.setDisplaySize(360, 450);
+        this.pistol = this.add.sprite(815, 370, 'pistolaAnimada');
+        this.pistol.setDisplaySize(420, 530);
         //Para que se muestre por encima de todo
         this.pistol.setDepth(95); 
         

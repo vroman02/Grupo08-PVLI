@@ -28,7 +28,8 @@ export default class Menu extends Phaser.Scene
         this.load.image('tablero-normal', 'assets/backgrounds/TableroPlaceholderNormal.jpg');
         
         //Pantalla de carga
-        this.load.image('pCarga', 'assets/backgrounds/PantallaCarga.jpg');
+        this.load.image('pCarga1', 'assets/backgrounds/PantallaCarga.jpeg');
+        this.load.image('pCarga2', 'assets/backgrounds/PantallaCargaAlt.jpeg');
 
         //CHARACTERS (Goku en nube quedaba bonico)
         this.load.image('personaje-principal', 'assets/characters/PlaceholderPersonajePrincipal.png');

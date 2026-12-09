@@ -22,15 +22,20 @@ export default class PantallaCarga extends Phaser.Scene
 
     preload()
     {
-        let fondo = this.add.image(0, 0, 'pCarga');
-        fondo.setOrigin(0);
-        fondo.setDisplaySize(960, 540);
+        const Carga = Phaser.Math.Between(1, 2);
+
+        this.load.on('start', () => {
+            this.fondo = this.add.image(0, 0, `pCarga${Carga}`);
+            this.fondo.setOrigin(0);
+            this.fondo.setDisplaySize(960, 540);
+            this.fondo.setDepth(-1);
+        });
 
        //Título
         let textoCargando = this.add.text(30, 450, 'CARGANDO...', {
             fontSize: '30px',
             fontFamily: 'Isometra',
-            color: '#000000'
+            color: '#ffffff'
         });
 
         //Ancho máximo de la barra
@@ -105,7 +110,7 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('pistola', 'assets/minigames/Shooter/pistola.png');
         this.load.image('mira', 'assets/minigames/Shooter/mira.png');
         this.load.image('Mira', 'assets/minigames/Shooter/mira.png');
-        this.load.spritesheet('pistolaAnimada', 'assets/minigames/Shooter/first_person_gun.png', { frameWidth: 180, frameHeight: 180 });
+        this.load.spritesheet('pistolaAnimada', 'assets/minigames/Shooter/first_person_gun.png', { frameWidth: 400, frameHeight: 400 });
         this.load.image('viñetaDaño', 'assets/minigames/Shooter/Viñeta.png');
 
         //Profesor

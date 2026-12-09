@@ -180,7 +180,7 @@ export default class Profesor_minijuego extends Phaser.Scene
         this.fondoTiempo.setVisible(false);
         this.textoTiempo.setText(String(this.tiempoRestante));
         // Vuelve a negro al empezar
-        this.textoTiempo.setColor('#000000');
+        this.textoTiempo.setColor('#ffffff');
         this.preguntaActiva = true;
 
         //Da un tick cada 1s

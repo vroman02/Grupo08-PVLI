@@ -31,7 +31,7 @@ export default class ZonaApuestas extends Phaser.Scene
 
         //Creo a la muerte
         const muerte = this.add.image(this.scale.width/2, this.scale.height/2 + 30, 'muerte');
-        muerte.setDisplaySize(550, 550);
+        muerte.setDisplaySize(700, 600);
 
         //Animacion del fondo
         this.anims.create({

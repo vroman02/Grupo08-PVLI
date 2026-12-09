@@ -877,8 +877,12 @@ export default class TableroPrincipal extends Phaser.Scene
 
                     this.moverJugador(resultado);
                 });
+
+                variablesSingleton.modificarVida(-resultado);
+
             }
         });
+        
 
         //reutilizo el giro del dado original
         this.tweens.add({
@@ -906,7 +910,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
         if (opciones.length === 1)
         {
-             this.jugadorActual.posicion = opciones[0];
+            this.jugadorActual.posicion = opciones[0];
             this.actualizarPosicionJugador();
 
             this.time.delayedCall(300, () =>this.moverJugador(pasosRestantes - 1));
