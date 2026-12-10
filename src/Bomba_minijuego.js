@@ -159,7 +159,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.textoTimer = this.add.text(timerX, timerY, this.formatoTiempo(this.tiempoRestante), {
             fontFamily: 'Isometra',
             fontSize: '34px',
-            color: '#2a2a10'
+            color: '#ff0000'
         });
         this.textoTimer.setOrigin(0.5);
         this.textoTimer.setDepth(2);

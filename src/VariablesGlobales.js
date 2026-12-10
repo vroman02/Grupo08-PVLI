@@ -25,11 +25,17 @@
         });
         scene.textoVidaHUD.setDepth(100);
 
+        let colorTexto = '#ff0000';
+        if (this.jugadorActual !== null)
+        {
+            colorTexto = '#' + this.jugadorActual.color.toString(16).padStart(6, '0');
+        }
+
         //muestro los años que tiene el jugador al abrir la tienda
         scene.textoVida = scene.add.text(235, 50, String(vidaActual), {
             fontSize: '25px',
             fontFamily: 'Isometra',
-            color: '#fc3636'
+            color: colorTexto
         });
         scene.textoVida.setDepth(100);
 
@@ -113,10 +119,12 @@
         const vida = this.jugadorActual.esperanzaVida;
         const ancho = 200 * vida / 100;
         const colorBarra = this.jugadorActual.color;
+        const colorTexto = '#' + this.jugadorActual.color.toString(16).padStart(6, '0');
 
         this.indicadoresVida.forEach(indicador => 
         {
             indicador.texto.setText(String(vida));
+            indicador.texto.setColor(colorTexto); 
             indicador.barra.width = ancho;
             indicador.barra.fillColor = colorBarra;
         });
