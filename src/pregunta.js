@@ -87,6 +87,8 @@ export default class pregunta extends Phaser.GameObjects.Container
 
             this.listaRespuestas[i] = textoRespuesta;
 
+            textoRespuesta.tweenEscala = null;
+
             textoRespuesta.setInteractive({ useHandCursor: true });
 
             textoRespuesta.on('pointerover', () => {
@@ -95,11 +97,11 @@ export default class pregunta extends Phaser.GameObjects.Container
                     backgroundColor: '#83e5ee'
                 });
 
-                //Asegurar que no haya otra animación
-                scene.tweens.killTweensOf(textoRespuesta);
+                //Parar solo la animación de escala anterior
+                if (textoRespuesta.tweenEscala) textoRespuesta.tweenEscala.stop();
 
                 //Hacer el botón más grande
-                scene.tweens.add({
+                textoRespuesta.tweenEscala = scene.tweens.add({
                     targets: textoRespuesta,
                     scaleX: 1.1,
                     scaleY: 1.1,
@@ -114,11 +116,11 @@ export default class pregunta extends Phaser.GameObjects.Container
                     backgroundColor: '#ffffff'
                 });
 
-                //Quitar la animación anterior
-                scene.tweens.killTweensOf(textoRespuesta);
+                //Parar solo la animación de escala anterior
+                if (textoRespuesta.tweenEscala) textoRespuesta.tweenEscala.stop();
 
                 //Animación para volver a su tamaño original
-                scene.tweens.add({
+                textoRespuesta.tweenEscala = scene.tweens.add({
                     targets: textoRespuesta,
                     scaleX: 1,
                     scaleY: 1,

@@ -17,6 +17,7 @@ import Opciones from "./Opciones.js";
 import Ruleta from "./Ruleta.js";
 import PantallaCarga from "./PantallaCarga.js";
 import Intro from "./Intro.js";
+import Ruleta_Rusa from "./Ruleta_Rusa.js";
 
 //configuración del juego
 let config = {
@@ -32,13 +33,14 @@ let config = {
         fullscreenTarget: 'game'
     },
     scene: [
-        Intro,
         Menu,
+        Intro,
         PantallaCarga,
         TableroPrincipal,
         Tienda,
         ZonaApuestas,
         Ruleta,
+        Ruleta_Rusa,
         EscenaManolo,
         EscenaPrueba,
         Selector,

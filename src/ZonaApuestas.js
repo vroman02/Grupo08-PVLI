@@ -65,22 +65,41 @@ export default class ZonaApuestas extends Phaser.Scene
         });
 
         //Imagen de ruleta rusa (boton)
-        const ruletarusa = this.add.image(800, this.scale.height/2 + 50, 'Pistola')
+        const ruletarusa = this.add.image(800, this.scale.height/2 + 50, 'Pistola');
         ruletarusa.setDisplaySize(300,200);
-        ruletarusa.setInteractive({ useHandCursor: true });
         
+        if (variablesSingleton.jugadorActual && variablesSingleton.jugadorActual.ruletaRusaBloqueada)
+        {
+            // Si está bloqueada, la ponemos gris, sin interactividad y mostramos un cartel
+            ruletarusa.setTint(0x555555);
+            
+            this.add.text(800, this.scale.height/2 - 100, 'RULETA BLOQUEADA', {
+                fontFamily: 'Isometra',
+                fontSize: '20px',
+                align: 'center',
+                color: '#ff0000',
+                backgroundColor: '#000000cc',
+                padding: { x: 10, y: 5 },
+                wordWrap: { width: 350 }
+            }).setOrigin(0.5);
+        }
+        else
+        {
+            // Si no está bloqueada, funciona normal
+            ruletarusa.setInteractive({ useHandCursor: true });
+            
+            ruletarusa.on('pointerdown', () => {
+                this.scene.start('ruleta-rusa', { tablero: this.tablero });
+            });
 
-        ruletarusa.on('pointerdown', () => {
-            //Cargar escena ruleta rusa
-        });
+            ruletarusa.on('pointerover', () => {
+                ruletarusa.setDisplaySize(350, 250);
+            });
 
-         ruletarusa.on('pointerover', () => {
-            ruletarusa.setDisplaySize(350, 250);
-        });
-
-         ruletarusa.on('pointerout', () => {
-            ruletarusa.setDisplaySize(300, 200);
-        });
+            ruletarusa.on('pointerout', () => {
+                ruletarusa.setDisplaySize(300, 200);
+            });
+        }
 
         //botón volver
         const volver = this.add.text(this.scale.width - 24, this.scale.height - 20, 'VOLVER', {

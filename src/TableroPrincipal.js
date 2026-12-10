@@ -92,6 +92,9 @@ export default class TableroPrincipal extends Phaser.Scene
             this.arrastrando = false;
             ratonInicioX = 0;
             ratonInicioY = 0;
+
+            const sprite = this.jugadorActual.sprite;
+            this.cameras.main.centerOn(sprite.x, sprite.y);
             camaraInicioX = this.cameras.main.scrollX;
             camaraInicioY = this.cameras.main.scrollY;
 
@@ -574,6 +577,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.jugadorActual = this.jugadores[this.turnoActual];
         variablesSingleton.jugadorActual = this.jugadorActual;
+
+        this.jugadorActual.ruletaRusaBloqueada = false;
         
         variablesSingleton.actualizarIndicadoresVida();
         this.resaltarCasilla();
@@ -954,8 +959,9 @@ export default class TableroPrincipal extends Phaser.Scene
         }
         else
         {
-            //dado normal del 1 al 6
-            resultado = Phaser.Math.Between(1, 6);
+            //dado normal del 1 al 6 sin el 4
+            const carasNormal = [1, 2, 3, 5, 6];
+            resultado = Phaser.Utils.Array.GetRandom(carasNormal);
         }
 
         const NUM_CAMBIOS_CARA = 20;
@@ -981,9 +987,22 @@ export default class TableroPrincipal extends Phaser.Scene
                 {
                     cambios = nuevoCambio;
 
-                    this.dado.setTexture(
-                        'dado' + Phaser.Math.Between(1, dadoEspecial ? 3 : 6)
-                    );
+                     let caraAleatoria;
+                    if (dadoEspecial)
+                    {
+                        caraAleatoria = Phaser.Math.Between(1, 3);
+                    }
+                    else if (arriesgar)
+                    {
+                        caraAleatoria = Phaser.Math.Between(1, 6);
+                    }
+                    else
+                    {
+                        // 🆕 dado normal: animación sin 4
+                        caraAleatoria = Phaser.Utils.Array.GetRandom([1, 2, 3, 5, 6]);
+                    }
+
+                    this.dado.setTexture('dado' + caraAleatoria);
                 }
             },
 
@@ -1317,16 +1336,16 @@ export default class TableroPrincipal extends Phaser.Scene
                 moneda.setTexture('goldcoin-heads');
                 resultado = 'CARA: +' + cantidad + ' AÑOS';
                 color = '#108510';
+                variablesSingleton.modificarVida(cantidad);
             }
             else
             {
                 moneda.setTexture('goldcoin-tails');
                 cantidad = -cantidad;
-                resultado = 'CRUZ: ' + cantidad + ' AÑOS';
+                resultado = 'CRUZ: +' + cantidad + ' AÑOS';
                 color = '#ff4444';
             }
 
-            variablesSingleton.modificarVida(cantidad);
             this.jugadorActual.inventario.eliminarObjeto(indice);
 
             const texto = this.add.text(480, 370, resultado, {

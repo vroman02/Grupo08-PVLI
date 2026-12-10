@@ -73,6 +73,12 @@
             scene.efectoDaño.setDisplaySize(scene.scale.width, scene.scale.height);
             scene.efectoDaño.setAlpha(0);
             scene.efectoDaño.setDepth(150);
+
+            //Si existe una cámara para objetos de ui (tablero) se mete en esa
+            if (Array.isArray(scene.objetosHUD))
+            {
+                scene.objetosHUD.push(scene.efectoDaño);
+            }
         }
     }
 
