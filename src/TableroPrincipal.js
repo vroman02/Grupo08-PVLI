@@ -175,25 +175,66 @@ export default class TableroPrincipal extends Phaser.Scene
         //Tipo: 0 blanco, 1 verde, 2 rojo, 3 final, 4 negro, 5 azul, 6 morado
         const colores = [0xffffff, 0x00ff00, 0xff0000, 0xffff00, 0x000000, 0x0000ff, 0x800080];
 
-        const lineas = this.add.graphics();
-        lineas.lineStyle(2, 0x555555, 0.7);
-        lineas.setDepth(-1);
-        this.objetosMundo.push(lineas);
-
         this.nodos.forEach(casilla =>
         {
             casilla.siguientes.forEach(i =>
             {
                 const sig = this.nodos[i];
-                lineas.lineBetween(casilla.x, casilla.y, sig.x, sig.y);
+                
+                //Calcular el punto medio para colocar la imagen
+                const midX = (casilla.x + sig.x) / 2;
+                const midY = (casilla.y + sig.y) / 2;
+                
+                //Calcular la distancia y el ángulo entre las dos casillas
+                const distancia = Phaser.Math.Distance.Between(casilla.x, casilla.y, sig.x, sig.y);
+                const angulo = Phaser.Math.Angle.Between(casilla.x, casilla.y, sig.x, sig.y);
+
+                const union = this.add.image(midX, midY, 'unionCasillas');
+                
+                union.setDisplaySize(distancia, tamano);
+                union.setRotation(angulo);
+                union.setDepth(-1);
+                
+                this.objetosMundo.push(union);
             });
         });
 
+        const texturasCasillas = {
+            0: null,    //Como de momento no existe, se queda como rectángulo blanco
+            1: 'casilla-minijuego',
+            2: 'casilla-calavera',
+            3: 'casilla-minijuego',
+            4: null,    //Como de momento no existe, se queda como rectángulo negro
+            5: null,    //Como de momento no existe, se queda como rectángulo azul
+            6: null //Como de momento no existe, se queda como rectángulo morado
+        };
+
         this.nodos.forEach(casilla =>
         {
-            casilla.rectangle = this.add.rectangle(
-                casilla.x, casilla.y, tamano, tamano, colores[casilla.tipo]
-            );
+            let textura = texturasCasillas[casilla.tipo];
+
+            if (casilla.siguientes && casilla.siguientes.length > 1)
+            {
+                textura = 'casilla-eleccion';
+            }
+
+            let objetoCasilla;
+
+            if (textura)
+            {
+                //Si tiene textura, usamos la imagen
+                objetoCasilla = this.add.image(casilla.x, casilla.y, textura);
+                objetoCasilla.setDisplaySize(tamano, tamano);
+            }
+            else
+            {
+                //Si no tiene textura o no es un cruce, se queda como el rectángulo original
+                objetoCasilla = this.add.rectangle(
+                    casilla.x, casilla.y, tamano, tamano, colores[casilla.tipo]
+                );
+            }
+            
+            casilla.rectangle = objetoCasilla;
             this.objetosMundo.push(casilla.rectangle);
         });
 

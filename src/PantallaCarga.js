@@ -86,6 +86,10 @@ export default class PantallaCarga extends Phaser.Scene
         this.load.image('dado5', 'assets/dice/5.png');
         this.load.image('dado6', 'assets/dice/6.png');
         this.load.image('moneda-destino', 'assets/coin/goldcoin-1.png');
+        this.load.image('casilla-calavera', 'assets/tablero/CasillaPerderVida.png'); 
+        this.load.image('casilla-minijuego', 'assets/tablero/CasillaMinijuego.png');         
+        this.load.image('unionCasillas', 'assets/tablero/UnionCasillas.png');       
+        this.load.image('casilla-eleccion', 'assets/tablero/CasillaEleccion.png');
 
         //Monedas (tienda y tablero)
         for (let i = 1; i <= 6; i++)
