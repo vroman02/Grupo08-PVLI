@@ -12,7 +12,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     preload()
     {
-        const TABLERO_DEBUG = true;
+        const TABLERO_DEBUG = false;
 
         //imagen personaje
         this.load.image('personaje-lateral', 'assets/characters/PersonajeLateral.png');
@@ -38,6 +38,7 @@ export default class TableroPrincipal extends Phaser.Scene
         else
         {
             this.numTableroElegido = Phaser.Math.Between(1, 5);
+            console.log(this.numTableroElegido);
             this.load.json('tableroData', `tableros/tablero-${this.numTableroElegido}.json`);
         }
     }
@@ -171,7 +172,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
         //dibujar casillas
         const tamano = 45;
-        const colores = [0xffffff, 0x00ff00, 0xff0000, 0xffff00];
+        //Tipo: 0 blanco, 1 verde, 2 rojo, 3 final, 4 negro, 5 azul, 6 morado
+        const colores = [0xffffff, 0x00ff00, 0xff0000, 0xffff00, 0x000000, 0x0000ff, 0x800080];
 
         const lineas = this.add.graphics();
         lineas.lineStyle(2, 0x555555, 0.7);
@@ -612,11 +614,14 @@ export default class TableroPrincipal extends Phaser.Scene
         });
     }
 
-    comprobarCasillaJugador(tipo)
+    comprobarCasillaJugador(tipo, casilla)
     {
         if (tipo == 1) return this.casillaMinijuego();
         else if (tipo == 2) return this.casillaPerderVida();
         else if (tipo == 3) return this.casillaGanar();
+        else if (tipo == 4) return this.casillaRetroceso();
+        else if (tipo == 5) return this.casillaPareja(casilla);
+        else if (tipo == 6) return this.casillaIntercambio();
 
         return false;
     }
@@ -750,6 +755,110 @@ export default class TableroPrincipal extends Phaser.Scene
         return true;
     }
 
+    casillaRetroceso()
+    {
+        this.jugadorActual.posicion = 0;
+        this.actualizarPosicionJugador();
+
+        const textoVuelta = this.add.text(480, 200, '¡VUELTA AL INICIO!', {
+            fontSize: '40px',
+            fontFamily: 'Isometra',
+            color: '#ffffff',
+            backgroundColor: '#000000',
+            padding: { x: 20, y: 10 }
+        });
+        textoVuelta.setOrigin(0.5);
+        textoVuelta.setDepth(100);
+        this.objetosHUD.push(textoVuelta);
+        this.cameras.main.ignore(textoVuelta);
+
+        this.tweens.add({
+            targets: textoVuelta,
+            y: 150,
+            alpha: 0,
+            duration: 1500,
+            ease: 'Cubic.easeOut',
+            onComplete: () => textoVuelta.destroy()
+        });
+
+        this.time.delayedCall(1000, () => this.cambiarTurno());
+        return true;
+    }
+
+    casillaPareja(casilla)
+    {
+        if (casilla.pareja !== undefined)
+        {
+            this.jugadorActual.posicion = casilla.pareja;
+            this.actualizarPosicionJugador();
+        }
+
+        const textoPareja = this.add.text(480, 200, '¡TELETRANSPORTE!', {
+            fontSize: '40px',
+            fontFamily: 'Isometra',
+            color: '#ffffff',
+            backgroundColor: '#0000ff',
+            padding: { x: 20, y: 10 }
+        });
+        textoPareja.setOrigin(0.5);
+        textoPareja.setDepth(100);
+        this.objetosHUD.push(textoPareja);
+        this.cameras.main.ignore(textoPareja);
+
+        this.tweens.add({
+            targets: textoPareja,
+            y: 150,
+            alpha: 0,
+            duration: 1500,
+            ease: 'Cubic.easeOut',
+            onComplete: () => textoPareja.destroy()
+        });
+
+        this.time.delayedCall(1000, () => this.cambiarTurno());
+        return true;
+    }
+
+    casillaIntercambio()
+    {
+        //Calcular el índice del otro jugador
+        const indiceOtro = (this.turnoActual + 1) % this.jugadores.length;
+        const otroJugador = this.jugadores[indiceOtro];
+
+        //Intercambiar posiciones
+        const posTemp = this.jugadorActual.posicion;
+        this.jugadorActual.posicion = otroJugador.posicion;
+        otroJugador.posicion = posTemp;
+
+        //Actualizar los sprites de ambos
+        this.actualizarPosicionJugador();
+        const casillaOtro = this.nodos[otroJugador.posicion];
+        otroJugador.sprite.setPosition(casillaOtro.x, casillaOtro.y);
+
+        const textoIntercambio = this.add.text(480, 200, '¡INTERCAMBIO!', {
+            fontSize: '40px',
+            fontFamily: 'Isometra',
+            color: '#ffffff',
+            backgroundColor: '#800080',
+            padding: { x: 20, y: 10 }
+        });
+        textoIntercambio.setOrigin(0.5);
+        textoIntercambio.setDepth(100);
+        this.objetosHUD.push(textoIntercambio);
+        this.cameras.main.ignore(textoIntercambio);
+
+        this.tweens.add({
+            targets: textoIntercambio,
+            y: 150,
+            alpha: 0,
+            duration: 1500,
+            ease: 'Cubic.easeOut',
+            onComplete: () => textoIntercambio.destroy()
+        });
+
+        this.time.delayedCall(1000, () => this.cambiarTurno());
+        return true;
+    }
+
     //oculto el arriesga dado cuando se activa el modo infierno
     ocultarArriesgaDado()
     {
@@ -878,11 +987,10 @@ export default class TableroPrincipal extends Phaser.Scene
                     this.moverJugador(resultado);
                 });
 
+                //cada tirada consume años de vida según el resultado
                 variablesSingleton.modificarVida(-resultado);
-
             }
         });
-        
 
         //reutilizo el giro del dado original
         this.tweens.add({
@@ -899,7 +1007,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
         if (pasosRestantes <= 0 || casillaActual.tipo === 3 || casillaActual.siguientes.length === 0)
         {
-            const bloqueado = this.comprobarCasillaJugador(casillaActual.tipo);
+            const bloqueado = this.comprobarCasillaJugador(casillaActual.tipo, casillaActual);
 
             if (!bloqueado) this.time.delayedCall(800, () => this.cambiarTurno());
 
@@ -1201,8 +1309,6 @@ export default class TableroPrincipal extends Phaser.Scene
         });
     }
 
-
-
     fundidoSalida(accion)
     {
         //evito varias transiciones simultáneas
@@ -1231,24 +1337,4 @@ export default class TableroPrincipal extends Phaser.Scene
         this.cameras.main.fadeIn(450, 0, 0, 0);
         this.hudCam.fadeIn(450, 0, 0, 0);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
