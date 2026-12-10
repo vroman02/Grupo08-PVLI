@@ -129,7 +129,7 @@ export default class PantallaCarga extends Phaser.Scene
         //Bomba (pistasBomba lo dejo fuera por el ?v=Date.now())
         this.load.image('Nuke', 'assets/minigames/Bomba/Nuke.png');
         this.load.image('mesa', 'assets/minigames/Bomba/Mesa_Herramientas.png');
-        this.load.image('cables', 'assets/minigames/Bomba/sprite_sheet.png');
+        this.load.image('cables', 'assets/minigames/Bomba/spritesheet (7).png');
         this.load.image('pista', 'assets/minigames/Bomba/PistasBomba.png');
         this.load.image('tijeras', 'assets/minigames/Bomba/sprite_sheetTijera.png');
         this.load.image('manga1', 'assets/minigames/Bomba/Pagina1Comienzo.jpg');

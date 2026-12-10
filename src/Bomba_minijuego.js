@@ -27,23 +27,35 @@ export default class Bomba_minijuego extends Phaser.Scene
         fondo.setDisplaySize(W, H);
         fondo.setDepth(0);
         
-        //Imagen de la bomba -> MAS GRANDE y en el CENTRO de la escena
-        const BOMBA_W = 960;
-        const BOMBA_H = 720;
-        const bomba = this.add.image(W / 2, H / 2, 'Nuke');
+        //Imagen de la bomba (PNG de 6173x2622, la bomba entera) -> se amplia y se centra en el COMPARTIMENTO de los cables
+        //BOMBA_W/H = tamaño en pantalla (mantiene la proporcion 6173:2622). Mas grande = mas zoom
+        const BOMBA_W = 1980;
+        const BOMBA_H = 841;
+
+        //FOCO = punto de la imagen de la bomba (en pixeles del PNG) que queda en el CENTRO de la pantalla (centro del compartimento)
+        const FOCO = { x: 2623, y: 1262 };
+
+        //Con pixelArt:true la imagen sale pixelada al reducirla tanto; se usa filtro suave (igual que el manga y los iconos)
+        this.textures.get('Nuke').setFilter(Phaser.Textures.FilterMode.LINEAR);
+        this.textures.get('cables').setFilter(Phaser.Textures.FilterMode.LINEAR);
+        this.textures.get('pista').setFilter(Phaser.Textures.FilterMode.LINEAR);
+
+        const bomba = this.add.image(0, 0, 'Nuke');
         bomba.setDisplaySize(BOMBA_W, BOMBA_H);
+        bomba.setPosition(W / 2 - FOCO.x * bomba.scaleX + BOMBA_W / 2, H / 2 - FOCO.y * bomba.scaleY + BOMBA_H / 2);
         bomba.setDepth(1);
 
         //CABLES. Buscado en google el como hacer el array para los cables
         //x1/x2/y/w/h = recorte REAL del sprite sheet (NO tocar: si se cambian, el frame sale transparente)
-        //nx/ny = esquina INFERIOR-IZQUIERDA del cable sobre la imagen de la bomba (800x600), medida del PNG de referencia
+        //nx/ny = esquina INFERIOR-IZQUIERDA del cable sobre la imagen de la bomba (en pixeles del PNG de 6173x2622), medida del PNG de referencia
         //        (ahi los cables ya estan separados). Cambiando nx/ny se mueve/separa cada cable
+        //El sprite sheet (3428x925) tiene los cables a la MISMA escala que la bomba. Columna izquierda = entero (x1), columna derecha = cortado (x2 = x1 + 875)
         const ESCALA = bomba.scaleX;         //los cables van a la misma escala que la bomba
         const cablesData = [
-            { color: 'rojo',     x1: 305, x2: 1105, y: 236,  w: 116, h: 76, nx: 305, ny: 312 },
-            { color: 'amarillo', x1: 293, x2: 1093, y: 837,  w: 127, h: 85, nx: 293, ny: 322 },
-            { color: 'verde',    x1: 281, x2: 1081, y: 1437, w: 140, h: 97, nx: 281, ny: 334 },
-            { color: 'azul',     x1: 281, x2: 1081, y: 2120, w: 137, h: 30, nx: 281, ny: 350 }
+            { color: 'rojo',     x1: 80, x2: 955,  y: 339, w: 680, h: 70, nx: 2284, ny: 1189 },
+            { color: 'amarillo', x1: 66, x2: 941,  y: 758, w: 708, h: 92, nx: 2270, ny: 1630 },
+            { color: 'verde',    x1: 67, x2: 942,  y: 112, w: 707, h: 62, nx: 2271, ny: 954  },
+            { color: 'azul',     x1: 78, x2: 953,  y: 533, w: 682, h: 88, nx: 2282, ny: 1401 }
         ];
 
         //Esquina superior-izquierda de la imagen de la bomba en pantalla
@@ -134,12 +146,12 @@ export default class Bomba_minijuego extends Phaser.Scene
         this.juegoActivo = false;
         this.perdido = false;
 
-        //TIMER en la pantalla verde de la bomba (PANTALLA = medida sobre la imagen de 800x600: x 329-419, y 240-290)
+        //TIMER en la pantalla verde de la bomba (PANTALLA = medida sobre el PNG de la bomba de 6173x2622: x 2395-2836, y 568-779)
         this.tiempoRestante = TIEMPO_TOTAL;
         if (variablesSingleton.ModoInfierno) {
             this.tiempoRestante = TIEMPO_INFIERNO;
         }
-        const PANTALLA = { x: 329, y: 240, w: 91, h: 51 };
+        const PANTALLA = { x: 2395, y: 568, w: 442, h: 212 };
         const timerX = bombaX0 + (PANTALLA.x + PANTALLA.w / 2) * ESCALA;
         const timerY = bombaY0 + (PANTALLA.y + PANTALLA.h / 2) * ESCALA;
         this.timerY = timerY;
@@ -175,22 +187,22 @@ export default class Bomba_minijuego extends Phaser.Scene
 
         const textoPista = this.sacarPista(this.cablePista);
 
-        //Pista: al empezar se ve pegada abajo; pasados unos segundos baja en linea recta (sin aceleracion)
-        //Va pegada al borde INFERIOR de la pantalla (los brazos salen por abajo) como en el boceto
-        const ESCALA_PAPEL = 1;
-        const papel = this.add.image(W / 2, H, 'pista');
+        //Pista: al empezar se ve sobre la bomba (los brazos salen por abajo); pasados unos segundos baja en linea recta (sin aceleracion)
+        //El PNG del papel tiene el MISMO lienzo que el de la bomba (6173x2622): va en la misma posicion y a la misma escala, asi encaja como en el boceto
+        const ESCALA_PAPEL = ESCALA;
+        const papel = this.add.image(bombaX0 + BOMBA_W / 2, bombaY0 + BOMBA_H, 'pista');
         papel.setOrigin(0.5, 1);
         papel.setScale(ESCALA_PAPEL);
 
         //SetDepth es para poner cosas por encima
         //El texto de la pista va sobre el papel, DENTRO del hueco libre (sin tapar las manos).
-        //HUECO = rectangulo libre medido en pixeles de la imagen PistasBomba.png (593x280): x/y = esquina sup-izq
-        const HUECO = { x: 204, y: 26, w: 198, h: 200 };
+        //HUECO = rectangulo libre medido en pixeles de la imagen del papel (6173x2622): x/y = esquina sup-izq (entre los dos pulgares)
+        const HUECO = { x: 2150, y: 780, w: 1250, h: 1000 };
         const hx = papel.x - papel.displayWidth / 2 + (HUECO.x + HUECO.w / 2) * ESCALA_PAPEL;
         const arribaPapel = papel.y - papel.displayHeight;
 
         //ICONO arriba del hueco: tijeras con tick (SI cortar) o con X (NO cortar). Filtro suave para que no salga pixelado
-        const ALTO_ICONO = 50;
+        const ALTO_ICONO = 190;           //en pixeles del PNG del papel (190 * ESCALA = unos 60 px en pantalla)
         this.textures.get('pistaSi').setFilter(Phaser.Textures.FilterMode.LINEAR);
         this.textures.get('pistaNo').setFilter(Phaser.Textures.FilterMode.LINEAR);
 
@@ -203,7 +215,7 @@ export default class Bomba_minijuego extends Phaser.Scene
         icono.setScale((ALTO_ICONO * ESCALA_PAPEL) / icono.height);
 
         //El texto va debajo del icono, dentro del resto del hueco
-        const ZONA_TEXTO = { y: HUECO.y + ALTO_ICONO + 6, h: HUECO.h - ALTO_ICONO - 6 };
+        const ZONA_TEXTO = { y: HUECO.y + ALTO_ICONO + 20, h: HUECO.h - ALTO_ICONO - 20 };
         const hy = arribaPapel + (ZONA_TEXTO.y + ZONA_TEXTO.h / 2) * ESCALA_PAPEL;
 
         const texto = this.add.text(hx, hy, textoPista, {
