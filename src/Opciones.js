@@ -11,25 +11,38 @@ export default class Opciones extends Phaser.Scene
     preload()
     {
         //cargo el fondo de opciones
-        this.load.image('FondoOpciones', 'assets/backgrounds/FondoOpciones.png');
+        this.load.image('FondoOpciones', 'assets/menu/FondoJapones.png');
     }
 
     create()
     {
         //fondo
         const fondo = this.add.image(480, 270, 'FondoOpciones');
-        fondo.setDisplaySize(960, 540);
+        fondo.setDisplaySize(1050, 600);
 
-        //panel semitransparente
+       //movimiento suave del fondo
+        this.tweens.add({
+            targets: fondo,
+            x: 500,
+            y: 280,
+            scale: fondo.scaleX * 1.03,
+            duration: 6000,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
+
+
+        //panel semitransparente a la derecha
         const panel = this.add.rectangle(
-            480, 275,
-            550, 430,
+            690, 275,
+            510, 430,
             0x000000,
             0.65
         );
 
-        //título
-        this.add.text(480, 110, 'OPCIONES', {
+        //titulo
+        this.add.text(690, 95, 'OPCIONES', {
             fontFamily: 'Isometra',
             fontSize: '48px',
             color: '#ffffff',
@@ -37,8 +50,8 @@ export default class Opciones extends Phaser.Scene
             strokeThickness: 5
         }).setOrigin(0.5);
 
-        //slider de música
-        this.crearSlider(480, 220, 'MÚSICA', variablesSingleton.VolumenMusica, (valor) =>
+        //slider de musica
+        this.crearSlider(660, 205, 'MÚSICA', variablesSingleton.VolumenMusica, (valor) =>
         {
             variablesSingleton.VolumenMusica = valor;
 
@@ -49,13 +62,13 @@ export default class Opciones extends Phaser.Scene
         });
 
         //slider de efectos
-        this.crearSlider(480, 320, 'EFECTOS', variablesSingleton.VolumenEfectos, (valor) =>
+        this.crearSlider(660, 305, 'EFECTOS', variablesSingleton.VolumenEfectos, (valor) =>
         {
             variablesSingleton.VolumenEfectos = valor;
         });
 
         //texto de pantalla completa
-        this.add.text(480, 390, 'PANTALLA COMPLETA', {
+        this.add.text(690, 385, 'PANTALLA COMPLETA', {
             fontFamily: 'Isometra',
             fontSize: '24px',
             color: '#ffffff',
@@ -63,8 +76,8 @@ export default class Opciones extends Phaser.Scene
             strokeThickness: 4
         }).setOrigin(0.5);
 
-        //botón de pantalla completa
-        const botonPantalla = this.add.text(480, 430, '⛶', {
+        //boton de pantalla completa
+        const botonPantalla = this.add.text(690, 430, '⛶', {
             fontFamily: 'Arial',
             fontSize: '32px',
             color: '#ffffff',
@@ -74,7 +87,7 @@ export default class Opciones extends Phaser.Scene
 
         botonPantalla.setInteractive({ useHandCursor: true });
 
-        //actualizo el símbolo del botón
+        //actualizo el simbolo del boton
         const actualizarBoton = () =>
         {
             if (this.scale.isFullscreen)
@@ -102,7 +115,7 @@ export default class Opciones extends Phaser.Scene
             }
         });
 
-        //actualizo el botón al cambiar de modo
+        //actualizo el boton al cambiar de modo
         this.scale.on('fullscreenchange', actualizarBoton);
 
         //elimino el evento al cerrar la escena
@@ -111,9 +124,9 @@ export default class Opciones extends Phaser.Scene
             this.scale.off('fullscreenchange', actualizarBoton);
         });
 
-        //botón volver
-        const boton = this.add.text(750, 475, 'VOLVER', {
-            fontSize: '30px',
+        //boton volver
+        const boton = this.add.text(15, 15, 'VOLVER', {
+            fontSize: '20px',
             fontFamily: 'Isometra',
             color: '#90beff',
             backgroundColor: '#ffffff',
@@ -143,41 +156,48 @@ export default class Opciones extends Phaser.Scene
             this.scene.start('menu-principal');
         });
 
+        //modo infierno
         let textoInfierno = 'MODO INFIERNO: NO';
-        if (variablesSingleton.ModoInfierno) textoInfierno = 'MODO INFIERNO: SI';
-        
-        //BOTON DE ACTIVAR MODO INFIERNO////////////
-        let botonModoInfierno = this.add.text(0, 400, textoInfierno, 
+
+        if (variablesSingleton.ModoInfierno)
         {
-        fontSize: '20px',
-        fontFamily: 'Isometra',
-        color: '#000000',
-        backgroundColor: '#d722bc',
-        padding: { x: 30, y: 15 },
-        align: 'center',
-        wordWrap: { width: 450 }
+            textoInfierno = 'MODO INFIERNO: SI';
+        }
+
+        //boton de activar modo infierno a la izquierda
+        let botonModoInfierno = this.add.text(160, 400, textoInfierno,
+        {
+            fontSize: '20px',
+            fontFamily: 'Isometra',
+            color: '#000000',
+            backgroundColor: '#d722bc',
+            padding: { x: 30, y: 15 },
+            align: 'center',
+            wordWrap: { width: 450 }
         });
 
+        botonModoInfierno.setOrigin(0.5);
         botonModoInfierno.setInteractive({ useHandCursor: true });
 
-        botonModoInfierno.on('pointerover', () => {
+        botonModoInfierno.on('pointerover', () =>
+        {
             botonModoInfierno.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#ed1170'
             });
         });
 
-        botonModoInfierno.on('pointerout', () => {
-                botonModoInfierno.setStyle({
-                    color: '#000000',
-                    backgroundColor: '#ffffff'
-                });
-            });
-
-        //salir
-        botonModoInfierno.on('pointerdown', () => 
+        botonModoInfierno.on('pointerout', () =>
         {
-            if(!variablesSingleton.ModoInfierno)
+            botonModoInfierno.setStyle({
+                color: '#000000',
+                backgroundColor: '#ffffff'
+            });
+        });
+
+        botonModoInfierno.on('pointerdown', () =>
+        {
+            if (!variablesSingleton.ModoInfierno)
             {
                 variablesSingleton.ModoInfierno = true;
                 botonModoInfierno.setText('MODO INFIERNO: SI');
@@ -187,37 +207,40 @@ export default class Opciones extends Phaser.Scene
                 variablesSingleton.ModoInfierno = false;
                 botonModoInfierno.setText('MODO INFIERNO: NO');
             }
+
             console.log(`MODO INFIERNO ACTIVO: ${variablesSingleton.ModoInfierno}`);
         });
 
-
-         //BOTON DE Selector de minijuegos////////////
-        let botonSelector = this.add.text(810, 60, 'MINIJUEGOS', {
-        fontSize: '30px',
-        fontFamily: 'Isometra',
-        color: '#000000',
-        backgroundColor: '#ffffff',
-        padding: { x: 20, y: 12 }
+        //boton selector de minijuegos a la izquierda
+        let botonSelector = this.add.text(140, 300, 'MINIJUEGOS', {
+            fontSize: '30px',
+            fontFamily: 'Isometra',
+            color: '#000000',
+            backgroundColor: '#ffffff',
+            padding: { x: 20, y: 12 }
         });
 
         botonSelector.setOrigin(0.5);
         botonSelector.setInteractive({ useHandCursor: true });
 
-        botonSelector.on('pointerover', () => {
+        botonSelector.on('pointerover', () =>
+        {
             botonSelector.setStyle({
                 color: '#ffffff',
                 backgroundColor: '#2274d7'
             });
         });
 
-        botonSelector.on('pointerout', () => {
+        botonSelector.on('pointerout', () =>
+        {
             botonSelector.setStyle({
                 color: '#000000',
                 backgroundColor: '#ffffff'
             });
         });
 
-        botonSelector.on('pointerdown', () => {
+        botonSelector.on('pointerdown', () =>
+        {
             this.scene.start('pantalla-carga', { destino: 'selector-minigames' });
         });
     }
@@ -247,7 +270,7 @@ export default class Opciones extends Phaser.Scene
             0x83e5ee
         ).setOrigin(0, 0.5);
 
-        //círculo que se arrastra
+        //circulo que se arrastra
         const circulo = this.add.circle(
             x - ancho / 2 + ancho * volumenInicial,
             y,

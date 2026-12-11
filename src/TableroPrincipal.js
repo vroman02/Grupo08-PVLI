@@ -21,6 +21,9 @@ export default class TableroPrincipal extends Phaser.Scene
         //fuente isometra
         this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
 
+        //fondo del tablero
+        this.load.image('fondo-tablero', 'assets/backgrounds/FondoTablero.png');
+
         //caras dado
         this.load.image('dado1', 'assets/dice/1.png');
         this.load.image('dado2', 'assets/dice/2.png');
@@ -60,7 +63,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     create()
     {
-        this.cameras.main.setBackgroundColor('#99c9f0');
+        this.cameras.main.setBackgroundColor('#ffffff');
         this.input.mouse.disableContextMenu();
 
         //segunda cámara para que no se mueva el hud
@@ -114,6 +117,30 @@ export default class TableroPrincipal extends Phaser.Scene
         //inicializar tablero
         const data = this.cache.json.get('tableroData');
         this.nodos = structuredClone(data.nodos);
+
+        //calculo los limites reales del tablero
+        const posicionesX = this.nodos.map(nodo => nodo.x);
+        const posicionesY = this.nodos.map(nodo => nodo.y);
+
+        const minX = Math.min(...posicionesX);
+        const maxX = Math.max(...posicionesX);
+        const minY = Math.min(...posicionesY);
+        const maxY = Math.max(...posicionesY);
+
+        //centro del tablero generado
+        const centroX = (minX + maxX) / 2;
+        const centroY = (minY + maxY) / 2;
+
+        //creo el fondo centrado en el tablero
+        const fondoTablero = this.add.image(centroX, centroY, 'fondo-tablero');
+
+        fondoTablero.setDisplaySize(
+            maxX - minX + 800,
+            maxY - minY + 800
+        );
+
+        fondoTablero.setDepth(-10);
+        this.objetosMundo.push(fondoTablero);
 
         const LIMITE_X_MIN = -2500;
         const LIMITE_X_MAX = 5000;

@@ -7,7 +7,7 @@ export default class Creditos extends Phaser.Scene
 
     preload()
     {
-        this.load.image('FondoPirata', 'assets/backgrounds/pirataEsqueleto.webp');
+        this.load.image('FondoPirata', 'assets/menu/FondoJapones.png');
         this.load.image('MarcosTedin', 'assets/creditos/MarcosTedin.png');
         this.load.image('MarcosSolano', 'assets/creditos/MarcosSolano.png');
         this.load.image('Dani', 'assets/creditos/Dani.png');
@@ -17,7 +17,19 @@ export default class Creditos extends Phaser.Scene
     create()
     {
         const fondo = this.add.image(480, 270, 'FondoPirata');
-        fondo.setDisplaySize(960, 540);
+        fondo.setDisplaySize(1050, 600);
+
+        //movimiento suave del fondo
+        this.tweens.add({
+            targets: fondo,
+            x: 500,
+            y: 280,
+            scale: fondo.scaleX * 1.03,
+            duration: 6000,
+            yoyo: true,
+            repeat: -1,
+            ease: 'Sine.easeInOut'
+        });
 
         this.imagenMarcosTedin = this.add.image(150, 250, 'MarcosTedin');
         this.imagenMarcosTedin.setDisplaySize(150, 150);

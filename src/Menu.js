@@ -41,6 +41,10 @@ export default class Menu extends Phaser.Scene
 
 
 
+        //botones
+        this.load.image('btn-jugar', 'assets/menu/BotonJugar.png');
+        this.load.image('btn-opciones', 'assets/menu/BotonOpciones.png');
+        this.load.image('btn-creditos', 'assets/menu/BotonCreditos.png');
        
 
         
@@ -148,7 +152,7 @@ export default class Menu extends Phaser.Scene
 
 
         //luna con forma de ruleta
-        const luna = this.add.image(700, 145, 'luna-menu');
+        const luna = this.add.image(810, 135, 'luna-menu');
         luna.setDisplaySize(242, 240);
         luna.setDepth(4);
 
@@ -220,105 +224,95 @@ export default class Menu extends Phaser.Scene
 
         //BOTONES////////////
 
-        //Botón Jugar
-        let boton = this.add.text(625, 320, 'JUGAR', {
-        fontFamily: 'Isometra',
-        fontSize: '20px',
-        //esta fuente la he pillado de x ahí porque la default es horrible
-        color: '#90beff',
-        backgroundColor: '#ffffff',
-        padding: { x: 30, y: 15 }
-        });
+        //funcion para crear los botones con imageeeeen
+        const crearBoton = (x, y, imagen, ancho, alto, accion) =>
+        {
+            let boton = this.add.image(x, y, imagen);
 
-        boton.setOrigin(0.5);
-        //boton.setInteractive({ useHandCursor: true });
-        boton.setInteractive( new Phaser.Geom.Rectangle(0, 0, boton.width, boton.height),Phaser.Geom.Rectangle.Contains);
+            boton.setDisplaySize(ancho, alto);
+            boton.setDepth(7);
+            boton.setInteractive({ useHandCursor: true });
 
-        boton.on('pointerover', () => {
-            boton.setStyle({
-                color: '#ffffff',
-                backgroundColor: '#83e5ee'
-            });
-        });
+            const escalaX = boton.scaleX;
+            const escalaY = boton.scaleY;
 
-        boton.on('pointerout', () => {
-                boton.setStyle({
-                    color: '#000000',
-                    backgroundColor: '#ffffff'
+            //copia roja para superponer el tinte
+            const tinte = this.add.image(x, y, imagen);
+
+            tinte.setDisplaySize(ancho, alto);
+            tinte.setDepth(8);
+            tinte.setTint(0xff0000);
+            tinte.setAlpha(0);
+
+            //cuando el raton entra
+            boton.on('pointerover', () =>
+            {
+                this.tweens.killTweensOf(boton);
+                this.tweens.killTweensOf(tinte);
+
+                this.tweens.add({
+                    targets: [boton, tinte],
+                    scaleX: escalaX * 1.08,
+                    scaleY: escalaY * 1.08,
+                    duration: 200,
+                    ease: 'Sine.easeOut'
+                });
+
+                this.tweens.add({
+                    targets: tinte,
+                    alpha: 0.6,
+                    duration: 200,
+                    ease: 'Sine.easeOut'
                 });
             });
 
-        boton.on('pointerdown', () => {
+            //cuando el raton sale
+            boton.on('pointerout', () =>
+            {
+                this.tweens.killTweensOf(boton);
+                this.tweens.killTweensOf(tinte);
+
+                this.tweens.add({
+                    targets: [boton, tinte],
+                    scaleX: escalaX,
+                    scaleY: escalaY,
+                    duration: 200,
+                    ease: 'Sine.easeOut'
+                });
+
+                this.tweens.add({
+                    targets: tinte,
+                    alpha: 0,
+                    duration: 200,
+                    ease: 'Sine.easeOut'
+                });
+            });
+
+            //accion al pulsar
+            boton.on('pointerdown', accion);
+
+            return boton;
+        };
+
+
+
+        //boton jugar
+        const boton = crearBoton(800, 380, 'btn-jugar', 400, 130, () =>
+        {
             this.scene.start('pantalla-carga', { destino: 'tablero-principal' });
         });
 
-        
-        //BOTON DE OCPIONES////////////
-
-        let botonOpciones = this.add.text(785, 400, 'OPCIONES', {
-        fontSize: '20px',
-        fontFamily: 'Isometra',
-        color: '#000000',
-        backgroundColor: '#2274d7',
-        padding: { x: 30, y: 15 }
+        //boton opciones
+        const botonOpciones = crearBoton(185, 500, 'btn-opciones', 400, 150, () =>
+        {
+            this.scene.start('escena-opciones');
         });
 
-        botonOpciones.setOrigin(0.5);
-        botonOpciones.setInteractive({ useHandCursor: true });
-
-        botonOpciones.on('pointerover', () => {
-            botonOpciones.setStyle({
-                color: '#ffffff',
-                backgroundColor: '#2274d7'
-            });
+        //boton creditos
+        const botonCredits = crearBoton(860, 470, 'btn-creditos', 250, 75, () =>
+        {
+            this.scene.start('escena-creditos');
         });
-
-        botonOpciones.on('pointerout', () => {
-                botonOpciones.setStyle({
-                    color: '#000000',
-                    backgroundColor: '#ffffff'
-                });
-            });
-
-        //esto es para cuando has pulsado, aqui teneis q vincular vuestras escenas @marcos @victor
-        botonOpciones.on('pointerdown', () => {
-                this.scene.start('escena-opciones');
-        });
-
-        
-        
-        //BOTON DE CREDITOS////////////
-
-        let botonCredits = this.add.text(785, 480, 'CREDITOS', {
-        fontSize: '20px',
-        fontFamily: 'Isometra',
-        color: '#000000',
-        backgroundColor: '#22bcd7',
-        padding: { x: 30, y: 15 }
-        });
-
-        botonCredits.setOrigin(0.5);
-        botonCredits.setInteractive({ useHandCursor: true });
-
-        botonCredits.on('pointerover', () => {
-            botonCredits.setStyle({
-                color: '#ffffff',
-                backgroundColor: '#000000'
-            });
-        });
-
-        botonCredits.on('pointerout', () => {
-                botonCredits.setStyle({
-                    color: '#000000',
-                    backgroundColor: '#ffffff'
-                });
-            });
-
-        //salir
-        botonCredits.on('pointerdown', () => {
-                this.scene.start('escena-creditos');
-            });
-
 
 
         //PANEL DE JUGAR (selector de escenas)////////////
