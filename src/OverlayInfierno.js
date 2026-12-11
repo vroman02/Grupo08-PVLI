@@ -1,3 +1,4 @@
+
 import { variablesSingleton } from './VariablesGlobales.js';
 
 export default class OverlayInfierno extends Phaser.Scene
@@ -9,11 +10,12 @@ export default class OverlayInfierno extends Phaser.Scene
 
     preload()
     {
-        this.load.image('fuego-overlay', 'assets/images/OverlayInfierno.png');
+        this.load.image(
+            'fuego-overlay',
+            'assets/images/OverlayInfierno.png'
+        );
     }
 
-
-   
     create()
     {
         const centroX = this.scale.width / 2;
@@ -31,7 +33,9 @@ export default class OverlayInfierno extends Phaser.Scene
             this.scale.height * 1.1
         );
 
-        this.fuego.setAlpha(0.08);
+        //estado inicial segun el modo infierno
+        this.fuego.setAlpha(0.15);
+        this.fuego.setVisible(variablesSingleton.ModoInfierno);
 
         //movimiento suave y continuo
         this.tweens.add({
@@ -44,10 +48,10 @@ export default class OverlayInfierno extends Phaser.Scene
             ease: 'Sine.easeInOut'
         });
 
-        //opacidad entre 8% y 25
+        //opacidad entre 15% y 40%
         this.tweens.add({
             targets: this.fuego,
-            alpha: 0.25,
+            alpha: 0.4,
             duration: 850,
             yoyo: true,
             repeat: -1,
@@ -55,15 +59,15 @@ export default class OverlayInfierno extends Phaser.Scene
         });
     }
 
-
     update()
     {
-        if (!variablesSingleton.ModoInfierno)
-        {
-            this.scene.stop();
-            return;
-        }
+        //muestro u oculto el fuego automaticamente
+        this.fuego.setVisible(variablesSingleton.ModoInfierno);
 
-        this.scene.bringToTop();
+        //mantengo el overlay por encima de todas las escenas
+        if (variablesSingleton.ModoInfierno)
+        {
+            this.scene.bringToTop();
+        }
     }
 }

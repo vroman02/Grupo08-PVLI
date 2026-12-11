@@ -13,19 +13,41 @@ export default class Intro extends Phaser.Scene
         this.load.image('logo-phaser', 'assets/intro/logo-phaser.png');
 
         //precargo los recursos del menú x que si no  se queda pillado
-        this.load.image('Fondo', 'assets/backgrounds/FondoMenu.jpg');
-        this.load.video('logo-vivo3D', 'assets/menu/logo3D.webm');
+        this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
 
+        //cosas del fondo para ell parallax
+        this.load.image('Fondo', 'assets/menu/FondoJapones.png');
+        this.load.image('luna-menu', 'assets/menu/Luna.png');
+        this.load.image('nubes', 'assets/menu/Nubes.png');
+        this.load.image('agua-menu', 'assets/menu/Agua.png');
+        this.load.image('blanco-menu', 'assets/menu/Blanco.png');
+        this.load.image('montana-menu', 'assets/menu/Montana.png');
+        this.load.image('nubes2', 'assets/menu/Nubes2.png');
+        this.load.image('nubes3', 'assets/menu/Nubes3.png');
+
+
+        //esto es para cargar imágenes y recursos
+        this.load.video('logo-vivo3D','assets/menu/logo3D.webm');
+
+        //BACKGROUNDS (Tableros del Mario Party)
         this.load.image('tablero-infierno', 'assets/backgrounds/TableroPlaceholderInfierno.jpeg');
         this.load.image('tablero-normal', 'assets/backgrounds/TableroPlaceholderNormal.jpg');
+        
+        //Pantalla de carga
+        this.load.image('pCarga1', 'assets/backgrounds/PantallaCarga.jpeg');
+        this.load.image('pCarga2', 'assets/backgrounds/PantallaCargaAlt.jpeg');
 
-        this.load.image('pCarga', 'assets/backgrounds/PantallaCarga.jpg');
-        this.load.image('personaje-principal', 'assets/characters/PlaceholderPersonajePrincipal.png');
 
-        this.load.audio('musica-fondo', 'assets/sounds/balatro.mp3');
 
-        //cargo la fuente del menú
-        this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
+        //botones
+        this.load.image('btn-jugar', 'assets/menu/BotonJugar.png');
+        this.load.image('btn-opciones', 'assets/menu/BotonOpciones.png');
+        this.load.image('btn-creditos', 'assets/menu/BotonCreditos.png');
+       
+
+        
+        //sonidos
+        this.load.audio('musica-fondo', 'assets/sounds/balatro.mp3')
     }
 
     loadFont(name, url)

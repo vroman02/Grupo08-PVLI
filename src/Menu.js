@@ -71,6 +71,12 @@ export default class Menu extends Phaser.Scene
             this.game.musicaFondo = this.sound.add('musica-fondo', {loop: true, volume: variablesSingleton.VolumenMusica});
         }
 
+        //inicio el overlay una sola vez
+        if (!this.scene.isActive('overlay-infierno'))
+        {
+            this.scene.launch('overlay-infierno');
+        }
+
         //inicio la música cuando el navegador permita reproducir audio
         if (this.sound.locked)
         {
