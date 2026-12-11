@@ -190,7 +190,7 @@ export default class Tienda extends Phaser.Scene
         const etiqueta = this.add.text(x, y - 65, `${precio} años`, {
             fontFamily: 'Isometra',
             fontSize: '24px',
-            color: '#ffffff'
+            color: '#ff0000'
         }).setOrigin(0.5);
 
         //guardo los datos del objeto junto a su imagen y etiqueta
