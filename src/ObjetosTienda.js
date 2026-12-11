@@ -20,12 +20,12 @@ const OBJETOS_TIENDA = [
 {
     id: 'moneda-fortuna',
     nombre: 'Moneda',
-    descripcion: '50% de ganar 20 años y 50% de perderlos.',
+    descripcion: '50% de ganar 40 años y 50% de no hacer nada.',
     textura: 'goldcoin-heads',
     precio: 20,
     tipo: 'consumible',
     efecto: 'moneda',
-    cantidad: 20
+    cantidad: 40
 }
 ];
 

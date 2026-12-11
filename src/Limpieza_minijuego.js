@@ -1,3 +1,4 @@
+
 import Esponja from "./Limpieza_esponja.js";
 import { variablesSingleton } from "./VariablesGlobales.js";
 
@@ -7,6 +8,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
     constructor() {
             super({ key: 'limpieza-minigame' });
             this.numeroGrafiti = 0;
+            this.grafitisDisponibles = [];
         }
 
     preload()
@@ -26,8 +28,21 @@ export default class Limpieza_minijuego extends Phaser.Scene
     create()
     {
         //Elegimos un graffiti al azar y guardamos su clave
-        this.NUM_GRAFFITIS = 15;
-        this.graffitiActual = Phaser.Math.Between(1, this.NUM_GRAFFITIS);
+        this.NUM_GRAFFITIS = 8;
+
+        //creo una lista nueva cuando se agotan los grafitis
+        if (this.grafitisDisponibles.length == 0)
+        {
+            for (let i = 1; i <= this.NUM_GRAFFITIS; i++)
+            {
+                this.grafitisDisponibles.push(i);
+            }
+
+            Phaser.Utils.Array.Shuffle(this.grafitisDisponibles);
+        }
+
+        //saco un grafiti sin repetir
+        this.graffitiActual = this.grafitisDisponibles.pop();
         this.claveGraffiti = 'graffiti-' + this.graffitiActual;
 
         //Imagen del fondo
@@ -44,6 +59,24 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.mascara.render();
         graffiti.enableFilters().filters.external.addMask(this.mascara);
         this.mascara.setVisible(false);
+
+        //duplico el grafiti y lo tiño de naranja
+        this.graffitiResaltado = this.add.image(
+            graffiti.x,
+            graffiti.y,
+            this.claveGraffiti
+        );
+
+        this.graffitiResaltado.setDisplaySize(840, 540);
+        this.graffitiResaltado.setTint(0xff8800).setTintMode(Phaser.TintModes.FILL);
+        this.graffitiResaltado.setAlpha(0.5);
+
+        //uso la misma máscara de limpieza
+        this.graffitiResaltado.enableFilters().filters.external.addMask(this.mascara);
+        this.graffitiResaltado.setVisible(false);
+
+        //tecla para mostrar la suciedad restante
+        this.teclaK = this.input.keyboard.addKey('K');
 
         // Rejilla de puntos donde hay pintura (alfa del grafitti > 0).
         // Se usan los píxeles reales de la imagen para no contar las zonas transparentes.
@@ -77,6 +110,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
             const limpio = 1 - this.manchas.length / this.totalManchas;
             this.textoProgreso.setText(`${Math.floor(limpio * 100)}%`);
 
+
             // 97% y no 100%: nadie llega a cada píxel de los bordes
             if (limpio >= 0.999) 
             {
@@ -88,6 +122,14 @@ export default class Limpieza_minijuego extends Phaser.Scene
                 //this.boton.setVisible(true);
                 //this.events.emit('limpieza-completa');  // o this.scene.start(...)
             }
+
+             //texto de ayuda para resaltar la suciedad
+        this.add.text(30, 510, 'MANTEN K PARA VER LA SUCIEDAD', {
+            fontFamily: 'Isometra',
+            fontSize: '16px',
+            color: '#ffffff'
+        }).setOrigin(0, 1).setAlpha(0.7).setDepth(100);
+
         });
 
         //Imagen de la esponja
@@ -161,6 +203,18 @@ export default class Limpieza_minijuego extends Phaser.Scene
     update()
     {
         this.espon.update();
+
+        //muestro el grafiti resaltado mientras pulso K
+        if (this.teclaK.isDown && !this.terminado)
+        {
+            this.graffitiResaltado.setVisible(true);
+            console.log("K FUNCIONA");
+        }
+        else
+        {
+            this.graffitiResaltado.setVisible(false);
+        }
+
         if (this.terminado && !this.once)
         {
             this.once = true;
