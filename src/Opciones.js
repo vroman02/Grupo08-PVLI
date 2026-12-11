@@ -267,7 +267,7 @@ export default class Opciones extends Phaser.Scene
             y,
             ancho * volumenInicial,
             12,
-            0x83e5ee
+            0x8B0000
         ).setOrigin(0, 0.5);
 
         //circulo que se arrastra
