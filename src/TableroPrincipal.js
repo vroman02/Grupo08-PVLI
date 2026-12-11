@@ -63,6 +63,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
     create()
     {
+        console.log('MODO INFIERNO:', variablesSingleton.ModoInfierno);
+
         this.cameras.main.setBackgroundColor('#ffffff');
         this.input.mouse.disableContextMenu();
 
@@ -580,6 +582,30 @@ export default class TableroPrincipal extends Phaser.Scene
         //asignar qué dibuja cada cámara
         this.cameras.main.ignore(this.objetosHUD);
         this.hudCam.ignore(this.objetosMundo);
+
+        if (variablesSingleton.ModoInfierno)
+        {
+            if (!this.scene.isActive('overlay-infierno'))
+            {
+                this.scene.launch('overlay-infierno');
+            }
+
+            this.scene.bringToTop('overlay-infierno');
+        }
+
+
+
+        if (variablesSingleton.ModoInfierno)
+        {
+            console.log('ACTIVANDO OVERLAY INFERNAL');
+
+            if (!this.scene.isActive('overlay-infierno'))
+            {
+                this.scene.launch('overlay-infierno');
+            }
+
+            this.scene.bringToTop('overlay-infierno');
+        }
     }
 
     obtenerJugadorActual()

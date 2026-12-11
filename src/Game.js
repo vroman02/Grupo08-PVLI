@@ -17,6 +17,7 @@ import Opciones from "./Opciones.js";
 import Ruleta from "./Ruleta.js";
 import PantallaCarga from "./PantallaCarga.js";
 import Intro from "./Intro.js";
+import OverlayInfierno from './OverlayInfierno.js';
 
 //configuración del juego
 let config = {
@@ -34,6 +35,7 @@ let config = {
     scene: [
         Menu,
         Intro,
+        OverlayInfierno,
         PantallaCarga,
         TableroPrincipal,
         Tienda,
