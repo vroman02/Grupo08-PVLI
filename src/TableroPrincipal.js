@@ -46,7 +46,7 @@ export default class TableroPrincipal extends Phaser.Scene
         }
         else if(TABLERO_PREDEFINIDO)
         {
-            this.load.json('tableroData', 'tableros/tablero-3.json');
+            this.load.json('tableroData', 'tableros/tablero-DEMO.json');
         }
         else
         {
@@ -261,13 +261,13 @@ export default class TableroPrincipal extends Phaser.Scene
         });
 
         const texturasCasillas = {
-            0: null,    //Como de momento no existe, se queda como rectángulo blanco
+            0: 'casilla-vacia',
             1: 'casilla-minijuego',
             2: 'casilla-calavera',
-            3: null,    //Como de momento no existe, se queda como rectángulo amarillo
-            4: null,    //Como de momento no existe, se queda como rectángulo negro
-            5: null,    //Como de momento no existe, se queda como rectángulo azul
-            6: null //Como de momento no existe, se queda como rectángulo morado
+            3: 'casilla-victoria',
+            4: 'casilla-retroceso',
+            5: 'casilla-pareja',
+            6: 'casilla-intercambio'
         };
 
         this.nodos.forEach(casilla =>
@@ -286,6 +286,16 @@ export default class TableroPrincipal extends Phaser.Scene
                 //Si tiene textura, usamos la imagen
                 objetoCasilla = this.add.image(casilla.x, casilla.y, textura);
                 objetoCasilla.setDisplaySize(tamano, tamano);
+
+                if (casilla.tipo === 0 && casilla.siguientes && casilla.siguientes.length === 1)
+                {
+                    const sig = this.nodos[casilla.siguientes[0]];
+                    const angulo = Phaser.Math.Angle.Between(
+                        casilla.x, casilla.y,
+                        sig.x, sig.y
+                    );
+                    objetoCasilla.setRotation(angulo);
+                }
             }
             else
             {
