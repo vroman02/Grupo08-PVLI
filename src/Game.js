@@ -34,8 +34,8 @@ let config = {
         fullscreenTarget: 'game'
     },
     scene: [
-        Intro,
         Menu,
+        Intro,
         OverlayInfierno,
         PantallaCarga,
         TableroPrincipal,

@@ -16,13 +16,17 @@ export default class TableroPrincipal extends Phaser.Scene
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
-        this.load.image('personaje-lateral', 'assets/characters/PersonajeLateral.png');
+        this.load.spritesheet('jugador', 'assets/characters/jugador.png', {
+            frameWidth: 256,
+            frameHeight: 384
+        });
 
         //fuente isometra
         this.loadFont('Isometra', 'assets/fonts/Isometra-Regular.ttf');
 
         //fondo del tablero
         this.load.image('fondo-tablero', 'assets/backgrounds/FondoTablero.png');
+        
 
         //caras dado
         this.load.image('dado1', 'assets/dice/1.png');
@@ -290,10 +294,42 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.tintesJugador = [0xff8888, 0x8888ff];
 
+         //animaciones del jugador
+        this.anims.create({
+            key: 'caminar-izquierda',
+            frames: this.anims.generateFrameNumbers('jugador', {
+                start: 0,
+                end: 4
+            }),
+            frameRate: 5,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'caminar-frente',
+            frames: this.anims.generateFrameNumbers('jugador', {
+                start: 5,
+                end: 9
+            }),
+            frameRate: 5,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'caminar-derecha',
+            frames: this.anims.generateFrameNumbers('jugador', {
+                start: 10,
+                end: 14
+            }),
+            frameRate: 5,
+            repeat: -1
+        });
+
         this.jugadores.forEach((jugador, index) => 
         {
-            jugador.sprite = this.add.image(casillaInicio.x, casillaInicio.y, 'personaje-lateral');
-            jugador.sprite.setDisplaySize(80, 80);
+            jugador.sprite = this.add.sprite(casillaInicio.x, casillaInicio.y, 'jugador');
+            jugador.sprite.play('caminar-frente');
+            jugador.sprite.setDisplaySize(35, 52);
             jugador.sprite.setDepth(1);
             jugador.sprite.setTint(this.tintesJugador[index]);
             this.objetosMundo.push(jugador.sprite);
@@ -606,6 +642,9 @@ export default class TableroPrincipal extends Phaser.Scene
 
             this.scene.bringToTop('overlay-infierno');
         }
+
+       
+
     }
 
     obtenerJugadorActual()
@@ -1182,8 +1221,24 @@ export default class TableroPrincipal extends Phaser.Scene
     actualizarPosicionJugador()
     {
         const casilla = this.nodos[this.jugadorActual.posicion];
+        const sprite = this.jugadorActual.sprite;
 
-        this.jugadorActual.sprite.setPosition(casilla.x, casilla.y);
+        const diferenciaX = casilla.x - sprite.x;
+        const diferenciaY = casilla.y - sprite.y;
+
+        if (Math.abs(diferenciaX) > Math.abs(diferenciaY))
+        {
+            if (diferenciaX > 0)
+                sprite.play('caminar-derecha', true);
+            else
+                sprite.play('caminar-izquierda', true);
+        }
+        else
+        {
+            sprite.play('caminar-frente', true);
+        }
+
+        sprite.setPosition(casilla.x, casilla.y);
         this.resaltarCasilla();
 
         if (!this.arrastrando)
