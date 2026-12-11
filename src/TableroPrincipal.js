@@ -108,6 +108,9 @@ export default class TableroPrincipal extends Phaser.Scene
             ratonInicioX = 0;
             ratonInicioY = 0;
 
+            const zoomMin = this.calcularZoomMinimo();
+            if (this.cameras.main.zoom < zoomMin) this.cameras.main.setZoom(zoomMin);
+
             const sprite = this.jugadorActual.sprite;
             this.cameras.main.centerOn(sprite.x, sprite.y);
             camaraInicioX = this.cameras.main.scrollX;
@@ -162,17 +165,13 @@ export default class TableroPrincipal extends Phaser.Scene
         fondoTablero.setDepth(-10);
         this.objetosMundo.push(fondoTablero);
 
-        const LIMITE_X_MIN = -2500;
-        const LIMITE_X_MAX = 5000;
-        const LIMITE_Y_MIN = -3000;
-        const LIMITE_Y_MAX = 3500;
+        this.anchoFondo = maxX - minX + 800;
+        this.altoFondo  = maxY - minY + 800;
 
-        this.cameras.main.setBounds(
-            LIMITE_X_MIN,
-            LIMITE_Y_MIN,
-            LIMITE_X_MAX - LIMITE_X_MIN,
-            LIMITE_Y_MAX - LIMITE_Y_MIN
-        );
+        const bordeIzq = centroX - this.anchoFondo / 2;
+        const bordeSup = centroY - this.altoFondo  / 2;
+
+        this.cameras.main.setBounds(bordeIzq, bordeSup, this.anchoFondo, this.altoFondo);
 
         this.input.on('pointerdown', (pointer) =>
         {
@@ -189,6 +188,12 @@ export default class TableroPrincipal extends Phaser.Scene
         this.input.on('pointerup', (pointer) =>
         {
             if (pointer.leftButtonReleased()) this.arrastrando = false;
+        });
+
+        //Para cuando el ratón sale de la pantalla de phaser, no seguir arrastrando si al volver a ella no está apretado el click
+        this.input.on('pointerupoutside', () =>
+        {
+            this.arrastrando = false;
         });
 
         this.input.on('pointermove', (pointer) =>
@@ -213,7 +218,8 @@ export default class TableroPrincipal extends Phaser.Scene
             if (deltaY > 0) paso = -0.2;
             else paso = 0.2;
 
-            const zoomObjetivo = Phaser.Math.Clamp(camara.zoom + paso, 0.2, 2.0);
+            const zoomMin = this.calcularZoomMinimo();
+            const zoomObjetivo = Phaser.Math.Clamp(camara.zoom + paso, zoomMin, 2.0);
 
             if (this.tweenZoom) this.tweenZoom.stop();
 
@@ -348,6 +354,9 @@ export default class TableroPrincipal extends Phaser.Scene
             jugador.sprite.setTint(this.tintesJugador[index]);
             this.objetosMundo.push(jugador.sprite);
         });
+
+        const zoomMin = this.calcularZoomMinimo();
+        if (this.cameras.main.zoom < zoomMin) this.cameras.main.setZoom(zoomMin);
 
         this.cameras.main.centerOn(casillaInicio.x, casillaInicio.y);
 
@@ -1565,5 +1574,15 @@ export default class TableroPrincipal extends Phaser.Scene
             : 'fondo-tablero';
 
         this.fondoTablero.setTexture(textura);
+    }
+
+    calcularZoomMinimo()
+    {
+        if (!this.anchoFondo || !this.altoFondo) return 0.2;
+
+        return Math.max(
+            this.scale.width  / this.anchoFondo,
+            this.scale.height / this.altoFondo
+        );
     }
 }
