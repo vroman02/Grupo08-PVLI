@@ -13,6 +13,7 @@ export default class TableroPrincipal extends Phaser.Scene
     preload()
     {
         const TABLERO_DEBUG = false;
+        const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
         this.load.image('personaje-lateral', 'assets/characters/PersonajeLateral.png');
@@ -34,6 +35,10 @@ export default class TableroPrincipal extends Phaser.Scene
         if (TABLERO_DEBUG)
         {
             this.load.json('tableroData', 'tableros/tablero-DEBUG.json');
+        }
+        else if(TABLERO_PREDEFINIDO)
+        {
+            this.load.json('tableroData', 'tableros/tablero-3.json');
         }
         else
         {
@@ -206,7 +211,7 @@ export default class TableroPrincipal extends Phaser.Scene
             0: null,    //Como de momento no existe, se queda como rectángulo blanco
             1: 'casilla-minijuego',
             2: 'casilla-calavera',
-            3: 'casilla-minijuego',
+            3: null,    //Como de momento no existe, se queda como rectángulo amarillo
             4: null,    //Como de momento no existe, se queda como rectángulo negro
             5: null,    //Como de momento no existe, se queda como rectángulo azul
             6: null //Como de momento no existe, se queda como rectángulo morado
@@ -1341,8 +1346,8 @@ export default class TableroPrincipal extends Phaser.Scene
             else
             {
                 moneda.setTexture('goldcoin-tails');
-                cantidad = -cantidad;
-                resultado = 'CRUZ: +' + cantidad + ' AÑOS';
+                cantidad = 0;
+                resultado = 'FALLO';
                 color = '#ff4444';
             }
 

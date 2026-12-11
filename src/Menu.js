@@ -385,12 +385,10 @@ export default class Menu extends Phaser.Scene
         panelObjs.forEach(o => o.setDepth(10));
         mostrarPanel(false);
 
-        /*
         boton.setDepth(7);
         botonOpciones.setDepth(7);
         botonCredits.setDepth(7);
         
-        */
        logo.setDepth(55);
 
     }
