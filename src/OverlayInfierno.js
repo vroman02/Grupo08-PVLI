@@ -1,3 +1,5 @@
+import { variablesSingleton } from './VariablesGlobales.js';
+
 export default class OverlayInfierno extends Phaser.Scene
 {
     constructor()
@@ -54,8 +56,14 @@ export default class OverlayInfierno extends Phaser.Scene
     }
 
 
-update()
-{
-    this.scene.bringToTop();
-}
+    update()
+    {
+        if (!variablesSingleton.ModoInfierno)
+        {
+            this.scene.stop();
+            return;
+        }
+
+        this.scene.bringToTop();
+    }
 }

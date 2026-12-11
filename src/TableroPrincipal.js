@@ -964,12 +964,43 @@ export default class TableroPrincipal extends Phaser.Scene
     }
 
     //oculto el arriesga dado cuando se activa el modo infierno
+    //AHORa lo bloqueo no lo oculto, como en la tienda vaya
     ocultarArriesgaDado()
     {
-        this.arriesgaDado.setVisible(false);
+        this.arriesgaDado.setVisible(true);
         this.arriesgaDado.disableInteractive();
-        this.textoArriesga.setVisible(false);
+
+        //convierto la imagen a escala de grises
+        const claveGris = this.arriesgaDado.texture.key + '-gris';
+
+        if (!this.textures.exists(claveGris))
+        {
+            const original = this.arriesgaDado.texture.getSourceImage();
+
+            const textura = this.textures.createCanvas(
+                claveGris,
+                original.width,
+                original.height
+            );
+
+            const contexto = textura.getContext();
+            contexto.filter = 'grayscale(100%)';
+            contexto.drawImage(original, 0, 0);
+            textura.refresh();
+        }
+
+        //aplico la textura gris y reduzco la opacidad
+        this.arriesgaDado.clearTint();
+        this.arriesgaDado.setTexture(claveGris);
+        this.arriesgaDado.setAlpha(0.65);
+
+        //texto bloqueado tambien en gris
+        this.textoArriesga.setVisible(true);
+        this.textoArriesga.setText('BLOQUEADO');
+        this.textoArriesga.setColor('#888888');
     }
+
+
 
     //ambos dados utilizan el mismo método y la misma animación
     tirarDado(arriesgar = false, dadoEspecial = false, indiceObjeto = -1)
