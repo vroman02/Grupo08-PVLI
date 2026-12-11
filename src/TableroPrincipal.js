@@ -12,7 +12,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     preload()
     {
-        const TABLERO_DEBUG = false;
+        const TABLERO_DEBUG = true;
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
@@ -1194,6 +1194,52 @@ export default class TableroPrincipal extends Phaser.Scene
                     variablesSingleton.ModoInfierno = true;
                     this.actualizarFondoTablero();
                     this.ocultarArriesgaDado();
+
+                    const textoInfierno = this.add.text(
+                        480,
+                        200,
+                        '¡HAS SACADO UN 4!\n¡TODOS LOS JUGADORES\nENTRÁIS EN MODO INFIERNO!',
+                        {
+                            fontSize: '28px',
+                            fontFamily: 'Isometra',
+                            color: '#ff3333',
+                            backgroundColor: '#000000cc',
+                            padding: { x: 20, y: 10 },
+                            align: 'center'
+                        }
+                    );
+
+                    textoInfierno.setOrigin(0.5);
+                    textoInfierno.setDepth(100);
+                    textoInfierno.setScale(0);
+
+                    this.objetosHUD.push(textoInfierno);
+                    this.cameras.main.ignore(textoInfierno);
+
+                    //aparición con rebote
+                    this.tweens.add({
+                        targets: textoInfierno,
+                        scale: 1,
+                        duration: 400,
+                        ease: 'Back.easeOut'
+                    });
+
+                    //desaparece transcurridos unos segundos
+                    this.time.delayedCall(2500, () =>
+                    {
+                        this.tweens.add({
+                            targets: textoInfierno,
+                            alpha: 0,
+                            duration: 500,
+                            ease: 'Cubic.easeOut',
+                            onComplete: () =>
+                            {
+                                const idx = this.objetosHUD.indexOf(textoInfierno);
+                                if (idx > -1) this.objetosHUD.splice(idx, 1);
+                                textoInfierno.destroy();
+                            }
+                        });
+                    });
                 }
 
                 console.log('Dado:', resultado);
