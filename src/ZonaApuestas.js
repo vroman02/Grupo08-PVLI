@@ -18,6 +18,7 @@ export default class ZonaApuestas extends Phaser.Scene
         this.load.image('muerte', 'assets/characters/Muerte.png');
         this.load.image('Pistola', 'assets/apuestas/Glock.png');
         this.load.image('Ruleta', 'assets/apuestas/Ruleta.png');
+        this.load.image('Kratos', 'assets/apuestas/KratosAnimu.png');
         this.load.spritesheet('fondo', 'assets/backgrounds/FondoMuerte.png', {
         frameWidth: 256,
         frameHeight: 256

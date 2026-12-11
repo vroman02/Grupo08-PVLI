@@ -27,6 +27,10 @@ export default class Ruleta extends Phaser.Scene
         this.ruleta = this.add.image(this.scale.width/2, this.scale.height/2 - 30, 'ruleta')
         this.ruleta.setDisplaySize(400, 400);
 
+        const KratosAnimu = this.add.image(this.scale.width / 2, this.scale.height / 2 + 50, 'Kratos');
+        KratosAnimu.setDisplaySize(600, 500);
+        KratosAnimu.setDepth(10);
+
         //Creo el puntero
         const puntero = this.add.image(725, this.scale.height/2 - 30, 'puntero');
         puntero.setDisplaySize(125, 100);

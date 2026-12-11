@@ -33,8 +33,27 @@ export default class Ruleta_Rusa extends Phaser.Scene
 
         this.personaje = this.add.image(580, 350, 'personaje-lateral').setFlipX(true);
         this.personaje.setDisplaySize(350, 450);
+        this.personaje.setDepth(50);
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');
+
+        const KratosAnimu = this.add.image(250, this.scale.height / 2 + 50, 'Kratos');
+        KratosAnimu.setDisplaySize(600, 500);
+
+        //kratos aparece y desaparece continuamente
+        KratosAnimu.setAlpha(0);
+
+        this.tweens.add({
+            targets: KratosAnimu,
+            alpha: 1,
+            duration: 700,
+            hold: 1000,
+            yoyo: true,
+            repeat: -1,
+            repeatDelay: 500,
+            ease: 'Sine.easeInOut'
+        });
+
 
         //Zona de apuesta
         this.textoapuesta = this.add.text(850, 185, String(this.apuestaBase), {
