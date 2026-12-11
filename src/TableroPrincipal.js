@@ -16,7 +16,7 @@ export default class TableroPrincipal extends Phaser.Scene
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
-        this.load.spritesheet('jugador', 'assets/characters/jugador.png', {
+        this.load.spritesheet('jugador', 'assets/characters/Jugador.png', {
             frameWidth: 256,
             frameHeight: 384
         });
@@ -26,7 +26,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
         //fondo del tablero
         this.load.image('fondo-tablero', 'assets/backgrounds/FondoTablero.png');
-        
+        this.load.image('fondo-tablero-infierno', 'assets/backgrounds/FondoTableroInfierno.png');
+
 
         //caras dado
         this.load.image('dado1', 'assets/dice/1.png');
@@ -138,7 +139,20 @@ export default class TableroPrincipal extends Phaser.Scene
         const centroY = (minY + maxY) / 2;
 
         //creo el fondo centrado en el tablero
-        const fondoTablero = this.add.image(centroX, centroY, 'fondo-tablero');
+        let fondoTablero;
+
+        if (variablesSingleton.ModoInfierno)
+        {
+            fondoTablero = this.add.image(centroX, centroY, 'fondo-tablero-infierno');
+        }
+        else
+        {
+            fondoTablero = this.add.image(centroX, centroY, 'fondo-tablero');
+        }
+
+        this.fondoTablero = fondoTablero;
+
+        this.fondoTablero = fondoTablero;
 
         fondoTablero.setDisplaySize(
             maxX - minX + 800,
@@ -1159,6 +1173,7 @@ export default class TableroPrincipal extends Phaser.Scene
                 if (arriesgar && resultado === 4)
                 {
                     variablesSingleton.ModoInfierno = true;
+                    this.actualizarFondoTablero();
                     this.ocultarArriesgaDado();
                 }
 
@@ -1541,5 +1556,14 @@ export default class TableroPrincipal extends Phaser.Scene
         //vuelvo a mostrar el tablero y la interfaz
         this.cameras.main.fadeIn(450, 0, 0, 0);
         this.hudCam.fadeIn(450, 0, 0, 0);
+    }
+
+    actualizarFondoTablero()
+    {
+        const textura = variablesSingleton.ModoInfierno
+            ? 'fondo-tablero-infierno'
+            : 'fondo-tablero';
+
+        this.fondoTablero.setTexture(textura);
     }
 }
