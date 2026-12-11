@@ -112,7 +112,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
 
 
             // 97% y no 100%: nadie llega a cada píxel de los bordes
-            if (limpio >= 0.999) 
+            if (limpio >= 0.995) 
             {
                
                 this.terminado = true;
@@ -133,7 +133,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         });
 
         //Imagen de la esponja
-        this.espon = new Esponja(this, 450, 270);
+        this.espon = new Esponja(this, 500, 300);
         this.espon.setDisplaySize(100,100);
        
 
@@ -173,7 +173,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.textoTiempo = this.add.text(855, 95, this.tiempoMaximo, {
             fontFamily: 'Isometra',
             fontSize: '40px',
-            color: '#000000',
+            color: '#ffffff',
             padding: { x: 22, y: 12 },
             align: 'right',
             wordWrap: { width: 700 }
@@ -249,7 +249,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
         this.fondoTiempo.setVisible(false);
         this.textoTiempo.setText(String(this.tiempoRestante));
         // Vuelve a negro al empezar
-        this.textoTiempo.setColor('#000000');
+        this.textoTiempo.setColor('#ffffff');
 
         //Da un tick cada 1s
         this.temporizador = this.time.addEvent({

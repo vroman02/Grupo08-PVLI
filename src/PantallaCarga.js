@@ -209,6 +209,10 @@ export default class PantallaCarga extends Phaser.Scene
 
         //Reloj
         this.load.image('reloj', 'assets/minigames/Reloj.png');
+
+        //Fondo Derrota y Victoria
+        this.load.image('FondoVictoria', 'assets/backgrounds/FondoVictoria.png');
+        this.load.image('FondoDerrota', 'assets/backgrounds/FondoDerrota.png');
     }
 
     create()

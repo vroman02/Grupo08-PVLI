@@ -19,6 +19,8 @@ import Ruleta_Rusa from "./Ruleta_Rusa.js";
 import PantallaCarga from "./PantallaCarga.js";
 import Intro from "./Intro.js";
 import OverlayInfierno from './OverlayInfierno.js';
+import GameOver from "./GameOver.js";
+import Victoria from "./Victoria.js";
 
 //configuración del juego
 let config = {
@@ -53,6 +55,8 @@ let config = {
         Profesor_minijuego,
         Shooter_minijuego,
         Creditos,
+        GameOver,
+        Victoria,
         Opciones
     ],
     physics: {

@@ -907,7 +907,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.time.delayedCall(2000, () =>
         {
-            this.scene.start('escena-manolo', { tablero: this });
+            this.scene.start('escena-victoria', { tablero: this });
         });
 
         return true;

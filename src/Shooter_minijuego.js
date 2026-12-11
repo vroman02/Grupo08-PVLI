@@ -125,14 +125,13 @@ export default class Shooter_minijuego extends Phaser.Scene
         */
 
         //Texto enemigos restantes
-        this.textoEnemigosRestantes = this.add.text(650, 0, `ENEMIGOS: ${this.numEnemigos}`, {
+        this.textoEnemigosRestantes = this.add.text(800, 50, `ENEMIGOS: ${this.numEnemigos}`, {
             fontSize: '30px',
             fontFamily: 'Isometra',
-            color: '#000000',
-            backgroundColor: '#ffffff',
+            color: '#ffffff',
             padding: { x: 20, y: 10 }
         })
-        this.textoEnemigosRestantes.setDepth(200); 
+        this.textoEnemigosRestantes.setDepth(200).setOrigin(0.5);
 
         //Boton volver
         this.boton = this.add.text(825, 480, 'VOLVER', {

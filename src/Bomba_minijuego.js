@@ -309,36 +309,6 @@ export default class Bomba_minijuego extends Phaser.Scene
             cartel.setDepth(3);
         }
 
-        //Boton volver
-        this.boton = this.add.text(W - 95, H - 45, 'VOLVER', {
-            fontSize: '30px',
-            fontFamily: 'Isometra',
-            color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 20, y: 10 }
-        });
-
-        this.boton.setOrigin(0.5);
-        this.boton.setDepth(3);
-        this.boton.setInteractive({ useHandCursor: true });
-
-        this.boton.on('pointerover', () => {
-            this.boton.setStyle({
-                color: '#ffffff',
-                backgroundColor: '#2274d7'
-            });
-        });
-
-        this.boton.on('pointerout', () => {
-            this.boton.setStyle({
-                color: '#000000',
-                backgroundColor: '#ffffff'
-            });
-        });
-
-        this.boton.on('pointerdown', () => {
-            this.scene.start('selector-minigames');
-        });
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');
     }

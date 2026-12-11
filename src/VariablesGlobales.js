@@ -116,6 +116,19 @@
                 this.animacionDaño(indicador, cant);
             }
         });
+
+        if (this.jugadorActual.esperanzaVida <= 0)
+        {
+            const jugadorPerdedor = this.jugadorActual;
+            const jugadorGanador = this.tableroActual.jugadores.find(
+                jugador => jugador !== jugadorPerdedor
+            );
+
+            this.tableroActual.scene.start('game-over', {
+                jugadorPerdedor,
+                jugadorGanador
+            });
+        }
     }
 
     actualizarIndicadoresVida()
