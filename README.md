@@ -26,8 +26,53 @@ Durante la partida, los jugadores deberán decidir constantemente entre avanzar 
 
 <h2 align="center">Capturas del juego:</h2>
 
-<p align="center">WIP.</p>
+- Menús:
 
+  <table align="center">
+  <tr>
+    <td align="center"><img src="capturasParaReadme/MenuPrincipal.png" width="400"></td>
+    <td align="center"><img src="capturasParaReadme/MenuOpciones.png" width="400"></td>
+  </tr>
+</table>
+
+- Tablero:
+
+  <table align="center">
+    <tr>
+      <td align="center"><img src="capturasParaReadme/Tablero.png" width="400"></td>
+    </tr>
+  </table>
+
+- Minijuegos:
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="assets/minigames/Pesca/BocetoPesca.png" width="400"></td>
+    <td align="center"><img src="assets/minigames/Shooter/BocetoShooter.png" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/minigames/Bomba/BocetoBomba.png" width="400"></td>
+    <td align="center"><img src="assets/minigames/Kendama/BocetoKendama.png" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/minigames/Limpieza/BocetoLimpieza.png" width="400"></td>
+    <td align="center"><img src="assets/minigames/Profesor/BocetoProfeContento.png" width="400"></td>
+  </tr>
+</table>
+
+- Apuestas y tienda:
+
+  <table align="center">
+  <tr>
+    <td align="center"><img src="capturasParaReadme/MenuSeleccionApuesta.png" width="400"></td>
+    <td align="center"><img src="capturasParaReadme/Tienda.png" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="capturasParaReadme/Ruleta.png" width="400"></td>
+    <td align="center"><img src="capturasParaReadme/RultaRusa.png" width="400"></td>
+  </tr>
+</table>
+  
 <h2 align="center">Redes sociales:</h2>
 
 <div align="center">
