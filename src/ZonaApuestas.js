@@ -50,19 +50,39 @@ export default class ZonaApuestas extends Phaser.Scene
         //Imagen de la ruleta (boton)
         const ruleta = this.add.image(175, this.scale.height/2 + 50, 'Ruleta')
         ruleta.setDisplaySize(300,300);
-        ruleta.setInteractive({ useHandCursor: true });
 
-        ruleta.on('pointerdown', () => {
-            this.scene.start('ruleta');
-        });
+        if (variablesSingleton.jugadorActual && variablesSingleton.jugadorActual.ruletaBloqueada)
+        {
+            // Si está bloqueada, la ponemos gris, sin interactividad y mostramos un cartel
+            ruleta.setTint(0x555555);
+            
+            this.add.text(175, this.scale.height/2 - 100, 'RULETA BLOQUEADA', {
+                fontFamily: 'Isometra',
+                fontSize: '20px',
+                align: 'center',
+                color: '#ff0000',
+                backgroundColor: '#000000cc',
+                padding: { x: 10, y: 5 },
+                wordWrap: { width: 350 }
+            }).setOrigin(0.5);
+        }
+        else
+        {
+            ruleta.setInteractive({ useHandCursor: true });
 
-         ruleta.on('pointerover', () => {
-            ruleta.setDisplaySize(350, 350);
-        });
+            ruleta.on('pointerdown', () => {
+                this.scene.start('ruleta');
+            });
 
-         ruleta.on('pointerout', () => {
-            ruleta.setDisplaySize(300, 300);
-        });
+            ruleta.on('pointerover', () => {
+                ruleta.setDisplaySize(350, 350);
+            });
+
+            ruleta.on('pointerout', () => {
+                ruleta.setDisplaySize(300, 300);
+            });
+        }
+       
 
         //Imagen de ruleta rusa (boton)
         const ruletarusa = this.add.image(800, this.scale.height/2 + 50, 'Pistola');
@@ -73,7 +93,7 @@ export default class ZonaApuestas extends Phaser.Scene
             // Si está bloqueada, la ponemos gris, sin interactividad y mostramos un cartel
             ruletarusa.setTint(0x555555);
             
-            this.add.text(800, this.scale.height/2 - 100, 'RULETA BLOQUEADA', {
+            this.add.text(800, this.scale.height/2 - 100, 'RULETA RUSA BLOQUEADA', {
                 fontFamily: 'Isometra',
                 fontSize: '20px',
                 align: 'center',

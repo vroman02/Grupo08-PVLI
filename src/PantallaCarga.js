@@ -147,7 +147,7 @@ export default class PantallaCarga extends Phaser.Scene
 
         //Limpieza
         this.load.image('esponja', 'assets/minigames/Limpieza/esponja.png');
-        this.load.image('pared', 'assets/minigames/Limpieza/Pared.jpg');
+        this.load.image('pared', 'assets/minigames/Limpieza/Pared.png');
         //Los 15 graffitis se cargan todos aquí, uno por uno
         for (let i = 1; i <= 15; i++)
         {

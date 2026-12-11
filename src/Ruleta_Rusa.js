@@ -8,10 +8,8 @@ export default class Ruleta_Rusa extends Phaser.Scene
         this.multiplicadorPerdidaVida = 3;
     }
 
-    init(datos = {})
-    {
-        this.tablero = datos.tablero;
-        
+    init()
+    {      
         this.apuestaBase = 0;
         this.racha = 0;
         this.multiplicador = 1;
@@ -32,12 +30,9 @@ export default class Ruleta_Rusa extends Phaser.Scene
         this.fondo.setDisplaySize(this.scale.width, this.scale.height);
         this.fondo.setDepth(-1);
 
-        const muerte = this.add.image(this.scale.width / 2, this.scale.height / 2 + 50, 'muerte');
-        muerte.setDisplaySize(600, 500);
-        muerte.setAlpha(0.8);
 
-        this.personaje = this.add.image(480, 400, 'personaje-lateral');
-        this.personaje.setDisplaySize(250, 350);
+        this.personaje = this.add.image(580, 350, 'personaje-lateral').setFlipX(true);
+        this.personaje.setDisplaySize(350, 450);
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');
 
@@ -107,8 +102,8 @@ export default class Ruleta_Rusa extends Phaser.Scene
         this.textoMultiplicador.setOrigin(0.5);
 
         //Zona de pistola
-        this.pistola = this.add.image(325, 350, 'Pistola');
-        this.pistola.setDisplaySize(250, 150);
+        this.pistola = this.add.image(370, 300, 'Pistola');
+        this.pistola.setDisplaySize(300, 200);
 
         this.botonDisparar = this.add.text(325, 400, 'DISPARAR', {
             fontSize: '20px',
@@ -142,7 +137,7 @@ export default class Ruleta_Rusa extends Phaser.Scene
         boton.on('pointerdown', () => {
             if (this.disparando) return;
             variablesSingleton.jugadorActual.ruletaRusaBloqueada = true;
-            this.scene.start('apuestas', { tablero: this.tablero });
+            this.scene.start('apuestas');
         });
     }
 
@@ -206,7 +201,7 @@ export default class Ruleta_Rusa extends Phaser.Scene
             variablesSingleton.jugadorActual.ruletaRusaBloqueada = true;
 
             this.time.delayedCall(2500, () => {
-                this.scene.start('apuestas', { tablero: this.tablero });
+                this.scene.start('apuestas');
             });
         }
         else

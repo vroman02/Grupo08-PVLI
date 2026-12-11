@@ -51,11 +51,6 @@ export default class Kendama_minijuego extends Phaser.Scene
         //selecciono el fondo segun el modo de juego
         let imagenFondo = 'calle';
 
-        if (variablesSingleton.ModoInfierno)
-        {
-            imagenFondo = 'fondoInfierno';
-        }
-
         const fondo = this.add.image(480, 270, imagenFondo);
         fondo.setDisplaySize(960, 540);
 

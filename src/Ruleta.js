@@ -217,11 +217,26 @@ export default class Ruleta extends Phaser.Scene
 
         spin.on('pointerdown', () => {
 
-            if (this.girando || this.apuesta == 0 || this.seleccion == null)
+            if (this.girando) return;
+
+            if (this.apuesta <= 0)
             {
+                this.mostrarMensaje("Debes apostar algo para apostar", '#ffaa00');
                 return;
             }
 
+            if (variablesSingleton.jugadorActual.esperanzaVida < this.apuesta) 
+            {
+                this.mostrarMensaje("No tienes suficientes años", '#ffaa00');
+                return;
+            }
+
+            if (this.seleccion == null)
+            {
+                this.mostrarMensaje("Debes seleccionar algo para apostar", '#ffaa00');
+                return;
+            }
+    
             //reproduzco el sonido de la rule
             this.sound.play('sonido-rule', { volume: variablesSingleton.VolumenEfectos });
 
@@ -341,10 +356,58 @@ export default class Ruleta extends Phaser.Scene
 
         boton.on('pointerdown', () => {
             if (this.girando) return;
+            variablesSingleton.jugadorActual.ruletaBloqueada = true;
             this.scene.start('apuestas');
         });
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');
     
+    }
+
+    jugar()
+    {
+        if (this.girando) return;
+
+        if (this.apuesta <= 0)
+        {
+            this.mostrarMensaje("Debes apostar algo para disparar", '#ffaa00');
+            return;
+        }
+
+        if (variablesSingleton.jugadorActual.esperanzaVida < this.apuesta) 
+        {
+            this.mostrarMensaje("No tienes suficientes años", '#ffaa00');
+            return;
+        }
+    }
+
+    mostrarMensaje(texto, color)
+    {
+        const msg = this.add.text(this.scale.width / 2, this.scale.height / 2, texto, {
+            fontSize: '35px',
+            fontFamily: 'Isometra',
+            color: color,
+            backgroundColor: '#000000cc',
+            padding: { x: 30, y: 15 },
+            align: 'center'
+        })
+        msg.setOrigin(0.5);
+        msg.setDepth(100);
+
+        this.tweens.add({
+            targets: msg,
+            scale: { from: 0.5, to: 1 },
+            duration: 300,
+            ease: 'Back.easeOut'
+        });
+
+        this.time.delayedCall(2000, () => {
+            this.tweens.add({
+                targets: msg,
+                alpha: 0,
+                duration: 300,
+                onComplete: () => msg.destroy()
+            });
+        });
     }
 }

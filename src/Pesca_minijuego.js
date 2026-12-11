@@ -15,7 +15,6 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.load.image('salpicar', 'assets/minigames/Pesca/Salpicadura.png');
         this.load.image('barco', 'assets/minigames/Pesca/barco.png');
         this.load.image('cania', 'assets/minigames/Pesca/individual.png');
-        this.load.image('pezpescao', 'assets/minigames/Pesca/koi_anzuelo.png');
         this.load.image('medidorvacio', 'assets/minigames/Pesca/Medidor_vacio.png');
         this.load.image('medidor1', 'assets/minigames/Pesca/Medidor1.png');
         this.load.image('medidor2', 'assets/minigames/Pesca/Medidor2.png');
@@ -50,18 +49,18 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.textures.get('barco').setFilter(Phaser.Textures.FilterMode.LINEAR);
 
         //Crear medidores
-        this.medidorfasevacio = this.add.image(63, 250, 'medidorvacio');
+        this.medidorfasevacio = this.add.image(60, 250, 'medidorvacio');
         this.medidorfasevacio.setDisplaySize(100, 300);
 
         this.medidorfase1 = this.add.image(60, 250, 'medidor1');
-        this.medidorfase1.setDisplaySize(110, 300);
+        this.medidorfase1.setDisplaySize(100, 300);
         this.medidorfase1.setVisible(false);
 
         this.medidorfase2 = this.add.image(60, 250, 'medidor2');
         this.medidorfase2.setDisplaySize(100, 300);
         this.medidorfase2.setVisible(false);
 
-        this.medidorfase3 = this.add.image(60, 250, 'medidor3');
+        this.medidorfase3 = this.add.image(70, 250, 'medidor3');
         this.medidorfase3.setDisplaySize(100, 300);
         this.medidorfase3.setVisible(false);
 
@@ -74,11 +73,9 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.pos = 0;
         for (let i = 0; i < this.maxfallos; i++)
         {
-            this.vidas.push(this.add.image(900 + this.pos, 60, 'vida').setDisplaySize(75, 75).setDepth(1));
-            this.pos-= 90;
+            this.vidas.push(this.add.image(900 + this.pos, 60, 'vida').setDisplaySize(100, 100).setDepth(1));
+            this.pos-= 100;
         }
-
-        this.add.rectangle(925, 60, 175 * this.vidas.length, 90, 0xf5e7d3);
 
 
         
@@ -86,11 +83,6 @@ export default class Pesca_minijuego extends Phaser.Scene
         this.pez = new Pez_pesca(this, 100, 300)
         this.pez.setDisplaySize(170, 200);
         this.pez.setAlpha(0.75);
-
-        //Crear pez pescao
-        this.pescao = this.add.image(470, 290, 'pezpescao')
-        this.pescao.setDisplaySize(200, 225);
-        this.pescao.setVisible(false);
 
         //Caña animada
         this.cana = this.add.sprite(450, 270, 'AnimacionCaña');
@@ -153,6 +145,7 @@ export default class Pesca_minijuego extends Phaser.Scene
         });
 
         sedal.setOrigin(0.5);
+        sedal.setDepth(50);
         sedal.setInteractive({ useHandCursor: true });
 
         sedal.on('pointerover', () => {
@@ -191,13 +184,37 @@ export default class Pesca_minijuego extends Phaser.Scene
                         const alerta = this.add.image(this.pez.x, this.pez.y, 'fallo')
                         alerta.setDisplaySize(200, 200);
                         alerta.setDepth(3);
-                        this.time.delayedCall(500, () => {
-                            alerta.setVisible(false);
+                        this.tweens.add({
+                            targets: alerta,
+                            scale: alerta.scale * 1.3,
+                            duration: 250,
+                            ease: 'Back.easeOut',
+                            onComplete: () => {
+                                this.tweens.add({
+                                    targets: alerta,
+                                    alpha: 0,
+                                    duration: 200,
+                                    delay: 300,
+                                    onComplete: () => {
+                                        alerta.destroy();
+                                    }
+                                });
+                            }
                         });
        
                     }
                     this.fallos++;
-                    this.vidas.pop().destroy();
+                    let vida = this.vidas.pop();
+
+                    this.tweens.add({
+                        targets: vida,
+                        scale: vida.scale * 1.3,
+                        duration: 200,
+                        ease: 'Back.easeOut',
+                        onComplete: () => {
+                            vida.destroy();
+                        }
+                    });
                     variablesSingleton.modificarVida(-5);
                     
                 }
@@ -231,21 +248,38 @@ export default class Pesca_minijuego extends Phaser.Scene
             this.medidorfase2.setVisible(true);
             this.medidorfase3.setVisible(false);
         }
-        else if (this.fase == 3)
+       else if (this.fase == 3 && !this.peznt)
         {
+            this.peznt = true;
+
             this.medidorfase2.setVisible(false);
             this.medidorfase3.setVisible(true);
-
-            this.pez.setVisible(false);
-            this.pescao.setVisible(true);
-            if(variablesSingleton.MinijuegosDebug) this.boton.setVisible(true);
-            else
-            {
-                this.time.delayedCall(500, () => {
-                    variablesSingleton.volverAlTablero(this);
-                });
-            }
             this.mira.setVisible(false);
+
+            // Animación del pez al ser pescado
+            this.tweens.add({
+                targets: this.pez,
+                x: this.pez.x + 30,
+                y: this.pez.y - 120,
+                angle: -20,
+                scaleX: this.pez.scaleX * 0.5,
+                scaleY: this.pez.scaleY * 0.5,
+                alpha: 0,
+                duration: 800,
+                ease: 'Back.easeIn',
+                onComplete: () => {
+                    this.pez.setVisible(false);
+
+                    if (variablesSingleton.MinijuegosDebug)
+                    {
+                        this.boton.setVisible(true);
+                    }
+                    else
+                    {
+                        variablesSingleton.volverAlTablero(this);
+                    }
+                }
+            });
         }
         if (this.fallos == this.maxfallos && !this.peznt)
         {

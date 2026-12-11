@@ -637,6 +637,7 @@ export default class TableroPrincipal extends Phaser.Scene
         variablesSingleton.jugadorActual = this.jugadorActual;
 
         this.jugadorActual.ruletaRusaBloqueada = false;
+        this.jugadorActual.ruletaBloqueada = false;
         
         variablesSingleton.actualizarIndicadoresVida();
         this.resaltarCasilla();
