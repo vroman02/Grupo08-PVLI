@@ -476,3 +476,267 @@ a, button, #btn-fullscreen
 {
     margin-right: 12px;
 }
+
+
+/*seccion como jugar*/
+.instrucciones-vivo
+{
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    margin: 20px auto 40px;
+}
+
+/*tarjeta del objetivo*/
+.objetivo-vivo
+{
+    position: relative;
+    background: #111;
+    border-left: 7px solid #e00000;
+    padding: 28px 30px;
+    box-shadow: 7px 7px 0px #ffffff;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+.objetivo-vivo:hover
+{
+    transform: rotate(0deg) translateY(-4px);
+}
+
+/*etiqueta superior*/
+.etiqueta-vivo
+{
+    display: inline-block;
+    background: #e00000;
+    color: white;
+    padding: 6px 15px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    transform: skewX(-12deg);
+}
+
+/*titulo del objetivo*/
+.objetivo-vivo h3
+{
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+    font-style: italic;
+    margin: 18px 0;
+    text-shadow: 4px 4px 0px #c90000;
+}
+
+.objetivo-vivo p
+{
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+/*titulo de controles*/
+.titulo-controles
+{
+    color: white;
+    background: #c90000;
+    padding: 12px 25px;
+    margin: 45px 0 25px;
+    font-size: 25px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 3px;
+    transform: skewX(-8deg);
+    box-shadow: 6px 6px 0px white;
+}
+
+/*lista de controles*/
+.lista-controles
+{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/*tarjetas individuales*/
+.control-vivo
+{
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 18px 20px;
+    background: rgba(15, 15, 15, 0.95);
+    border: 2px solid white;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    box-shadow: 5px 5px 0px #c90000;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.control-vivo:hover
+{
+    transform: translateX(8px);
+    background: #300000;
+}
+
+/*teclas destacadas*/
+.tecla-vivo
+{
+    display: inline-block;
+    flex-shrink: 0;
+    min-width: 90px;
+    text-align: center;
+    padding: 12px 15px;
+    background: #e00000;
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+    font-style: italic;
+    transform: skewX(-8deg);
+    box-shadow: 4px 4px 0px white;
+}
+
+/*advertencia del numero cuatro*/
+.aviso-vivo
+{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 40px;
+    padding: 20px;
+    background: #c90000;
+    border: 3px solid white;
+    color: white;
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+    text-align: center;
+    box-shadow: 7px 7px 0px black;
+}
+
+/*adaptacion de las instrucciones*/
+@media (max-width: 600px)
+{
+    .objetivo-vivo
+    {
+        padding: 20px;
+    }
+
+    .objetivo-vivo h3
+    {
+        font-size: 22px;
+    }
+
+    .control-vivo
+    {
+        gap: 15px;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .tecla-vivo
+    {
+        min-width: 65px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .aviso-vivo
+    {
+        font-size: 15px;
+        gap: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .objetivo-vivo,
+    .control-vivo
+    {
+        transition: none;
+    }
+}
+
+
+
+
+/*contenedor de integrantes*/
+.integrantes-vivo
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+
+    width: 85%;
+    box-sizing: border-box;
+    margin: 35px auto;
+    padding: 35px 25px;
+
+    background: #101010;
+    border: 2px solid #ffffff;
+    border-left: 8px solid #e00000;
+
+    box-shadow:
+        7px 7px 0px #c90000,
+        12px 12px 0px #000000;
+
+    transform: rotate(-1deg);
+}
+
+/*nombres de los integrantes*/
+.integrante-vivo
+{
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 1000;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    text-align: center;
+
+    text-shadow:
+        2px 2px 0px #e00000,
+        4px 4px 0px #000000,
+        6px 6px 0px #c90000;
+
+    transition:
+        transform 0.2s ease,
+        text-shadow 0.2s ease;
+}
+
+/*efecto al pasar el raton*/
+.integrante-vivo:hover
+{
+    transform: translateX(6px);
+
+    text-shadow:
+        3px 3px 0px #ff0000,
+        5px 5px 0px #000000,
+        7px 7px 0px #ff0000;
+}
+
+/*adaptacion a pantallas pequeñas*/
+@media (max-width: 600px)
+{
+    .integrantes-vivo
+    {
+        width: 95%;
+        padding: 25px 12px;
+        gap: 18px;
+    }
+
+    .integrante-vivo
+    {
+        font-size: 18px;
+        letter-spacing: 0.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .integrante-vivo
+    {
+        transition: none;
+    }
+}
