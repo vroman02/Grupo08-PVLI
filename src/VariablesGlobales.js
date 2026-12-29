@@ -2,7 +2,6 @@
 {
     ModoInfierno = false;
     MinijuegosDebug = false;
-    InventarioLleno = false;
     jugadorActual = null;
     tableroActual = null;
     indicadoresVida = [];
