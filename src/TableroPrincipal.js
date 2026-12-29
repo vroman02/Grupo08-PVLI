@@ -12,7 +12,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     preload()
     {
-        const TABLERO_DEBUG = true;
+        const TABLERO_DEBUG = true; //<--- PUESTO A FALSE (POR MARCOS SOLANO)
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
@@ -507,6 +507,7 @@ export default class TableroPrincipal extends Phaser.Scene
         boton.on('pointerdown', () =>
         {
             if (this.tirandoDado) return;
+            variablesSingleton.ModoInfierno = false; //<--- Añadido por Marcos Solano
             this.cerrarInventario();
             this.scene.launch('menu-principal', { tablero: this });
             this.scene.sleep();
@@ -926,7 +927,8 @@ export default class TableroPrincipal extends Phaser.Scene
 
         this.time.delayedCall(2000, () =>
         {
-            this.scene.start('escena-victoria', { tablero: this });
+            //CORREGIDO LO DE LA ESCENA DE VICTORIA
+            this.scene.start('escena-victoria', { jugadorGanador: this.jugadorActual });
         });
 
         return true;

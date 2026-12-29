@@ -1,3 +1,6 @@
+//BOTON PARA VOLVER DE VUELTA AL MENU
+import { variablesSingleton } from './VariablesGlobales.js';
+
 export default class GameOver extends Phaser.Scene
 {
     constructor()
@@ -43,6 +46,16 @@ export default class GameOver extends Phaser.Scene
                 align: 'center'
             }
         ).setOrigin(0.5);
+
+        //AÑADIR AQUI UN BOTON DE VUELTA AL MENU, IGUAL QUE EN VICTORIA --> Añadido por Marcos Solano
+        this.add.text(480, 470, 'VOLVER AL MENÚ', { fontFamily: 'Isometra', fontSize: '24px' })
+            .setOrigin(0.5)
+            .setInteractive({ useHandCursor: true })
+            .on('pointerdown', () => {
+            variablesSingleton.ModoInfierno = false;
+            this.scene.start('menu-principal');
+        });
+
 
         // Ocultar inicialmente los textos
         textoPerdedor.setAlpha(0);
