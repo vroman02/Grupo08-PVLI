@@ -1,14 +1,12 @@
 <h1 align="center">VivO</h1>
 
 <p align="center">
-  <!-- Imagen original: Página 1 — Logo/título VivO (V IV con capucha y dados) -->
   <img src="assets/web/vivo.png" width="500">
 </p>
 
 <h2 align="center">Juego realizado por:</h2>
 
 <p align="center">
-  <!-- Imagen no incluida en el nuevo DOCX; se mantiene del formato antiguo -->
   <img src="assets/web/logo.png" width="500">
 </p>
 
@@ -229,7 +227,6 @@ El Graffiti representa kanjis para cumplir con los puntos extra de nuestra carta
 En el **modo Infierno** se reduce el tiempo disponible para cada graffiti.
 
 <p align="center">
-  <!-- Imagen original: Página 10 — Captura de Limpieza -->
   <img src="assets/minigames/Limpieza/BocetoLimpieza.png" width="400">
 </p>
 
@@ -258,7 +255,6 @@ El jugador puede apostar sus propios años de vida para intentar conseguir más,
 Estos años de vida se pueden utilizar para comprar dados en la tienda.
 
 <p align="center">
-  <!-- Imagen original: Página 11 — Captura de la Zona de apuestas -->
   <img src="assets/shop/ImagenApuestas.png" width="400">
 </p>
 
