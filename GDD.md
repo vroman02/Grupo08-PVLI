@@ -131,9 +131,7 @@ Obtener un 4 activa el **modo Infierno** haciendo que la dificultad de todos los
 
 Cuando el jugador obtiene un **4**, el tablero entra en el **modo Infierno**.
 
-El tablero cambia visualmente y adopta una apariencia más oscura.
-
-La representación del jugador en el tablero se convierte en Kratos para cumplir así con nuestra carta "Kratos". Esto referenciando al primer God of War donde Kratos tiene que salir del inframundo.
+El tablero cambia visualmente con un **overlay de llamas**.
 
 Además, **todos los minijuegos aumentan su dificultad**.
 
@@ -241,7 +239,7 @@ El jugador se encuentra con un personaje que le realiza preguntas.
 
 Entre 4 opciones, se debe seleccionar la respuesta correcta en un tiempo determinado.
 
-Si responde incorrectamente o se acaba el tiempo el jugador pierde años de vida y los gana en casa contrario.
+Si responde incorrectamente o se acaba el tiempo el jugador pierde años de vida y los gana en caso contrario.
 
 En el modo Infierno aumenta la cantidad de opciones a 6 y además cada cierto tiempo se intercambian entre ellas.
 
@@ -277,6 +275,8 @@ Juego de apuestas basado en la ruleta rusa.
 En el cargador hay 6 balas siendo una verdadera.
 
 El jugador apuesta años de vida (que no pierde) y si la bala es falsa gana esa cantidad de años de vida pero si es verdadera pierde esa cantidad x3. Cada acierto resta una bala y puedes seguir apostando ganando en cada ronda un multiplicador que aumenta 0,2 en cada una.
+
+En la ruleta aparece una imagen de Kratos entregando la pistola para cumplir así con nuestra carta "Kratos".
 
 <h2 align="center">11. Tienda e Inventario</h2>
 
