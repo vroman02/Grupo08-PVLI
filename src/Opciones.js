@@ -241,6 +241,7 @@ export default class Opciones extends Phaser.Scene
 
         botonSelector.on('pointerdown', () =>
         {
+            variablesSingleton.MinijuegosDebug = true;
             this.scene.start('pantalla-carga', { destino: 'selector-minigames' });
         });
     }

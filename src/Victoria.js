@@ -33,8 +33,11 @@ export default class Victoria extends Phaser.Scene
             }
         ).setOrigin(0.5).setAlpha(0).setScale(0.7);
 
-        //AÑADIR AQUI UN BOTON DE VUELTA AL MENU --> Añadido por Marcos Solano
-        this.add.text(480, 470, 'VOLVER AL MENÚ', { fontFamily: 'Isometra', fontSize: '24px' })
+        //Boton volver
+        this.add.text(800, 470, 'VOLVER AL MENÚ', { fontFamily: 'Isometra', fontSize: '24px',
+            backgroundColor: '#ffffff', 
+            color: '#000000',
+            padding: { x: 10, y: 5 }})
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true })
             .on('pointerdown', () => {

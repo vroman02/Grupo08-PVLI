@@ -48,7 +48,6 @@ export default class Kendama_minijuego extends Phaser.Scene
         const VELOCIDAD_BOLA = -750;
         const GRAVEDAD = 650;
 
-        //selecciono el fondo segun el modo de juego
         let imagenFondo = 'calle';
 
         const fondo = this.add.image(480, 270, imagenFondo);

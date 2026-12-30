@@ -1,9 +1,10 @@
- class VariablesGlobales
+class VariablesGlobales
 {
     ModoInfierno = false;
     MinijuegosDebug = false;
     jugadorActual = null;
     tableroActual = null;
+    partidaTerminada = false;
     indicadoresVida = [];
     //sonidos y música
     VolumenMusica = 0.3;
@@ -123,10 +124,7 @@
                 jugador => jugador !== jugadorPerdedor
             );
 
-            this.tableroActual.scene.start('game-over', {
-                jugadorPerdedor,
-                jugadorGanador
-            });
+            this.finalizarPartida('game-over', { jugadorPerdedor, jugadorGanador });
         }
     }
 
@@ -190,8 +188,32 @@
         }
     }
 
+    finalizarPartida(escenaFinal, datos)
+    {
+        if (this.partidaTerminada) return;
+        this.partidaTerminada = true;
+
+        const gestor = this.tableroActual.scene;
+
+        this.tableroActual.game.scene.getScenes(false).forEach(escena =>
+        {
+            const key = escena.sys.settings.key;
+            if (key === 'tablero-principal') return;
+
+            if (gestor.isActive(key) || gestor.isPaused(key) || gestor.isSleeping(key))
+            {
+                gestor.stop(key);
+            }
+        });
+
+        //start desde el tablero: lo para y abre la escena final
+        gestor.start(escenaFinal, datos);
+    }
+
     volverAlTablero(scene)
     {
+        if (this.partidaTerminada) return;
+
         const tablero = scene.scene.get('tablero-principal');
         const estado = tablero.sys.settings.status;
 

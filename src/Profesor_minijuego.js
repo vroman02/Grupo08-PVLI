@@ -98,6 +98,7 @@ export default class Profesor_minijuego extends Phaser.Scene
             fontSize: '30px',
             fontFamily: 'Isometra',
             color: '#000000',
+            backgroundColor: '#ffffff',
             padding: { x: 20, y: 10 }
         });
 

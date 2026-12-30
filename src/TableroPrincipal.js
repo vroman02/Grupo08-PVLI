@@ -12,7 +12,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     preload()
     {
-        const TABLERO_DEBUG = true; //<--- PUESTO A FALSE (POR MARCOS SOLANO)
+        const TABLERO_DEBUG = true;
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje
@@ -91,7 +91,9 @@ export default class TableroPrincipal extends Phaser.Scene
         this.jugadorActual = this.jugadores[this.turnoActual];
         variablesSingleton.jugadorActual = this.jugadorActual;
         variablesSingleton.tableroActual = this;
-
+        variablesSingleton.partidaTerminada = false;
+        this.esperandoMinijuego = false;
+        this.transicionActiva = false;
 
         //movimiento de cámara
         this.arrastrando = false;
@@ -507,7 +509,7 @@ export default class TableroPrincipal extends Phaser.Scene
         boton.on('pointerdown', () =>
         {
             if (this.tirandoDado) return;
-            variablesSingleton.ModoInfierno = false; //<--- Añadido por Marcos Solano
+            variablesSingleton.ModoInfierno = false;
             this.cerrarInventario();
             this.scene.launch('menu-principal', { tablero: this });
             this.scene.sleep();
@@ -806,42 +808,18 @@ export default class TableroPrincipal extends Phaser.Scene
 
     casillaMinijuego()
     {
-        let numAleatorio = Phaser.Math.Between(0, 5);
-        let escenaMinijuego = '';
-        let nombreMinijuego = '';
+        const MINIJUEGOS = [
+            { escena: 'pesca-minigame', nombre: '¡PESCA!' },
+            { escena: 'bomba-minigame', nombre: '¡BOMBA!' },
+            { escena: 'limpieza-minigame', nombre: '¡LIMPIEZA!' },
+            { escena: 'kendama-minigame', nombre: '¡KENDAMA!' },
+            { escena: 'shooter-minigame', nombre: '¡DISPAROS!' },
+            { escena: 'profesor-minigame', nombre: '¡EL PROFESOR!' }
+        ];
 
-        switch (numAleatorio)
-        {
-            case 0:
-                escenaMinijuego = 'pesca-minigame';
-                nombreMinijuego = '¡PESCA!';
-                break;
-            case 1:
-                escenaMinijuego = 'bomba-minigame';
-                nombreMinijuego = '¡BOMBA!';
-                break;
-            case 2:
-                escenaMinijuego = 'limpieza-minigame';
-                nombreMinijuego = '¡LIMPIEZA!';
-                break;
-            case 3:
-                escenaMinijuego = 'kendama-minigame';
-                nombreMinijuego = '¡KENDAMA!';
-                break;
-            case 4:
-                escenaMinijuego = 'shooter-minigame';
-                nombreMinijuego = '¡DISPAROS!';
-                break;
-            case 5:
-                escenaMinijuego = 'profesor-minigame';
-                nombreMinijuego = '¡EL PROFESOR!';
-                break;
-            default:
-                console.log("TIPO DE CASILLA DESCONOCIDO");
-                break;
-        }
+        const minijuego = Phaser.Utils.Array.GetRandom(MINIJUEGOS);
 
-        const textoMinijuego = this.add.text(480, 200, nombreMinijuego, {
+        const textoMinijuego = this.add.text(480, 200, minijuego.nombre, { // CAMBIADO
             fontSize: '40px',
             fontFamily: 'Isometra',
             color: '#ffffff',
@@ -859,7 +837,7 @@ export default class TableroPrincipal extends Phaser.Scene
         this.time.delayedCall(1000, () =>
         {
             textoMinijuego.destroy();
-            this.scene.launch(escenaMinijuego, { tablero: this });
+            this.scene.launch(minijuego.escena, { tablero: this }); // CAMBIADO
             this.scene.sleep();
         });
 
@@ -928,7 +906,7 @@ export default class TableroPrincipal extends Phaser.Scene
         this.time.delayedCall(2000, () =>
         {
             //CORREGIDO LO DE LA ESCENA DE VICTORIA
-            this.scene.start('escena-victoria', { jugadorGanador: this.jugadorActual });
+            variablesSingleton.finalizarPartida('escena-victoria', { jugadorGanador: this.jugadorActual });
         });
 
         return true;

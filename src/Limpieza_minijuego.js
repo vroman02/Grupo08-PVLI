@@ -111,7 +111,7 @@ export default class Limpieza_minijuego extends Phaser.Scene
             this.textoProgreso.setText(`${Math.floor(limpio * 100)}%`);
 
 
-            // 97% y no 100%: nadie llega a cada píxel de los bordes
+            // 99.5% y no 100%: nadie llega a cada píxel de los bordes
             if (limpio >= 0.995) 
             {
                

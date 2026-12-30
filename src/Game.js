@@ -1,7 +1,5 @@
 
 import Menu from "./Menu.js";
-import EscenaPrueba from "./EscenaPrueba.js";
-import EscenaManolo from "./EscenaManolo.js";
 import Bomba_minijuego from "./Bomba_minijuego.js";
 import Selector from "./Selector.js";
 import Kendama_minijuego from "./Kendama_minijuego.js";
@@ -45,8 +43,6 @@ let config = {
         ZonaApuestas,
         Ruleta,
         Ruleta_Rusa,
-        EscenaManolo,
-        EscenaPrueba,
         Selector,
         Kendama_minijuego,
         Bomba_minijuego,

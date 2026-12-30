@@ -299,15 +299,40 @@ export default class Bomba_minijuego extends Phaser.Scene
             this.input.setDefaultCursor('default');
         });
 
-        //Cartel del modo infierno
-        if (variablesSingleton.ModoInfierno) {
-            const cartel = this.add.text(20, 20, 'MODO INFIERNO', {
-                fontSize: '26px',
-                fontFamily: 'Isometra',
-                color: '#ff4020'
+        //Boton volver
+        this.boton = this.add.text(825, 480, 'VOLVER', {
+            fontSize: '30px',
+            fontFamily: 'Isometra',
+            color: '#000000',
+            backgroundColor: '#ffffff',
+            padding: { x: 20, y: 10 }
+        });
+
+        this.boton.setOrigin(0.5);
+        this.boton.setInteractive({ useHandCursor: true });
+
+        this.boton.setVisible(false);
+
+        this.boton.on('pointerover', () => {
+            this.boton.setStyle({
+                color: '#ffffff',
+                backgroundColor: '#2274d7'
             });
-            cartel.setDepth(3);
-        }
+        });
+
+        this.boton.on('pointerout', () => {
+            this.boton.setStyle({
+                color: '#000000',
+                backgroundColor: '#ffffff'
+            });
+        });
+
+        this.boton.on('pointerdown', () => {
+            this.scene.start('selector-minigames');
+        });
+
+        this.boton.setDepth(500);
+
 
 
         variablesSingleton.crearIndicadorVida(this, '#ffffff');

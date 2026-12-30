@@ -51,15 +51,6 @@ export default class Shooter_minijuego extends Phaser.Scene
         const fondo = this.add.image(this.scale.width/2, this.scale.height/2, 'fabrica');
         fondo.setDisplaySize(this.scale.width, this.scale.height);
 
-        //Crear la viñeta del efecto de daño
-        /*
-        this.efectoDaño = this.add.image(0, 0, 'viñetaDaño');
-        this.efectoDaño.setOrigin(0, 0);
-        this.efectoDaño.setDisplaySize(this.scale.width, this.scale.height);
-        this.efectoDaño.setAlpha(0);
-        this.efectoDaño.setDepth(150);
-        */
-
         this.mira = new mira(this, 0, 0);
         this.mira.setDisplaySize(50, 50);
         this.mira.setDepth(110); 
@@ -112,17 +103,6 @@ export default class Shooter_minijuego extends Phaser.Scene
             callbackScope: this,
             loop: true
         });
-
-        //Texto vida
-        /*this.textoVida = this.add.text(0, 0, `VIDA: ${this.vidaJugador}`, {
-            fontSize: '30px',
-            fontFamily: 'Isometra',
-            color: '#000000',
-            backgroundColor: '#ffffff',
-            padding: { x: 20, y: 10 }
-        })
-        this.textoVida.setDepth(200); 
-        */
 
         //Texto enemigos restantes
         this.textoEnemigosRestantes = this.add.text(800, 50, `ENEMIGOS: ${this.numEnemigos}`, {
@@ -321,62 +301,16 @@ export default class Shooter_minijuego extends Phaser.Scene
                         this.listaEnemigos = this.listaEnemigos.filter(e => e !== nuevoEnemigo);
                         this.actualizarContadorEnemigos();
                         this.comprobarVictoria();
-
-                        //Todo el bloque de recibir daño
-                        //this.vidaJugador -= nuevoEnemigo.daño;
                         variablesSingleton.modificarVida(-nuevoEnemigo.daño);
-                        //this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
-                        //this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
-
-                        //Eliminar cualquier animación anterior por si acaso
-                        /*this.tweens.killTweensOf(this.efectoDaño);
-
-                        this.tweens.add({
-                            targets: this.efectoDaño,
-                            alpha: 1,      // Aparece al 100%
-                            duration: 100,
-                            yoyo: true,
-                            ease: 'Sine.easeInOut'
-                        });
-                        
-
-                        if(this.vidaJugador <= 30)
-                        {
-                            this.textoVida.setColor('#CC0000');
-                        }
-                        */
-                       //Si la vida llega a 0 pierdes, ya no
                         console.log("Daño recibido");
                     });
                 });
             }
             
-            //Cuando recibes daño se muestra, si la vida es 30 o menos se muestra en rojo
             nuevoEnemigo.on('recibe-daño', () => 
             {
                 variablesSingleton.modificarVida(-nuevoEnemigo.daño);
 
-                /*
-                this.vidaJugador -= nuevoEnemigo.daño;
-                this.textoVida.setText(`VIDA: ${this.vidaJugador}`);
-                this.animacionLatido(this.textoVida, 1.2, 1.2, 200);
-
-                //Eliminar cualquier animación anterior por si acaso
-                this.tweens.killTweensOf(this.efectoDaño);
-
-                this.tweens.add({
-                    targets: this.efectoDaño,
-                    alpha: 1,      // Aparece al 100%
-                    duration: 100,
-                    yoyo: true,
-                    ease: 'Sine.easeInOut'
-                });
-
-                if(this.vidaJugador <= 30)
-                {
-                    this.textoVida.setColor('#CC0000');
-                }
-                */
                //Si la vida llega a 0 pierdes
                 if(this.vidaJugador <= 0)
                 {
