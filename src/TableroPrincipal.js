@@ -12,7 +12,7 @@ export default class TableroPrincipal extends Phaser.Scene
 
     preload()
     {
-        const TABLERO_DEBUG = true;
+        const TABLERO_DEBUG = falses;
         const TABLERO_PREDEFINIDO = false;
 
         //imagen personaje

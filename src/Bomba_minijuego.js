@@ -269,23 +269,25 @@ export default class Bomba_minijuego extends Phaser.Scene
         if (variablesSingleton.ModoInfierno) {
             tiempoPista = TIEMPO_PISTA_INFIERNO;
         }
-
+        
         this.time.delayedCall(tiempoPista * 1000, () => {
-            this.tweens.add({
-                targets: grupoPista,
-
-                //Bajada
-                y: papel.displayHeight,
-                duration: 500,
-                ease: 'Linear',
-                onComplete: () => {
-                    grupoPista.destroy();
-                    this.juegoActivo = true;
-                    this.input.setDefaultCursor('none');     //se oculta la flechita
-                    tijeras.setVisible(true);
-                }
-            });
+        this.tweens.add({
+            targets: grupoPista,
+            //Bajada
+            y: papel.displayHeight,
+            duration: 500,
+            ease: 'Linear',
+            onComplete: () => {
+                grupoPista.destroy();
+                this.juegoActivo = true;
+                this.input.setDefaultCursor('none');     //se oculta la flechita
+                tijeras.setVisible(true);
+            }
         });
+
+    });
+
+
 
         //Click izquierdo frame 2 durante un momento y vuelve al frame 1
         this.input.on('pointerdown', (pointer) => {
@@ -586,5 +588,44 @@ export default class Bomba_minijuego extends Phaser.Scene
         if (typeof this.cameras.main.shake === 'function') {
             this.cameras.main.shake(400, 0.02);
         }
+    }
+
+    //FUNCION PARA LAS INSTRUCCIONES DEL JUEGO DE LA BOMBA
+    mostrarInstrucciones(alEmpezar)
+    {
+        //ESCALA:  ANCHURA Y ALTURA
+        const W = this.scale.width;
+        const H = this.scale.height;
+
+        //FONDO/PANEL DONDE ESTAN LAS INSTRUCCIONES
+        const panel = this.add.rectangle(W / 2, H / 2, W, H, 0x000000, 0.85);
+
+        //PONE LOS ICONOS DE LAS PISTAS
+        // - TIJERAS CON TICK SE PUEDE CORTAR
+        const iconoSi = this.add.image(W * 0.25, H * 0.4, 'pistaSi');
+        iconoSi.setScale(70 / iconoSi.height);
+
+        // - TIJERAS CON CRUZ NO SE PUEDE CORTAR
+        const iconoNo = this.add.image(W * 0.25, H * 0.6, 'pistaNo');
+        iconoNo.setScale(70 / iconoNo.height);
+
+        //VARIABLES DEL ESTILO
+        const estilo = { fontFamily: 'Isometra', fontSize: '24px', color: '#ffffff' };
+
+        //TEXTO A ESCRIBIR EN EL PANEL
+        const titulo = this.add.text(W / 2, H * 0.2, 'ADIVINA EL COLOR DE LA PISTA', estilo).setOrigin(0.5);
+        const textoSi = this.add.text(W * 0.35, H * 0.4, 'Corta SOLO ese cable', estilo).setOrigin(0, 0.5);
+        const textoNo = this.add.text(W * 0.35, H * 0.6, 'Corta TODOS menos ese', estilo).setOrigin(0, 0.5);
+        const aviso = this.add.text(W / 2, H * 0.82, 'Haz clic para empezar', estilo).setOrigin(0.5);
+
+        //CONTAINER CON TEXTO PANEL E ICONITOS
+        const grupo = this.add.container(0, 0, [panel, iconoSi, iconoNo, titulo, textoSi, textoNo, aviso]);
+        grupo.setDepth(600);
+
+        //DESTRUIR
+        this.input.once('pointerdown', () => {
+            grupo.destroy();
+            alEmpezar();
+        });
     }
 }
